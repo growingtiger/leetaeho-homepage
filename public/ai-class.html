@@ -93,6 +93,12 @@ a{color:inherit}
 .voice-stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:0 0 clamp(48px,7vw,88px);color:var(--band-ink-2);font-size:.98rem;border-top:1px solid var(--band-line);padding-top:28px}
 .voice-stat>span{display:grid;gap:6px;align-content:start}
 .voice-stat b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(3.6rem,12vw,7.4rem);line-height:1;letter-spacing:-.05em;color:var(--band-gold);font-variant-numeric:tabular-nums}
+.vtable{width:100%;border-collapse:collapse;margin:0 0 clamp(48px,7vw,88px);font-size:.95rem;color:var(--band-ink)}
+.vtable caption{text-align:left;color:var(--band-ink-2);font-size:.86rem;padding-bottom:12px}
+.vtable th,.vtable td{padding:12px 8px 12px 0;border-top:1px solid var(--band-line);text-align:left;vertical-align:top}
+.vtable td.n{font-family:var(--display);font-weight:800;color:var(--band-gold);white-space:nowrap;font-variant-numeric:tabular-nums}
+.vtable td.d{color:var(--band-ink-2)}
+.vtable th{font-weight:600}
 .voices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,56px) clamp(28px,5vw,64px)}
 .voices figure{margin:0;display:grid;gap:14px;align-content:start}
 .voices blockquote{margin:0;font-family:var(--serif);font-size:1.06rem;line-height:1.8;color:var(--band-ink)}
@@ -349,6 +355,18 @@ footer{padding-block:32px;font-size:.82rem;color:var(--ink-3)}
       <span class="rv"><b><span class="cnt" data-to="14">14</span> / 14</b>만족도 조사 응답 14건 모두 전체 만족도 5점</span>
       <span class="rv" style="--i:1"><b>9.9 / 10</b>동료 추천 점수 평균 (14건 중 13건 10점)</span>
     </div>
+    <table class="vtable rv">
+      <caption>항목별 점수 전체 (5점 만점, 응답 14건)</caption>
+      <tr><th scope="row">전체 만족도</th><td class="n">5.0</td><td class="d">5점 14건</td></tr>
+      <tr><th scope="row">이론 (과정 1 오전 이론 · 방문 교육 이론과 시연)</th><td class="n">4.9</td><td class="d">5점 13건, 3점 1건</td></tr>
+      <tr><th scope="row">실습 (과정 1 오후 실습 · 방문 교육 실습)</th><td class="n">5.0</td><td class="d">5점 14건</td></tr>
+      <tr><th scope="row">교육 전 안내 (과정 1은 수업 전 안내)</th><td class="n">5.0</td><td class="d">5점 14건</td></tr>
+      <tr><th scope="row">강의실·자리·인터넷 (과정 1, 11건)</th><td class="n">4.7</td><td class="d">5점 9건, 4점 1건, 3점 1건</td></tr>
+      <tr><th scope="row">직원 사용법 안내 (방문 교육, 3건)</th><td class="n">5.0</td><td class="d">5점 3건</td></tr>
+      <tr><th scope="row">동료 추천 (0–10점)</th><td class="n">9.9</td><td class="d">10점 13건, 9점 1건</td></tr>
+      <tr><th scope="row">진행 속도</th><td class="n">—</td><td class="d">14건 모두 「적당」</td></tr>
+      <tr><th scope="row">난이도</th><td class="n">—</td><td class="d">14건 모두 「적당」</td></tr>
+    </table>
     <div class="voices">
       <figure class="wide rv"><blockquote>"110만원의 가치가 이렇게 크다는 사실에 놀라웠습니다. … 110만원이 전혀 아깝지 않은 8시간이었습니다."</blockquote><figcaption>교육에 참여하신 선생님</figcaption></figure>
       <figure class="short rv"><blockquote>"하루면 프로그램을 만들게 해주는 수업"</blockquote><figcaption>교육에 참여하신 선생님</figcaption></figure>
