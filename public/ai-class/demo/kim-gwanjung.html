@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eceef1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101317" media="(prefers-color-scheme: dark)">
+<title>수술실 일정 보드 · 김관중 원장님을 위한 시제품</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* 수술실 보드: 벽에 걸어 두는 상황판처럼 회청색 바탕 + 코발트 하나.
+   겹침만 주홍으로 쓰고, 상태는 늘 글자로 함께 적는다. 서체는 IBM Plex Sans KR 하나로 굵기만 바꾼다. */
+:root{
+  --bg:#eceef1; --panel:#fbfcfd; --sunk:#e1e4e8;
+  --ink:#14181d; --ink-2:#3a414a; --ink-3:#59616b;
+  --rule:#cdd2d8; --rule-2:#dfe3e7;
+  --acc:#1d4e89; --acc-ink:#f3f7fc; --acc-wash:#dbe5f1;
+  --bad:#b3361b; --bad-wash:#f6e0d9; --ok:#246848; --ok-wash:#dcebe2;
+  --scrim:rgb(20 24 29 / .5);
+  --sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --r:3px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#101317; --panel:#171b20; --sunk:#1f242a;
+  --ink:#e5e8ec; --ink-2:#bcc3cb; --ink-3:#8e97a2;
+  --rule:#2e353d; --rule-2:#242a31;
+  --acc:#8fb6e8; --acc-ink:#0d1726; --acc-wash:#1a283a;
+  --bad:#f0907a; --bad-wash:#3a211b; --ok:#7cc6a0; --ok-wash:#18301f;
+  --scrim:rgb(0 0 0 / .62);
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.lock{overflow:hidden}
+h1,h2,h3,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.num,time{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:14px}
+@media(min-width:768px){.wrap{padding-inline:28px}}
+
+.idline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:8px 14px;font-size:13px;color:var(--ink-3);border-bottom:1px solid var(--rule)}
+.idline b{color:var(--ink);font-weight:500}
+
+/* 상단 막대: 이름 + 시계 + 화면 바꾸기 */
+.top{background:#14181d;color:#eceef1}
+@media (prefers-color-scheme:dark){.top{background:#0a0c0f;border-bottom:1px solid var(--rule)}}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding-top:12px;padding-bottom:12px}
+.top h1{font-size:18px;font-weight:600;letter-spacing:-.01em}
+.top h1 span{font-weight:400;opacity:.72;margin-left:8px;font-size:14px}
+.top .clock{margin-left:auto;font-size:15px;font-weight:500;opacity:.9}
+.top .clock b{font-size:22px;font-weight:600;margin-left:6px;letter-spacing:.02em}
+nav.views{background:var(--panel);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:20}
+nav.views .wrap{display:flex;align-items:stretch;gap:0}
+nav.views button{flex:1 1 0;min-width:0;border:0;background:none;min-height:50px;font-size:15px;font-weight:500;color:var(--ink-3);border-bottom:3px solid transparent;padding:4px 2px 2px;white-space:nowrap}
+nav.views button[aria-current="page"]{color:var(--ink);border-bottom-color:var(--acc);font-weight:700}
+nav.views button .c{display:inline-block;margin-left:4px;font-size:12px;font-weight:700;color:var(--bad)}
+@media(min-width:768px){nav.views button{flex:0 0 auto;padding:4px 20px 2px}nav.views button:first-child{padding-left:0}}
+nav.views .add{display:none}
+@media(min-width:768px){nav.views .add{display:inline-flex;margin-left:auto;align-self:center}}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;box-shadow:0 2px 8px rgb(0 0 0 / .25)}
+@media(min-width:768px){.btn.fab{display:none}}
+
+main{padding-top:16px;padding-bottom:90px}
+
+/* 버튼 */
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:var(--r);border:1px solid var(--rule);background:var(--panel);font-size:15px;font-weight:500;line-height:1.25;white-space:nowrap}
+.btn:hover{background:var(--sunk)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn.pri:hover{filter:brightness(.95)}
+.btn.ghost{border-color:transparent;background:none;color:var(--ink-2)}
+.btn.sm{min-height:40px;padding:6px 11px;font-size:14px}
+.btn.dan{color:var(--bad)}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9}
+.link{border:0;background:none;padding:0;color:var(--acc);text-decoration:underline;text-underline-offset:3px;font-weight:500;min-height:44px}
+label.f{display:block;font-size:14px;color:var(--ink-2);font-weight:500;margin-bottom:5px}
+input[type=text],input[type=date],input[type=time],input[type=number],select,textarea{width:100%;min-height:46px;border:1px solid var(--rule);border-radius:var(--r);background:var(--panel);padding:10px 12px;font-size:16px;line-height:1.45}
+textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-wash)}
+.grid{display:grid;gap:12px}
+@media(min-width:560px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* 날짜 막대 */
+.dbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.dbar .lbl{font-size:19px;font-weight:600;min-width:9em;text-align:center}
+.dbar .sp{flex:1 1 auto}
+.dbar input[type=date]{width:auto;min-height:40px;padding:4px 8px;font-size:15px}
+@media(max-width:560px){.dbar .lbl{flex:1 1 auto;min-width:0;font-size:17px}.dbar .sp{display:none}}
+.ib{border:1px solid var(--rule);background:var(--panel);border-radius:var(--r);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.ib svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+
+/* 경고 */
+.warn{border-left:4px solid var(--bad);background:var(--bad-wash);padding:10px 12px;margin-bottom:14px;font-size:14.5px;border-radius:0 var(--r) var(--r) 0}
+.warn b{color:var(--bad)}
+.warn ul{margin:4px 0 0;padding-left:0;list-style:none}
+.warn li{margin:4px 0;padding-left:12px;border-left:2px solid var(--bad)}
+.warn button{border:0;background:none;padding:0;color:inherit;text-decoration:underline;text-underline-offset:3px;font:inherit;cursor:pointer;text-align:left}
+
+/* 상태 글자 */
+.stt{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.02em;padding:0 6px;border-radius:var(--r);line-height:1.75;white-space:nowrap;border:1px solid var(--rule);color:var(--ink-2)}
+.stt.s-in{border-color:var(--acc);color:var(--acc)}
+.stt.s-op{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.stt.s-rec{border-color:var(--ok);color:var(--ok)}
+.stt.s-done{background:var(--sunk);border-color:var(--sunk);color:var(--ink-3)}
+.stt.s-cancel{color:var(--ink-3);text-decoration:line-through}
+.ovl{display:inline-block;font-size:12px;font-weight:700;color:var(--bad);border:1px solid var(--bad);padding:0 5px;border-radius:var(--r);line-height:1.7;white-space:nowrap}
+.prep{font-size:12.5px;color:var(--ink-3);white-space:nowrap}
+.prep.no{color:var(--bad);font-weight:600}
+
+/* 현황 */
+.sum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);margin-bottom:16px}
+.sum div{padding:10px 12px;min-width:0}
+.sum div+div{border-left:1px solid var(--rule-2)}
+.sum dt{font-size:12.5px;color:var(--ink-3);white-space:nowrap}
+.sum dd{margin:0;font-size:26px;font-weight:600;line-height:1.2}
+.sum dd.bad{color:var(--bad)}
+@media(max-width:600px){.sum{grid-template-columns:repeat(3,minmax(0,1fr))}.sum div:nth-child(4){border-left:0}.sum div:nth-child(n+4){border-top:1px solid var(--rule-2)}.sum dd{font-size:22px}}
+.rooms{display:grid;gap:12px}
+@media(min-width:760px){.rooms{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}}
+.room{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);display:flex;flex-direction:column;min-width:0}
+.room>header{display:flex;align-items:baseline;gap:8px;padding:10px 14px;border-bottom:1px solid var(--rule)}
+.room>header h2{font-size:17px;font-weight:700}
+.room>header .m{margin-left:auto;font-size:13px;color:var(--ink-3)}
+.room .now{padding:14px;border-bottom:1px solid var(--rule-2)}
+.room .now.live{box-shadow:inset 4px 0 0 var(--acc)}
+.room .k{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--ink-3);margin-bottom:4px;display:flex;gap:8px;align-items:center}
+.room .pet{font-size:22px;font-weight:700;line-height:1.25}
+.room .pet small{font-size:14px;font-weight:400;color:var(--ink-3);margin-left:6px}
+.room .op{font-size:16px;margin-top:2px}
+.room .who{font-size:14px;color:var(--ink-2);margin-top:4px}
+.room .tm{font-size:14px;color:var(--ink-2);margin-top:6px}
+.room .tm b{font-size:15px}
+.room .tm .over{color:var(--bad);font-weight:600}
+.room .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.room .idle{font-size:15px;color:var(--ink-3)}
+.room .nx{padding:12px 14px;border-bottom:1px solid var(--rule-2)}
+.room .nx .l1{font-size:16px;font-weight:600}
+.room .nx .l2{font-size:14px;color:var(--ink-2)}
+.room ol{list-style:none;margin:0;padding:6px 14px 10px;font-size:14px}
+.room ol li{display:flex;gap:10px;padding:5px 0;border-bottom:1px dashed var(--rule-2);color:var(--ink-2)}
+.room ol li:last-child{border-bottom:0}
+.room ol li time{color:var(--ink);font-weight:500;min-width:3em}
+.room ol li.dn{color:var(--ink-3)}
+.room ol li.dn time{color:var(--ink-3);font-weight:400}
+.room ol li .ovl{margin-left:auto}
+.open{border:0;background:none;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.open:hover .pet,.open:hover .l1{text-decoration:underline;text-underline-offset:3px}
+
+/* 하루 일정(시간표) */
+.tl-wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r)}
+.tl{display:grid;position:relative;min-width:100%}
+.tl .hd{position:sticky;top:0;z-index:3;background:var(--panel);border-bottom:1px solid var(--rule);font-size:14px;font-weight:700;padding:8px 6px;text-align:center;min-width:0}
+.tl .hd small{display:block;font-weight:400;font-size:12px;color:var(--ink-3)}
+.tl .gut{position:relative;border-right:1px solid var(--rule)}
+.tl .gut span{position:absolute;right:6px;font-size:12px;color:var(--ink-3);transform:translateY(-50%)}
+.tl .col{position:relative;border-right:1px solid var(--rule-2);min-width:0}
+.tl .col:last-child{border-right:0}
+.tl .slot{position:absolute;left:0;right:0;border:0;background:none;padding:0;border-top:1px solid var(--rule-2)}
+.tl .slot.h{border-top-color:var(--rule)}
+.tl .slot:hover{background:var(--acc-wash)}
+.blk{position:absolute;left:3px;right:3px;border:1px solid var(--acc);border-left-width:4px;background:var(--acc-wash);border-radius:var(--r);padding:3px 6px;text-align:left;overflow:hidden;font-size:12.5px;line-height:1.35;color:var(--ink);z-index:2}
+.blk:hover{filter:brightness(.97)}
+.blk b{display:block;font-size:13px}
+.blk .o{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.blk .p{display:block;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.blk.s-op{background:var(--acc);color:var(--acc-ink)}
+.blk.s-op .p{color:var(--acc-ink);opacity:.85}
+.blk.s-done{background:var(--sunk);border-color:var(--rule);color:var(--ink-3)}
+.blk.s-done .p{color:var(--ink-3)}
+.blk.s-cancel{display:none}
+.blk.bad{border-color:var(--bad);background:repeating-linear-gradient(135deg,var(--bad-wash) 0 6px,var(--panel) 6px 12px)}
+.blk.bad.s-op{background:var(--acc);border-color:var(--bad)}
+.blk .ovl{background:var(--panel)}
+.nowline{position:absolute;left:0;right:0;height:0;border-top:2px solid var(--bad);z-index:4;pointer-events:none}
+.nowline::before{content:attr(data-t);position:absolute;left:2px;top:-10px;font-size:11px;font-weight:700;color:var(--bad);background:var(--panel);padding:0 2px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--ink-3);margin-top:10px}
+.legend i{display:inline-block;width:18px;height:12px;vertical-align:-1px;margin-right:4px;border-radius:2px;border:1px solid var(--acc);background:var(--acc-wash)}
+.legend i.o{background:var(--acc)}
+.legend i.d{background:var(--sunk);border-color:var(--rule)}
+.legend i.x{border-color:var(--bad);background:repeating-linear-gradient(135deg,var(--bad-wash) 0 3px,var(--panel) 3px 6px)}
+
+/* 주간 */
+.week{display:grid;gap:10px}
+@media(min-width:1000px){.week{grid-template-columns:repeat(6,minmax(0,1fr));gap:0;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r)}}
+.day{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);min-width:0}
+@media(min-width:1000px){.day{border:0;border-right:1px solid var(--rule-2);border-radius:0}.day:last-child{border-right:0}}
+.day.today{box-shadow:inset 0 3px 0 var(--acc)}
+.day>button.dh{display:flex;align-items:baseline;gap:8px;width:100%;border:0;background:none;padding:10px 12px;border-bottom:1px solid var(--rule);text-align:left}
+.day>button.dh:hover{background:var(--sunk)}
+.day .dh b{font-size:16px}
+.day .dh .n{margin-left:auto;font-size:13px;color:var(--ink-3)}
+.day .rm{padding:6px 12px 8px;border-bottom:1px dashed var(--rule-2)}
+.day .rm:last-child{border-bottom:0}
+.day .rm h4{margin:0 0 2px;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--ink-3)}
+.day .it{display:block;width:100%;border:0;background:none;text-align:left;padding:3px 0;font-size:13.5px;line-height:1.4;color:var(--ink)}
+.day .it:hover{text-decoration:underline;text-underline-offset:3px}
+.day .it time{font-weight:600;margin-right:4px}
+.day .it.bad{color:var(--bad)}
+.day .it.dn{color:var(--ink-3)}
+.day .none{font-size:13px;color:var(--ink-3);padding:2px 0}
+@media(min-width:1000px){.day .rm{min-height:84px}}
+
+/* 준비 확인 */
+.lede{margin-bottom:12px}
+.lede h2{font-size:20px;font-weight:700}
+.lede p{font-size:15px;color:var(--ink-2);margin-top:4px;max-width:48em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center}
+.chips button{border:1px solid var(--rule);background:var(--panel);border-radius:var(--r);min-height:40px;padding:4px 12px;font-size:14.5px;color:var(--ink-2)}
+.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
+.chips input[type=date]{width:auto;min-height:40px;padding:4px 8px;font-size:15px}
+table.pr{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--rule)}
+table.pr th{font-size:12.5px;font-weight:600;color:var(--ink-3);text-align:center;padding:8px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+table.pr th:first-child{text-align:left;padding-left:12px}
+table.pr td{padding:8px 4px;border-bottom:1px solid var(--rule-2);text-align:center;vertical-align:middle}
+table.pr td:first-child{text-align:left;padding-left:12px}
+table.pr td .l1{font-weight:600;font-size:15px}
+table.pr td .l2{font-size:13px;color:var(--ink-3)}
+table.pr tr.all td:first-child{box-shadow:inset 3px 0 0 var(--ok)}
+.tk{display:inline-flex;align-items:center;justify-content:center;width:46px;height:44px;border:1px solid var(--rule);border-radius:var(--r);background:var(--panel);padding:0}
+.tk svg{width:20px;height:20px;stroke:var(--ok);fill:none;stroke-width:2.4;visibility:hidden}
+.tk[aria-pressed="true"]{border-color:var(--ok);background:var(--ok-wash)}
+.tk[aria-pressed="true"] svg{visibility:visible}
+.tk[aria-pressed="false"]::after{content:"아직";font-size:12px;color:var(--bad);font-weight:600}
+@media(max-width:520px){table.pr th{font-size:11.5px;white-space:normal;line-height:1.25}.tk{width:42px}}
+.tot{font-size:14px;color:var(--ink-2);margin:10px 0 0}
+
+/* 시트 */
+.scrim{position:fixed;inset:0;background:var(--scrim);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:600px;max-height:92vh;overflow:auto;border-radius:6px 6px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));outline:none}
+@media(min-width:680px){.scrim{align-items:center}.sheet{border-radius:6px;padding:22px 24px}}
+.sheet h3{font-size:20px;font-weight:700;line-height:1.35}
+.sheet .sub{font-size:14px;color:var(--ink-3);margin:2px 0 14px}
+.sheet .foot2{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;justify-content:flex-end;position:sticky;bottom:-18px;background:var(--bg);padding:10px 0 4px}
+.sheet .foot2 .l{margin-right:auto}
+.sheet fieldset{border:0;padding:0;margin:16px 0 0}
+.sheet legend{font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--ink-3);padding:0 0 6px;border-bottom:1px solid var(--rule);width:100%;margin-bottom:12px}
+.durs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.durs button{border:1px solid var(--rule);background:var(--panel);border-radius:var(--r);min-height:36px;padding:2px 10px;font-size:14px}
+.durs button[aria-pressed="true"]{border-color:var(--acc);color:var(--acc);font-weight:700}
+.chk{display:flex;align-items:center;gap:10px;font-size:15.5px;min-height:46px;padding:4px 0;border-bottom:1px solid var(--rule-2);cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--ok);margin:0}
+.hint{font-size:13.5px;color:var(--ink-3);margin-top:6px}
+.ck{margin-top:12px}
+.stbar{display:flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;background:var(--panel);margin:14px 0 4px}
+.stbar button{flex:1 1 0;min-width:56px;border:0;border-right:1px solid var(--rule);background:none;min-height:44px;font-size:14px;color:var(--ink-2);padding:2px 4px}
+.stbar button:last-child{border-right:0}
+.stbar button[aria-pressed="true"]{background:var(--ink);color:var(--bg);font-weight:700}
+dl.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:8px 0 0;font-size:15px}
+dl.kv dt{color:var(--ink-3);font-size:14px}
+dl.kv dd{margin:0}
+.times{font-size:13.5px;color:var(--ink-3);margin-top:6px}
+
+footer.foot{border-top:1px solid var(--rule);margin-top:36px;padding-top:14px;font-size:13.5px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,14px);opacity:0;background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:var(--r);font-size:15px;max-width:calc(100vw - 32px);width:max-content;transition:opacity .2s,transform .2s;pointer-events:none;z-index:60;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#printRoot{display:none}
+.ptab{width:100%;border-collapse:collapse;font-size:10pt;font-family:var(--sans);color:#000}
+.ptab th,.ptab td{border:1px solid #888;padding:4px 6px;text-align:left;vertical-align:top}
+.ptab th{background:#eee}
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  html,body{background:#fff!important}
+  body>*:not(#printRoot){display:none!important}
+  #printRoot{display:block}
+  #printRoot h1{font-size:15pt;margin:0 0 6px}
+  #printRoot p{font-size:9.5pt;margin:0 0 8px}
+  .ptab th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  tr{break-inside:avoid}
+}
+@media (prefers-color-scheme:dark){.edu-note{background:#181b1f!important;color:#a3a9b0!important;border-bottom-color:#2e353d!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="edu-note" style="background:#eceef1;color:#55595f;font:13px/1.5 -apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;padding:8px 16px;text-align:center;border-bottom:1px solid #d9dde2">교육용 예시 화면입니다. 진료 판단에 쓰는 프로그램이 아니며, 판매하지 않습니다.</div>
+<div class="idline"><span><b>김관중 원장님을 위한 시제품</b> · VIP동물의료센터 서초점</span><span>환자·보호자·직원 이름은 모두 지어낸 예시이며, 입력한 내용은 이 기기에만 저장됩니다.</span></div>
+<div class="top"><div class="wrap"><h1>수술실 일정 보드<span>서초점</span></h1><div class="clock num" id="clock"></div></div></div>
+<nav class="views" aria-label="화면"><div class="wrap" id="tabs"></div></nav>
+<main class="wrap" id="main"></main>
+<footer class="wrap foot">
+  <span>시제품입니다. 실제로 쓰실 때는 수술실 모니터와 각자 휴대폰이 같은 일정을 보도록 서버 저장소를 붙입니다. 진료 시간 밖에 여시면 오전 11시 20분부터 흐르는 시연 시각으로 보여 드립니다.</span>
+  <span class="row"><button type="button" class="link" data-act="rooms">수술실 이름·개수 바꾸기</button><button type="button" class="link" data-act="reset">예시 데이터로 되돌리기</button></span>
+</footer>
+<button type="button" class="btn pri fab" data-act="new"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>수술 예약</button>
+<div id="sheetRoot"></div>
+<div id="printRoot" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var KEY="vip-sc-orboard-v1";
+
+/* ---------- 날짜·시각 ---------- */
+function pad(n){return (n<10?"0":"")+n;}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function pd(s){var p=String(s).split("-");return new Date(+p[0],+p[1]-1,+p[2],12);}
+function add(s,n){var d=pd(s);d.setDate(d.getDate()+n);return iso(d);}
+var TODAY=iso(new Date());
+var WD=["일","월","화","수","목","금","토"];
+function dow(s){return (pd(s).getDay()+6)%7;}
+function monOf(s){return add(s,-dow(s));}
+function kd(s){var d=pd(s);return (d.getMonth()+1)+"월 "+d.getDate()+"일 ("+WD[d.getDay()]+")";}
+function sd(s){var d=pd(s);return (d.getMonth()+1)+"."+d.getDate()+" "+WD[d.getDay()];}
+function tm(s){var p=String(s).split(":");return (+p[0])*60+(+p[1]||0);}
+function hm(m){m=Math.max(0,Math.min(24*60-1,Math.round(m)));return pad(Math.floor(m/60))+":"+pad(m%60);}
+/* 진료 시간 밖에 열면 오전 11시 20분부터 흐르는 시연 시각으로 보여 준다(밤에 열어도 보드가 비지 않게) */
+var REAL0=Date.now(),DEMO=null;
+(function(){var d=new Date(),m=d.getHours()*60+d.getMinutes();if(m<8*60+30||m>18*60)DEMO=11*60+20;})();
+function nowMin(){if(DEMO!=null)return DEMO+Math.floor((Date.now()-REAL0)/60000);var d=new Date();return d.getHours()*60+d.getMinutes();}
+function durTxt(m){var h=Math.floor(m/60),r=m%60;return (h?h+"시간":"")+(h&&r?" ":"")+(r?r+"분":"")||"0분";}
+
+/* ---------- 기준 ---------- */
+var STATS=[["plan","예정"],["in","입실·준비"],["op","수술 중"],["rec","회복"],["done","끝남"],["cancel","취소"]];
+var SN={};STATS.forEach(function(s){SN[s[0]]=s[1];});
+var NEXT={plan:["in","입실"],in:["op","수술 시작"],op:["rec","회복으로"],rec:["done","끝남"]};
+var PREP=[["fast","금식 안내"],["consent","동의서"],["blood","혈액검사 완료"]];
+var DAYSTART=8*60,DAYEND=20*60;
+var SURGEONS=["강도현","서윤재","민하율","유지안"];
+var ANES=["정새롬","함도윤","연서아","탁지온"];
+var OPS=["슬개골 내측 탈구 교정술","전십자인대 수술(TPLO)","비장 적출술","담낭 절제술","방광 절개술(결석 제거)","유선 종괴 절제술","피부 종괴 절제술","위 절개술(이물 제거)","반측 추궁판 절제술","스케일링·발치","중성화 수술","CT 촬영(마취)","위내시경","안과 처치(마취)","골절 정복술"];
+
+/* ---------- 예시 데이터 (모두 가상) ---------- */
+function uid(){return "s"+Math.random().toString(36).slice(2,9);}
+function seed(){
+  var rooms=[{id:"or1",name:"수술 1실"},{id:"or2",name:"수술 2실"},{id:"tx",name:"처치실"}];
+  var cs=[];
+  function C(date,room,start,dur,pet,sp,breed,owner,op,sur,an,prep,memo){
+    cs.push({id:uid(),date:date,room:room,start:start,dur:dur,pet:pet,sp:sp,breed:breed,owner:owner,op:op,surgeon:sur,anes:an,
+      prep:{fast:prep.charAt(0)==="1",consent:prep.charAt(1)==="1",blood:prep.charAt(2)==="1"},memo:memo||"",status:"plan",t:{}});
+  }
+  var T=TODAY,M=monOf(T);
+  /* 오늘 */
+  C(T,"or1","09:00",90,"탄이","개","래브라도 리트리버","전우람","전십자인대 수술(TPLO)","강도현","정새롬","111","왼쪽 뒷다리");
+  C(T,"or1","11:00",120,"보리","개","웰시코기","황보준","반측 추궁판 절제술","서윤재","함도윤","111","MRI 영상 수술실 모니터에 띄워 두기");
+  C(T,"or1","14:00",90,"두부","개","포메라니안","오정란","슬개골 내측 탈구 교정술","강도현","정새롬","111","오른쪽");
+  C(T,"or1","16:00",60,"콩이","개","말티즈","장미경","피부 종괴 절제술","민하율","연서아","101","동의서 보호자 내원 시 받기로 함");
+  C(T,"or2","08:30",60,"나비","고양이","코리안 숏헤어","권다솜","방광 절개술(결석 제거)","민하율","함도윤","111","");
+  C(T,"or2","10:00",90,"초코","개","토이 푸들","신유하","비장 적출술","강도현","연서아","111","수혈 준비는 담당 수의사가 확인");
+  C(T,"or2","13:30",45,"레오","고양이","페르시안","마현수","스케일링·발치","민하율","함도윤","111","");
+  C(T,"or2","15:00",120,"별이","개","진돗개","육성민","피부 종괴 절제술","서윤재","함도윤","110","왼쪽 겨드랑이");
+  C(T,"tx","08:30",60,"몽이","개","비숑 프리제","장미경","스케일링·발치","유지안","연서아","111","");
+  C(T,"tx","10:30",40,"루나","고양이","러시안 블루","편나래","CT 촬영(마취)","유지안","정새롬","111","");
+  C(T,"tx","13:00",60,"복실","개","믹스","도하은","위내시경","유지안","연서아","111","");
+  C(T,"tx","15:30",30,"하루","개","시바","송재희","안과 처치(마취)","유지안","정새롬","011","");
+  /* 이번 주 나머지 + 다음 주 월·화 */
+  var pool=[
+    ["or1","09:00",120,"감자","개","골든 리트리버","노현우","골절 정복술","강도현","정새롬"],
+    ["or1","13:00",90,"밤이","개","치와와","지수아","슬개골 내측 탈구 교정술","강도현","함도윤"],
+    ["or2","09:30",60,"치즈","고양이","먼치킨","탁은비","피부 종괴 절제술","민하율","연서아"],
+    ["or2","11:00",90,"모카","개","닥스훈트","인서현","반측 추궁판 절제술","서윤재","함도윤"],
+    ["or2","14:30",60,"소금","고양이","브리티시 숏헤어","소지혜","피부 종괴 절제술","민하율","연서아"],
+    ["tx","09:00",45,"땅콩","개","요크셔테리어","편나래","스케일링·발치","유지안","탁지온"],
+    ["tx","11:00",40,"구름","고양이","랙돌","하예준","CT 촬영(마취)","유지안","탁지온"],
+    ["or1","15:30",120,"호두","개","비글","길소윤","담낭 절제술","서윤재","정새롬"],
+    ["tx","14:00",60,"단비","개","시츄","남궁란","위내시경","유지안","탁지온"]
+  ];
+  for(var i=-3;i<=8;i++){
+    var d=add(M,i);if(d===T)continue;var w=dow(d);if(w===6)continue;
+    var k=(i+12)%pool.length,n=w===5?3:5;
+    for(var j=0;j<n;j++){
+      var p=pool[(k+j*2)%pool.length],future=d>T,prep=future?(d<=add(T,1)?(j%3===0?"011":"111"):(j%2?"010":"000")):"111";
+      C(d,p[0],p[1],p[2],p[3],p[4],p[5],p[6],p[7],p[8],p[9],prep,"");
+    }
+  }
+  /* 같은 방 겹침 하나(앞으로의 날) */
+  var w3=add(M,9);if(dow(w3)<5)C(w3,"or1","10:00",60,"보미","개","말티즈","조하린","피부 종괴 절제술","민하율","연서아","000","");
+  /* 지난 날은 끝남, 오늘은 지금 시각에 맞춰 상태를 잡는다 */
+  var now=nowMin();
+  cs.forEach(function(c){
+    var s=tm(c.start),e=s+c.dur;
+    if(c.date<T){c.status="done";c.t={in:hm(s-10),op:c.start,rec:hm(e),done:hm(e+40)};}
+    else if(c.date===T){
+      if(now>=e+30){c.status="done";c.t={in:hm(s-10),op:hm(s),rec:hm(e),done:hm(e+30)};}
+      else if(now>=e){c.status="rec";c.t={in:hm(s-10),op:hm(s),rec:hm(e)};}
+      else if(now>=s){c.status="op";c.t={in:hm(s-10),op:hm(s)};}
+      else if(now>=s-15){c.status="in";c.t={in:hm(now)};}
+    }
+  });
+  return {v:1,rooms:rooms,cases:cs};
+}
+var db;
+function load(){try{var s=localStorage.getItem(KEY);if(s){var o=JSON.parse(s);if(o&&o.v===1&&Array.isArray(o.cases)&&Array.isArray(o.rooms)){db=o;return;}}}catch(e){}db=seed();save();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){}}
+
+/* ---------- 계산 ---------- */
+function byId(id){for(var i=0;i<db.cases.length;i++)if(db.cases[i].id===id)return db.cases[i];return null;}
+function room(id){for(var i=0;i<db.rooms.length;i++)if(db.rooms[i].id===id)return db.rooms[i];return {id:id,name:"(없어진 방)"};}
+function live(c){return c.status!=="cancel";}
+function onDay(d){return db.cases.filter(function(c){return c.date===d&&live(c);}).sort(function(a,b){return tm(a.start)-tm(b.start)||(a.room<b.room?-1:1);});}
+function endOf(c){return tm(c.start)+(+c.dur||0);}
+function hit(a,b){return tm(a.start)<endOf(b)&&tm(b.start)<endOf(a);}
+/* 겹침: 같은 방, 같은 집도의, 같은 마취 담당 */
+function clashes(c,list){
+  var out=[];
+  (list||onDay(c.date)).forEach(function(o){
+    if(o.id===c.id||!live(o)||o.date!==c.date||!hit(c,o))return;
+    if(o.room===c.room)out.push({k:"room",o:o});
+    if(c.surgeon&&o.surgeon===c.surgeon)out.push({k:"sur",o:o});
+    if(c.anes&&o.anes===c.anes)out.push({k:"anes",o:o});
+  });
+  return out;
+}
+function clashText(c,x){
+  var o=x.o,it=o.start+"–"+hm(endOf(o))+" "+o.pet+" · "+o.op;
+  if(x.k==="room")return room(c.room).name+"에 "+it+" 예약이 겹칩니다.";
+  if(x.k==="sur")return "집도의 "+c.surgeon+" 선생님이 같은 시간에 "+room(o.room).name+" "+it+" 예약도 맡고 있습니다.";
+  return "마취 담당 "+c.anes+" 선생님이 같은 시간에 "+room(o.room).name+" "+it+" 예약도 맡고 있습니다.";
+}
+function dayClashes(d){
+  var l=onDay(d),seen={},out=[];
+  l.forEach(function(c){clashes(c,l).forEach(function(x){var key=[c.id,x.o.id].sort().join("|")+x.k;if(seen[key])return;seen[key]=1;out.push({c:c,x:x});});});
+  return out;
+}
+function prepN(c){return PREP.filter(function(p){return c.prep[p[0]];}).length;}
+function prepTag(c){var n=prepN(c);return n===3?'<span class="prep">준비 3/3</span>':'<span class="prep no">준비 '+n+'/3</span>';}
+function stt(c){return '<span class="stt s-'+c.status+'">'+SN[c.status]+'</span>';}
+
+/* ---------- 도우미 ---------- */
+var $=function(s){return document.querySelector(s);};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
+var tt;function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on");},2600);}
+var ICON={l:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
+  ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'};
+
+/* ---------- 화면 이동 (뒤로가기로 앱이 닫히지 않게) ---------- */
+var TABS=[["now","오늘 현황"],["day","하루 일정"],["week","주간"],["prep","수술 전 준비"]];
+var cur={view:"now"};
+var ui={day:TODAY,wk:monOf(TODAY),pdate:TODAY};
+function go(s){cur=s;history.pushState({app:1,s:s,ui:ui},"");render(true);}
+function openSheet(m){cur=Object.assign({},cur,{modal:m});history.pushState({app:1,s:cur,ui:ui},"");render();}
+function closeSheet(){if(cur.modal)history.back();}
+window.addEventListener("popstate",function(e){
+  var st=e.state||{};
+  if(!st.app||st.base){
+    var atFirst=cur.view==="now"&&!cur.modal;
+    history.pushState({app:1,s:{view:"now"},ui:ui},"");
+    if(atFirst)toast("앱을 닫으려면 홈 화면으로 나가 주십시오");
+    else{cur={view:"now"};render(true);}
+    return;
+  }
+  var was=cur.view;cur=st.s||{view:"now"};if(st.ui)ui=Object.assign({},st.ui);
+  if(cur.modal&&cur.modal.id&&!byId(cur.modal.id))cur={view:cur.view};
+  render(cur.view!==was);
+});
+history.replaceState({app:1,base:1},"");
+history.pushState({app:1,s:cur,ui:ui},"");
+
+/* ---------- 그리기 ---------- */
+function renderClock(){$("#clock").innerHTML=kd(TODAY)+(DEMO!=null?' · 시연 시각':'')+'<b>'+hm(nowMin())+'</b>';}
+function renderTabs(){
+  var miss=onDay(TODAY).concat(onDay(add(TODAY,1))).filter(function(c){return c.status==="plan"&&prepN(c)<3;}).length;
+  $("#tabs").innerHTML=TABS.map(function(t){return '<button type="button" data-tab="'+t[0]+'"'+(t[0]===cur.view?' aria-current="page"':'')+'>'+t[1]+(t[0]==="prep"&&miss?'<span class="c num">'+miss+'</span>':'')+'</button>';}).join("")+
+    '<button type="button" class="btn pri sm add" data-act="new">'+ICON.plus+'수술 예약</button>';
+}
+function render(scroll){
+  renderClock();renderTabs();
+  $("#main").innerHTML=cur.view==="day"?vDay():cur.view==="week"?vWeek():cur.view==="prep"?vPrep():vNow();
+  $("#sheetRoot").innerHTML=cur.modal?vSheet(cur.modal):"";
+  document.body.classList.toggle("lock",!!cur.modal);
+  if(cur.modal){var f=document.querySelector(".sheet");if(f)f.focus({preventScroll:true});if(cur.modal.t==="form")formPreview();}
+  if(cur.view==="day"&&scroll)scrollToNow();
+  else if(scroll)window.scrollTo(0,0);
+}
+function warnBox(list,title){
+  if(!list.length)return "";
+  return '<div class="warn" role="alert"><b>'+title+' '+list.length+'건</b><ul>'+list.map(function(z){return '<li><button type="button" data-open="'+z.c.id+'">'+esc(z.c.start)+' '+esc(z.c.pet)+'('+esc(room(z.c.room).name)+') — '+esc(clashText(z.c,z.x))+'</button></li>';}).join("")+'</ul></div>';
+}
+
+/* 오늘 현황 */
+function vNow(){
+  var l=onDay(TODAY),now=nowMin();
+  var done=l.filter(function(c){return c.status==="done";}).length,act=l.filter(function(c){return c.status==="in"||c.status==="op"||c.status==="rec";}).length;
+  var miss=l.filter(function(c){return c.status==="plan"&&prepN(c)<3;}).length,cl=dayClashes(TODAY);
+  var h='<dl class="sum num"><div><dt>오늘 예약</dt><dd>'+l.length+'</dd></div><div><dt>진행 중</dt><dd>'+act+'</dd></div><div><dt>끝남</dt><dd>'+done+'</dd></div>'+
+    '<div><dt>준비 덜 됨</dt><dd'+(miss?' class="bad"':'')+'>'+miss+'</dd></div><div><dt>겹침</dt><dd'+(cl.length?' class="bad"':'')+'>'+cl.length+'</dd></div></dl>';
+  h+=warnBox(cl,"시간이 겹치는 예약");
+  h+='<div class="rooms">'+db.rooms.map(function(r){
+    var rl=l.filter(function(c){return c.room===r.id;});
+    var cu=rl.filter(function(c){return c.status==="in"||c.status==="op"||c.status==="rec";})[0];
+    var up=rl.filter(function(c){return c.status==="plan";});
+    var nx=up[0],rest=rl.filter(function(c){return c!==cu&&c!==nx;});
+    var x='<section class="room"><header><h2>'+esc(r.name)+'</h2><span class="m num">'+rl.length+'건 · 남음 '+up.length+'</span></header>';
+    if(cu){
+      var s=cu.t.op?tm(cu.t.op):tm(cu.start),el=now-s,exp=endOf(cu),overMin=cu.status==="op"?now-(s+(+cu.dur)):0;
+      x+='<div class="now live"><div class="k">지금 '+stt(cu)+(clashes(cu,l).length?'<span class="ovl">겹침</span>':'')+'</div>'+
+        '<button type="button" class="open" data-open="'+cu.id+'"><div class="pet">'+esc(cu.pet)+'<small>'+esc(cu.sp)+' · '+esc(cu.breed)+'</small></div><div class="op">'+esc(cu.op)+'</div></button>'+
+        '<div class="who">집도 '+esc(cu.surgeon)+' · 마취 '+esc(cu.anes)+'</div>'+
+        '<div class="tm num">'+(cu.status==="op"?'수술 시작 <b>'+esc(cu.t.op||cu.start)+'</b> · '+Math.max(0,el)+'분 지났습니다'+(overMin>0?' · <span class="over">예정보다 '+overMin+'분 길어지고 있습니다</span>':' · 예정 끝 '+hm(s+(+cu.dur))):
+          cu.status==="rec"?'회복 시작 <b>'+esc(cu.t.rec||hm(exp))+'</b>':'입실 <b>'+esc(cu.t.in||"")+'</b> · 예정 시작 '+esc(cu.start))+'</div>'+
+        '<div class="acts">'+(NEXT[cu.status]?'<button type="button" class="btn sm pri" data-adv="'+cu.id+'">'+NEXT[cu.status][1]+'</button>':'')+'<button type="button" class="btn sm" data-open="'+cu.id+'">자세히</button></div></div>';
+    }else x+='<div class="now"><div class="k">지금</div><p class="idle">비어 있습니다.</p></div>';
+    if(nx){
+      var miss2=PREP.filter(function(p){return !nx.prep[p[0]];}).map(function(p){return p[1];});
+      x+='<div class="nx"><div class="k">다음 · <time>'+esc(nx.start)+'</time>'+(clashes(nx,l).length?'<span class="ovl">겹침</span>':'')+'</div>'+
+        '<button type="button" class="open" data-open="'+nx.id+'"><div class="l1">'+esc(nx.pet)+' · '+esc(nx.op)+'</div></button>'+
+        '<div class="l2">집도 '+esc(nx.surgeon)+' · 마취 '+esc(nx.anes)+' · 예상 '+durTxt(+nx.dur)+'</div>'+
+        '<div class="l2">'+(miss2.length?'<span class="prep no">아직 안 된 준비: '+miss2.join(", ")+'</span>':'<span class="prep">준비 3/3 끝났습니다</span>')+'</div>'+
+        (cu?'':'<div class="acts" style="margin-top:8px"><button type="button" class="btn sm pri" data-adv="'+nx.id+'">입실</button></div>')+'</div>';
+    }
+    if(rest.length)x+='<ol>'+rest.map(function(c){return '<li class="'+(c.status==="done"?"dn":"")+'"><time>'+esc(c.start)+'</time><button type="button" class="open" data-open="'+c.id+'">'+esc(c.pet)+' · '+esc(c.op)+'</button>'+(c.status==="done"?'<span style="margin-left:auto">끝남</span>':(clashes(c,l).length?'<span class="ovl">겹침</span>':''))+'</li>';}).join("")+'</ol>';
+    if(!rl.length)x+='<div class="nx"><p class="idle">오늘 잡힌 예약이 없습니다.</p></div>';
+    return x+'</section>';
+  }).join("")+'</div>';
+  return h;
+}
+
+/* 하루 일정 */
+var PPM=1.15;
+function dayRange(l){var s=DAYSTART,e=DAYEND;l.forEach(function(c){s=Math.min(s,Math.floor(tm(c.start)/60)*60);e=Math.max(e,Math.ceil(endOf(c)/60)*60);});return [s,e];}
+function vDay(){
+  var d=ui.day,l=onDay(d),rg=dayRange(l),H=(rg[1]-rg[0])*PPM,cl=dayClashes(d);
+  var bad={};cl.forEach(function(z){bad[z.c.id]=1;bad[z.x.o.id]=1;});
+  var h='<div class="dbar"><button type="button" class="ib" data-dd="-1" aria-label="전날">'+ICON.l+'</button><span class="lbl num">'+kd(d)+'</span><button type="button" class="ib" data-dd="1" aria-label="다음 날">'+ICON.r+'</button>'+
+    (d!==TODAY?'<button type="button" class="btn sm ghost" data-dd="0">오늘</button>':'')+'<span class="sp"></span><input type="date" id="dpick" value="'+d+'" aria-label="날짜 고르기"><button type="button" class="btn sm" data-act="printday">인쇄</button></div>';
+  h+=warnBox(cl,"시간이 겹치는 예약");
+  var cols=db.rooms.length;
+  h+='<div class="tl-wrap" id="tlw"><div class="tl" style="grid-template-columns:44px repeat('+cols+',minmax(104px,1fr))">';
+  h+='<div class="hd"></div>'+db.rooms.map(function(r){var n=l.filter(function(c){return c.room===r.id;}).length;return '<div class="hd">'+esc(r.name)+'<small class="num">'+n+'건</small></div>';}).join("");
+  var gut='<div class="gut" style="height:'+H+'px">';
+  for(var m=rg[0];m<=rg[1];m+=60)gut+='<span class="num" style="top:'+((m-rg[0])*PPM)+'px">'+(m===rg[0]?"":hm(m))+'</span>';
+  h+=gut+'</div>';
+  var nm=nowMin(),showNow=d===TODAY&&nm>=rg[0]&&nm<=rg[1];
+  db.rooms.forEach(function(r){
+    var x='<div class="col" style="height:'+H+'px">';
+    for(var m=rg[0];m<rg[1];m+=30)x+='<button type="button" class="slot'+(m%60===0?" h":"")+'" style="top:'+((m-rg[0])*PPM)+'px;height:'+(30*PPM)+'px" data-slot="'+r.id+'|'+hm(m)+'" aria-label="'+esc(r.name)+' '+hm(m)+' 예약 추가"></button>';
+    l.filter(function(c){return c.room===r.id;}).forEach(function(c){
+      var top=(tm(c.start)-rg[0])*PPM,ht=Math.max(34,(+c.dur)*PPM-2);
+      x+='<button type="button" class="blk s-'+c.status+(bad[c.id]?" bad":"")+'" style="top:'+top+'px;height:'+ht+'px" data-open="'+c.id+'">'+
+        '<b class="num">'+esc(c.start)+'–'+hm(endOf(c))+(bad[c.id]?' <span class="ovl">겹침</span>':'')+'</b><span class="o">'+esc(c.pet)+' · '+esc(c.op)+'</span>'+
+        '<span class="p">'+esc(c.surgeon)+' / '+esc(c.anes)+'</span><span class="p">'+SN[c.status]+(c.status==="plan"?" · 준비 "+prepN(c)+"/3":"")+'</span></button>';
+    });
+    if(showNow)x+='<div class="nowline" style="top:'+((nm-rg[0])*PPM)+'px"></div>';
+    h+=x+'</div>';
+  });
+  h+='</div></div>';
+  h+='<div class="legend"><span><i></i>예정·진행</span><span><i class="o"></i>수술 중</span><span><i class="d"></i>끝남</span><span><i class="x"></i>겹침</span><span>빈칸을 누르시면 그 시각으로 예약하실 수 있습니다.</span></div>';
+  return h;
+}
+function scrollToNow(){window.scrollTo(0,0);}
+
+/* 주간 */
+function vWeek(){
+  var days=[];for(var i=0;i<6;i++)days.push(add(ui.wk,i));
+  var last=days[5],lbl=sd(ui.wk).split(" ")[0]+" – "+sd(last).split(" ")[0];
+  var all=[];days.forEach(function(d){all=all.concat(dayClashes(d));});
+  var h='<div class="dbar"><button type="button" class="ib" data-wk="-7" aria-label="이전 주">'+ICON.l+'</button><span class="lbl num">'+lbl+'</span><button type="button" class="ib" data-wk="7" aria-label="다음 주">'+ICON.r+'</button>'+
+    (ui.wk!==monOf(TODAY)?'<button type="button" class="btn sm ghost" data-wk="0">이번 주</button>':'')+'<span class="sp"></span></div>';
+  h+=warnBox(all,"이 주에 시간이 겹치는 예약");
+  h+='<div class="week">'+days.map(function(d){
+    var l=onDay(d),bad={};dayClashes(d).forEach(function(z){bad[z.c.id]=1;bad[z.x.o.id]=1;});
+    var mins=l.reduce(function(s,c){return s+(+c.dur);},0);
+    return '<section class="day'+(d===TODAY?" today":"")+'"><button type="button" class="dh" data-day="'+d+'"><b>'+sd(d)+'</b>'+(d===TODAY?'<span class="stt s-in">오늘</span>':'')+'<span class="n num">'+l.length+'건 · '+durTxt(mins)+'</span></button>'+
+      db.rooms.map(function(r){var rl=l.filter(function(c){return c.room===r.id;});
+        return '<div class="rm"><h4>'+esc(r.name)+'</h4>'+(rl.length?rl.map(function(c){return '<button type="button" class="it'+(bad[c.id]?" bad":"")+(c.status==="done"?" dn":"")+'" data-open="'+c.id+'"><time>'+esc(c.start)+'</time>'+esc(c.pet)+' · '+esc(c.op)+(bad[c.id]?' (겹침)':'')+'</button>';}).join(""):'<p class="none">없습니다</p>')+'</div>';
+      }).join("")+'</section>';
+  }).join("")+'</div>';
+  h+='<p class="legend">일요일은 정기 수술을 잡지 않아 뺐습니다. 날짜를 누르시면 그날 시간표로 갑니다.</p>';
+  return h;
+}
+
+/* 수술 전 준비 */
+function vPrep(){
+  var d=ui.pdate,l=onDay(d).filter(function(c){return c.status!=="done";});
+  var h='<div class="lede"><h2>수술 전 준비 확인</h2><p>금식 안내, 동의서, 혈액검사 완료 여부만 체크합니다. 검사 결과를 읽고 판단하는 일은 담당 수의사가 하며, 이 화면은 수치를 다루지 않습니다.</p></div>';
+  h+='<div class="chips" role="group" aria-label="날짜"><button type="button" data-pd="'+TODAY+'" aria-pressed="'+(d===TODAY)+'">오늘</button><button type="button" data-pd="'+add(TODAY,1)+'" aria-pressed="'+(d===add(TODAY,1))+'">내일</button><button type="button" data-pd="'+add(TODAY,2)+'" aria-pressed="'+(d===add(TODAY,2))+'">모레</button><input type="date" id="ppick" value="'+d+'" aria-label="날짜 고르기"><span class="num" style="margin-left:4px;font-size:14px;color:var(--ink-3)">'+kd(d)+'</span></div>';
+  if(!l.length)return h+'<p class="tot">이 날은 준비할 수술이 없습니다.</p>';
+  var cnt={};PREP.forEach(function(p){cnt[p[0]]=l.filter(function(c){return !c.prep[p[0]];}).length;});
+  h+='<table class="pr"><thead><tr><th scope="col">시각 · 환자 · 수술</th>'+PREP.map(function(p){return '<th scope="col">'+p[1]+'</th>';}).join("")+'</tr></thead><tbody>'+
+    l.map(function(c){var all=prepN(c)===3;
+      return '<tr class="'+(all?"all":"")+'"><td><button type="button" class="open" data-open="'+c.id+'"><div class="l1 num">'+esc(c.start)+' '+esc(c.pet)+'</div><div class="l2">'+esc(room(c.room).name)+' · '+esc(c.op)+' · '+esc(c.owner)+' 보호자님</div></button></td>'+
+        PREP.map(function(p){return '<td><button type="button" class="tk" data-tk="'+c.id+'|'+p[0]+'" aria-pressed="'+!!c.prep[p[0]]+'" aria-label="'+esc(c.pet)+' '+p[1]+'">'+ICON.ok+'</button></td>';}).join("")+'</tr>';}).join("")+'</tbody></table>';
+  h+='<p class="tot num">아직 안 된 항목 — 금식 안내 '+cnt.fast+'건 · 동의서 '+cnt.consent+'건 · 혈액검사 '+cnt.blood+'건</p>';
+  return h;
+}
+
+/* ---------- 시트 ---------- */
+function vSheet(m){
+  var h='<div class="scrim" data-scrim><div class="sheet" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="shT">';
+  if(m.t==="form")h+=vForm(m);
+  else if(m.t==="view")h+=vView(byId(m.id));
+  else if(m.t==="rooms")h+=vRooms();
+  return h+'</div></div>';
+}
+function vForm(m){
+  var c=m.id?byId(m.id):null;
+  var e=c||{date:m.date||(cur.view==="day"?ui.day:TODAY),room:m.room||db.rooms[0].id,start:m.start||"09:00",dur:60,pet:"",sp:"개",breed:"",owner:"",op:"",surgeon:"",anes:"",memo:"",prep:{}};
+  var h='<h3 id="shT">'+(c?"예약 고치기":"수술 예약")+'</h3><p class="sub">'+(c?esc(c.pet)+" · "+esc(c.op):"시간이 겹치면 저장하기 전에 아래에 바로 알려 드립니다.")+'</p><form id="fm" autocomplete="off">';
+  h+='<fieldset><legend>언제 · 어디서</legend><div class="grid g2">'+
+    '<div><label class="f" for="f-date">날짜</label><input type="date" id="f-date" name="date" required value="'+esc(e.date)+'"></div>'+
+    '<div><label class="f" for="f-room">수술실</label><select id="f-room" name="room">'+db.rooms.map(function(r){return '<option value="'+r.id+'"'+(r.id===e.room?" selected":"")+'>'+esc(r.name)+'</option>';}).join("")+'</select></div>'+
+    '<div><label class="f" for="f-start">시작 시각</label><input type="time" id="f-start" name="start" step="300" required value="'+esc(e.start)+'"></div>'+
+    '<div><label class="f" for="f-dur">예상 시간(분)</label><input type="number" id="f-dur" name="dur" min="10" max="600" step="5" inputmode="numeric" required value="'+esc(e.dur)+'">'+
+    '<div class="durs" role="group" aria-label="자주 쓰는 시간">'+[30,45,60,90,120,180].map(function(n){return '<button type="button" data-dur="'+n+'" aria-pressed="'+(+e.dur===n)+'">'+durTxt(n)+'</button>';}).join("")+'</div></div></div></fieldset>';
+  h+='<fieldset><legend>환자 · 수술</legend><div class="grid g2">'+
+    '<div><label class="f" for="f-pet">환자 이름</label><input type="text" id="f-pet" name="pet" required value="'+esc(e.pet)+'"></div>'+
+    '<div><label class="f" for="f-owner">보호자</label><input type="text" id="f-owner" name="owner" value="'+esc(e.owner)+'"></div>'+
+    '<div><label class="f" for="f-sp">종</label><select id="f-sp" name="sp">'+["개","고양이","기타"].map(function(s){return '<option'+(e.sp===s?" selected":"")+'>'+s+'</option>';}).join("")+'</select></div>'+
+    '<div><label class="f" for="f-breed">품종</label><input type="text" id="f-breed" name="breed" value="'+esc(e.breed)+'"></div></div>'+
+    '<div style="margin-top:12px"><label class="f" for="f-op">수술명</label><input type="text" id="f-op" name="op" list="opl" required value="'+esc(e.op)+'"><datalist id="opl">'+OPS.map(function(o){return '<option value="'+esc(o)+'">';}).join("")+'</datalist></div>'+
+    '<div class="grid g2" style="margin-top:12px"><div><label class="f" for="f-sur">집도의</label><input type="text" id="f-sur" name="surgeon" list="sl" required value="'+esc(e.surgeon)+'"><datalist id="sl">'+SURGEONS.map(function(o){return '<option value="'+o+'">';}).join("")+'</datalist></div>'+
+    '<div><label class="f" for="f-anes">마취 담당</label><input type="text" id="f-anes" name="anes" list="al" required value="'+esc(e.anes)+'"><datalist id="al">'+ANES.map(function(o){return '<option value="'+o+'">';}).join("")+'</datalist></div></div>'+
+    '<div style="margin-top:12px"><label class="f" for="f-memo">메모</label><textarea id="f-memo" name="memo" rows="2" placeholder="수술 부위, 준비물, 전달 사항">'+esc(e.memo)+'</textarea></div></fieldset>';
+  h+='<fieldset><legend>수술 전 준비 (체크만 합니다)</legend>'+PREP.map(function(p){return '<label class="chk"><input type="checkbox" name="p-'+p[0]+'"'+(e.prep[p[0]]?" checked":"")+'>'+p[1]+'</label>';}).join("")+'</fieldset>';
+  h+='<div id="fprev" aria-live="polite" style="margin-top:14px"></div>';
+  h+='<div class="foot2">'+(c?'<button type="button" class="btn ghost dan l" data-act="del">삭제</button>':'')+'<button type="button" class="btn ghost" data-act="close">닫기</button><button type="submit" class="btn pri" id="fsave">'+(c?"고친 내용 저장":"예약")+'</button></div></form>';
+  return h;
+}
+function formData(){
+  var f=$("#fm");if(!f)return null;var o={prep:{}};
+  Array.prototype.forEach.call(f.elements,function(el){if(!el.name)return;if(el.name.indexOf("p-")===0)o.prep[el.name.slice(2)]=el.checked;else o[el.name]=el.value.trim();});
+  o.dur=Math.max(5,parseInt(o.dur,10)||0);return o;
+}
+function formPreview(){
+  var o=formData(),box=$("#fprev");if(!o||!box)return;
+  if(!o.date||!o.start){box.innerHTML="";return;}
+  o.id=cur.modal.id||"_new";o.status="plan";
+  var cl=clashes(o,db.cases.filter(function(x){return x.date===o.date&&live(x);}));
+  box.innerHTML=cl.length?'<div class="warn" style="margin:0"><b>겹치는 예약이 있습니다</b><ul>'+cl.map(function(x){return '<li>'+esc(clashText(o,x))+'</li>';}).join("")+'</ul><p class="hint" style="color:inherit">그대로 저장하실 수도 있습니다. 보드에는 겹침으로 표시됩니다.</p></div>':
+    '<p class="hint num">'+esc(room(o.room).name)+' '+esc(o.start)+'–'+hm(tm(o.start)+o.dur)+' · 겹치는 예약이 없습니다.</p>';
+  var b=$("#fsave");if(b)b.textContent=cl.length?"겹치지만 저장":(cur.modal.id?"고친 내용 저장":"예약");
+  Array.prototype.forEach.call(document.querySelectorAll(".durs button"),function(x){x.setAttribute("aria-pressed",String(+x.dataset.dur===o.dur));});
+}
+function vView(c){
+  var cl=clashes(c);
+  var h='<h3 id="shT">'+esc(c.pet)+' · '+esc(c.op)+'</h3><p class="sub num">'+kd(c.date)+' · '+esc(room(c.room).name)+' · '+esc(c.start)+'–'+hm(endOf(c))+' ('+durTxt(+c.dur)+')</p>';
+  if(cl.length)h+='<div class="warn"><b>겹침</b><ul>'+cl.map(function(x){return '<li>'+esc(clashText(c,x))+'</li>';}).join("")+'</ul></div>';
+  h+='<div class="stbar" role="group" aria-label="진행 상태">'+STATS.map(function(s){return '<button type="button" data-st="'+s[0]+'" aria-pressed="'+(c.status===s[0])+'">'+s[1]+'</button>';}).join("")+'</div>';
+  var tl=[];if(c.t.in)tl.push("입실 "+c.t.in);if(c.t.op)tl.push("수술 시작 "+c.t.op);if(c.t.rec)tl.push("회복 "+c.t.rec);if(c.t.done)tl.push("끝남 "+c.t.done);
+  h+='<p class="times num">'+(tl.length?tl.join(" · "):"상태를 바꾸시면 그 시각이 기록됩니다.")+'</p>';
+  h+='<dl class="kv"><dt>환자</dt><dd>'+esc(c.pet)+' · '+esc(c.sp)+' · '+esc(c.breed)+'</dd><dt>보호자</dt><dd>'+esc(c.owner)+'</dd><dt>집도의</dt><dd>'+esc(c.surgeon)+'</dd><dt>마취 담당</dt><dd>'+esc(c.anes)+'</dd>'+(c.memo?'<dt>메모</dt><dd>'+esc(c.memo)+'</dd>':'')+'</dl>';
+  h+='<div class="ck"><div style="font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--ink-3);border-bottom:1px solid var(--rule);padding-bottom:6px">수술 전 준비</div>'+
+    PREP.map(function(p){return '<label class="chk"><input type="checkbox" data-pp="'+p[0]+'"'+(c.prep[p[0]]?" checked":"")+'>'+p[1]+'</label>';}).join("")+'<p class="hint">완료 여부만 기록합니다. 검사 결과 판단은 담당 수의사가 합니다.</p></div>';
+  h+='<div class="foot2"><button type="button" class="btn ghost" data-act="close">닫기</button><button type="button" class="btn" data-act="edit">시간·내용 고치기</button>'+(NEXT[c.status]?'<button type="button" class="btn pri" data-adv="'+c.id+'">'+NEXT[c.status][1]+'</button>':'')+'</div>';
+  return h;
+}
+function vRooms(){
+  return '<h3 id="shT">수술실 이름·개수</h3><p class="sub">수술실을 더하거나 이름을 바꾸실 수 있습니다. 예약이 남아 있는 방은 지울 수 없습니다.</p><form id="fr">'+
+    db.rooms.map(function(r,i){var n=db.cases.filter(function(c){return c.room===r.id&&live(c);}).length;
+      return '<div class="row" style="margin-bottom:8px"><input type="text" name="r-'+r.id+'" value="'+esc(r.name)+'" aria-label="방 '+(i+1)+' 이름" style="flex:1 1 200px" required><span class="num" style="font-size:13px;color:var(--ink-3);min-width:4.5em">예약 '+n+'건</span><button type="button" class="btn sm ghost dan" data-rmroom="'+r.id+'"'+(n||db.rooms.length<2?" disabled":"")+'>지우기</button></div>';}).join("")+
+    (db.rooms.length<6?'<button type="button" class="btn sm" data-act="addroom">'+ICON.plus+'수술실 더하기</button>':'')+
+    '<div class="foot2"><button type="button" class="btn ghost" data-act="close">닫기</button><button type="submit" class="btn pri">저장</button></div></form>';
+}
+
+/* ---------- 동작 ---------- */
+function setStatus(c,s){
+  if(c.status===s)return;
+  var t=hm(nowMin());c.status=s;
+  if(s==="plan"){c.t={};}
+  else if(s!=="cancel"&&!c.t[s])c.t[s]=t;
+  save();
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest("button,[data-scrim]");if(!t||t.disabled)return;
+  if(t.hasAttribute("data-scrim")){if(e.target===t)closeSheet();return;}
+  var d=t.dataset;
+  if(d.tab){if(d.tab!==cur.view){if(d.tab==="day")ui.day=TODAY;go({view:d.tab});}return;}
+  if(d.open){openSheet({t:"view",id:d.open});return;}
+  if(d.adv){var c=byId(d.adv);if(c&&NEXT[c.status]){var ns=NEXT[c.status][0];setStatus(c,ns);render();toast(c.pet+" · "+SN[ns]+"(으)로 바꿨습니다");}return;}
+  if(d.st&&cur.modal&&cur.modal.t==="view"){var c2=byId(cur.modal.id);setStatus(c2,d.st);render();return;}
+  if(d.slot){var p=d.slot.split("|");openSheet({t:"form",date:ui.day,room:p[0],start:p[1]});return;}
+  if(d.dd!=null){ui.day=d.dd==="0"?TODAY:add(ui.day,+d.dd);history.replaceState({app:1,s:cur,ui:ui},"");render();return;}
+  if(d.wk!=null){ui.wk=d.wk==="0"?monOf(TODAY):add(ui.wk,+d.wk);history.replaceState({app:1,s:cur,ui:ui},"");render();return;}
+  if(d.day){ui.day=d.day;go({view:"day"});return;}
+  if(d.pd){ui.pdate=d.pd;history.replaceState({app:1,s:cur,ui:ui},"");render();return;}
+  if(d.tk){var q=d.tk.split("|"),c3=byId(q[0]);c3.prep[q[1]]=!c3.prep[q[1]];save();render();return;}
+  if(d.dur){var f=$("#f-dur");if(f){f.value=d.dur;formPreview();}return;}
+  if(d.rmroom){db.rooms=db.rooms.filter(function(r){return r.id!==d.rmroom;});save();render();return;}
+  switch(d.act){
+    case "new":openSheet({t:"form"});break;
+    case "close":closeSheet();break;
+    case "edit":var id=cur.modal.id;cur.modal={t:"form",id:id};history.replaceState({app:1,s:cur,ui:ui},"");render();break;
+    case "del":var c4=byId(cur.modal.id);if(c4&&confirm(c4.pet+" 예약을 삭제할까요? 되돌릴 수 없습니다. 미루어진 수술이면 삭제하지 말고 상태를 '취소'로 바꾸셔도 됩니다.")){db.cases=db.cases.filter(function(x){return x.id!==c4.id;});save();history.back();toast("삭제했습니다");}break;
+    case "rooms":openSheet({t:"rooms"});break;
+    case "addroom":var ids=db.rooms.map(function(r){return r.id;}),k=1;while(ids.indexOf("r"+k)>=0)k++;db.rooms.push({id:"r"+k,name:"새 수술실 "+k});save();render();break;
+    case "printday":printDay();break;
+    case "reset":if(confirm("입력하신 내용을 지우고 예시 데이터로 되돌릴까요?")){db=seed();save();ui={day:TODAY,wk:monOf(TODAY),pdate:TODAY};cur={view:"now"};history.pushState({app:1,s:cur,ui:ui},"");render(true);toast("예시 데이터로 되돌렸습니다");}break;
+  }
+});
+document.addEventListener("input",function(e){if(e.target.closest("#fm"))formPreview();});
+document.addEventListener("change",function(e){
+  var t=e.target;
+  if(t.closest("#fm")){formPreview();return;}
+  if(t.id==="dpick"&&t.value){ui.day=t.value;history.replaceState({app:1,s:cur,ui:ui},"");render();return;}
+  if(t.id==="ppick"&&t.value){ui.pdate=t.value;history.replaceState({app:1,s:cur,ui:ui},"");render();return;}
+  if(t.dataset.pp&&cur.modal){var c=byId(cur.modal.id);c.prep[t.dataset.pp]=t.checked;save();renderTabs();var m=$("#main");if(m)m.innerHTML=cur.view==="day"?vDay():cur.view==="week"?vWeek():cur.view==="prep"?vPrep():vNow();return;}
+});
+document.addEventListener("submit",function(e){
+  e.preventDefault();var f=e.target;
+  if(f.id==="fm"){
+    var o=formData();if(!o)return;
+    if(!db.rooms.some(function(r){return r.id===o.room;})){toast("수술실을 골라 주십시오");return;}
+    var c=cur.modal.id?byId(cur.modal.id):null,isNew=!c;
+    if(!c){c={id:uid(),status:"plan",t:{}};db.cases.push(c);}
+    ["date","room","start","dur","pet","sp","breed","owner","op","surgeon","anes","memo","prep"].forEach(function(k){c[k]=o[k];});
+    save();
+    var cl=clashes(c).length;
+    ui.day=c.date;
+    if(isNew){cur={view:"day"};history.replaceState({app:1,s:cur,ui:ui},"");render(true);}
+    else history.back();
+    toast((isNew?c.pet+" 예약을 잡았습니다":"저장했습니다")+(cl?" · 겹치는 예약이 "+cl+"건 있습니다":""));
+    return;
+  }
+  if(f.id==="fr"){
+    Array.prototype.forEach.call(f.elements,function(el){if(el.name&&el.name.indexOf("r-")===0){var r=room(el.name.slice(2));if(el.value.trim())r.name=el.value.trim();}});
+    save();history.back();toast("수술실을 저장했습니다");
+  }
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&cur.modal)closeSheet();});
+function printDay(){
+  var d=ui.day,l=onDay(d),bad={};dayClashes(d).forEach(function(z){bad[z.c.id]=1;bad[z.x.o.id]=1;});
+  $("#printRoot").innerHTML='<h1>수술실 일정 · '+kd(d)+'</h1><p>VIP동물의료센터 서초점 · 인쇄 '+kd(TODAY)+' '+hm(nowMin())+'</p>'+
+    '<table class="ptab"><thead><tr><th>수술실</th><th>시각</th><th>환자</th><th>보호자</th><th>수술명</th><th>집도의</th><th>마취 담당</th><th>금식 안내</th><th>동의서</th><th>혈액검사</th><th>메모</th></tr></thead><tbody>'+
+    db.rooms.map(function(r){return l.filter(function(c){return c.room===r.id;}).map(function(c){
+      return '<tr><td>'+esc(r.name)+'</td><td>'+esc(c.start)+'–'+hm(endOf(c))+(bad[c.id]?' (겹침)':'')+'</td><td>'+esc(c.pet)+' ('+esc(c.sp)+' · '+esc(c.breed)+')</td><td>'+esc(c.owner)+'</td><td>'+esc(c.op)+'</td><td>'+esc(c.surgeon)+'</td><td>'+esc(c.anes)+'</td>'+
+        PREP.map(function(p){return '<td>'+(c.prep[p[0]]?"완료":"□")+'</td>';}).join("")+'<td>'+esc(c.memo)+'</td></tr>';}).join("");}).join("")+'</tbody></table>';
+  setTimeout(function(){window.print();},60);
+}
+
+load();render();
+setInterval(function(){
+  var t=iso(new Date());if(t!==TODAY){TODAY=t;}
+  renderClock();
+  if(!cur.modal&&(cur.view==="now"||cur.view==="day")){var y=window.scrollY;$("#main").innerHTML=cur.view==="day"?vDay():vNow();window.scrollTo(0,y);}
+},30000);
+})();
+</script>
+</body>
+</html>

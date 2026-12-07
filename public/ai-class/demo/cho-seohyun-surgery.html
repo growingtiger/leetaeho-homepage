@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141716" media="(prefers-color-scheme: dark)">
+<title>수술기록지 · 조서현 원장님을 위한 시제품</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+/* 같은 묶음의 종이·먹색·청록. 수술기록지는 종이 양식이 주인공이라
+   화면에서도 A4 한 장을 그대로 보여 주고, 목록은 왼쪽(넓은 화면) 또는 첫 화면(휴대폰)에 둔다.
+   기록지 종이는 화면 모드와 관계없이 흰 바탕. */
+:root{
+  --bg:#f3f2ee; --paper:#fcfbf8; --sunk:#e9e7e1;
+  --ink:#1a1d1c; --ink-2:#434847; --ink-3:#656b69;
+  --rule:#d4d1c9; --rule-2:#e6e3dc;
+  --acc:#1f5a55; --acc-ink:#f4fbfa; --acc-wash:#dfebe9;
+  --warn:#9a4a1c; --warn-wash:#f4e4d8;
+  --scrim:rgb(20 23 22 / .45);
+  --serif:"Noto Serif KR","AppleMyungjo","Batang",serif;
+  --sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --r:3px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#141716; --paper:#1b1f1e; --sunk:#232827;
+  --ink:#e6e8e4; --ink-2:#c0c5c1; --ink-3:#979e9a;
+  --rule:#353b39; --rule-2:#272c2b;
+  --acc:#7fc0b6; --acc-ink:#0f1a18; --acc-wash:#1c302d;
+  --warn:#e3a074; --warn-wash:#3a2a1d; --scrim:rgb(0 0 0 / .6);
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.lock{overflow:hidden}
+h1,h2,h3,h4,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.n{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:16px}
+@media(min-width:768px){.wrap{padding-inline:28px}}
+
+.edu{background:var(--sunk);color:var(--ink-2);font-size:13px;line-height:1.5;padding:8px 16px;text-align:center;border-bottom:1px solid var(--rule)}
+.idline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding-block:8px;font-size:13px;color:var(--ink-3)}
+.idline b{color:var(--ink);font-weight:500}
+header.mast{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 0 14px;border-bottom:2px solid var(--ink)}
+header.mast h1{font-family:var(--serif);font-weight:600;font-size:24px;letter-spacing:-.02em}
+header.mast h1 small{font-family:var(--sans);font-size:13px;font-weight:400;color:var(--ink-3);margin-left:10px;letter-spacing:0}
+@media(max-width:560px){header.mast h1 small{display:block;margin:2px 0 0}}
+
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:var(--r);border:1px solid var(--rule);background:var(--paper);font-size:15px;font-weight:500;line-height:1.25;white-space:nowrap}
+.btn:hover{background:var(--sunk)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn.quiet{border-color:transparent;background:none;color:var(--ink-2)}
+.btn.sm{min-height:38px;padding:5px 11px;font-size:14px}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+.link{border:0;background:none;padding:0;color:var(--acc);text-decoration:underline;text-underline-offset:3px;font-weight:500;min-height:40px}
+.link.warn{color:var(--warn)}
+label.f{display:block;font-size:14px;color:var(--ink-2);margin-bottom:4px}
+label.f em{font-style:normal;color:var(--warn);margin-left:3px}
+input[type=text],input[type=date],input[type=time],input[type=number],input[type=search],select,textarea{width:100%;min-height:46px;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper);padding:9px 12px;font-size:16px;line-height:1.45}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-wash)}
+
+/* 큰 틀: 목록 | 상세 */
+.lay{display:block;padding-top:0}
+.listpane{padding-top:16px}
+.detail{padding:16px 0 56px;min-width:0}
+@media(min-width:1040px){
+  .lay{display:grid;grid-template-columns:360px minmax(0,1fr);gap:0 32px;align-items:start}
+  .listpane{position:sticky;top:0;max-height:100vh;overflow:auto;padding:16px 16px 40px 0;border-right:1px solid var(--rule)}
+  .lay.mob-detail .listpane,.lay.mob-list .listpane{display:block}
+  .lay.mob-list .detail,.lay.mob-detail .detail{display:block}
+  .back{display:none!important}
+}
+@media(max-width:1039px){.lay.mob-detail .listpane{display:none}.lay.mob-list .detail{display:none}}
+
+.tools{display:flex;gap:8px;align-items:center}
+.tools .q{flex:1}
+.fl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fl select{width:auto;min-height:38px;padding:4px 10px;font-size:14.5px;flex:1 1 120px}
+.cnt{font-size:13px;color:var(--ink-3);margin:12px 0 4px}
+ol.recs{list-style:none;margin:0;padding:0}
+ol.recs li button{display:block;width:100%;text-align:left;border:0;background:none;border-bottom:1px solid var(--rule-2);padding:12px 8px 12px 10px;border-left:3px solid transparent}
+ol.recs li button:hover{background:var(--sunk)}
+ol.recs li button[aria-current="true"]{border-left-color:var(--acc);background:var(--paper)}
+ol.recs .l1{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+ol.recs .dt{font-size:13px;color:var(--ink-3);min-width:5.4em}
+ol.recs .pt{font-weight:600;font-size:16px}
+ol.recs .sp{font-size:13px;color:var(--ink-3)}
+ol.recs .op{font-size:15px;margin-top:1px;color:var(--ink)}
+ol.recs .l3{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--ink-3);margin-top:2px;align-items:center}
+.st{display:inline-block;font-size:12px;font-weight:500;padding:0 7px;border-radius:var(--r);line-height:20px;white-space:nowrap}
+.st.draft{background:var(--warn-wash);color:var(--warn)}
+.st.done{border:1px solid var(--acc);color:var(--acc);line-height:18px}
+.empty{padding:14px 0;color:var(--ink-3);font-size:15px}
+
+/* 상세 머리 */
+.dhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.dhead .sp{flex:1}
+.dhead .stline{font-size:14px;color:var(--ink-2)}
+.back{margin-right:4px}
+.welcome{padding:28px 0;max-width:40em}
+.welcome h2{font-family:var(--serif);font-weight:600;font-size:21px}
+.welcome p{color:var(--ink-2);margin-top:8px;font-size:15px}
+
+/* A4 기록지 (화면·인쇄 공통) */
+.stage{background:var(--sunk);padding:18px;border-radius:var(--r);overflow-x:auto}
+@media(max-width:600px){.stage{padding:0;background:none;margin:0 -16px}}
+.a4{--k:#111;--k2:#444;--line:#888;--line2:#c8c8c8;background:#fff;color:var(--k);width:100%;max-width:794px;margin:0 auto;padding:40px 44px;font-size:13.5px;line-height:1.55;box-shadow:0 1px 3px rgb(0 0 0 / .12);color-scheme:light}
+@media(max-width:600px){.a4{padding:22px 16px;box-shadow:none;font-size:13.5px}}
+.a4 .top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--k);padding-bottom:8px;gap:12px}
+.a4 .top h2{font-family:var(--serif);font-weight:600;font-size:24px;letter-spacing:.18em}
+.a4 .top .hp{text-align:right;font-size:12px;color:var(--k2);line-height:1.45}
+.a4 .top .hp b{display:block;font-size:13.5px;color:var(--k);font-weight:600}
+.a4 table.fm{width:100%;border-collapse:collapse;margin-top:10px;table-layout:fixed}
+.a4 table.fm th,.a4 table.fm td{border:1px solid var(--line);padding:5px 7px;vertical-align:top;text-align:left}
+.a4 table.fm th{background:#f2f2f0;font-weight:500;font-size:12px;color:var(--k2);width:15%;white-space:nowrap}
+@media(max-width:600px){.a4 table.fm th{white-space:normal}}
+.a4 .sec{margin-top:14px;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--k2);border-bottom:1px solid var(--k);padding-bottom:3px}
+.a4 .free{border:1px solid var(--line);border-top:0;padding:8px 10px;min-height:120px;white-space:pre-wrap}
+.a4 .free.s{min-height:54px}
+.a4 .blank{color:#999}
+.a4 table.mt{width:100%;border-collapse:collapse;font-size:12.5px}
+.a4 table.mt th,.a4 table.mt td{border:1px solid var(--line);border-top:0;padding:4px 7px;text-align:left}
+.a4 table.mt th{background:#f2f2f0;font-weight:500;color:var(--k2)}
+.a4 table.mt td.q{text-align:right;width:12%}
+.a4 .chk{display:inline-block;width:12px;height:12px;border:1px solid var(--k);vertical-align:-1px;margin-right:5px;position:relative}
+.a4 .chk.on::after{content:"";position:absolute;left:3px;top:0;width:4px;height:8px;border:solid var(--k);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.a4 .signs{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin-top:14px}
+.a4 .signs div{padding:6px 8px;min-height:84px;position:relative}
+.a4 .signs div+div{border-left:1px solid var(--line)}
+.a4 .signs .r{font-size:11.5px;color:var(--k2)}
+.a4 .signs .who{font-size:13px;font-weight:500}
+.a4 .signs img{display:block;height:44px;max-width:100%;margin-top:2px}
+.a4 .signs .typed{font-family:var(--serif);font-size:20px;font-style:italic;margin-top:6px;letter-spacing:.04em}
+.a4 .signs .at{font-size:10.5px;color:var(--k2)}
+.a4 .signs .ln{position:absolute;left:8px;right:8px;bottom:22px;border-bottom:1px solid var(--line2)}
+.a4 .fine{margin-top:8px;font-size:10.5px;color:var(--k2);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:600px){.a4 .signs{grid-template-columns:1fr}.a4 .signs div+div{border-left:0;border-top:1px solid var(--line)}}
+
+/* 입력 양식 */
+.form{max-width:860px}
+.fsec{margin-top:24px}
+.fsec:first-child{margin-top:0}
+.fsec h3{font-size:13px;font-weight:600;letter-spacing:.05em;color:var(--acc);padding-bottom:6px;border-bottom:1px solid var(--rule);margin-bottom:12px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:1fr 1fr}
+@media(min-width:700px){.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:699px){.g3,.g4{grid-template-columns:1fr 1fr}}
+.span2{grid-column:span 2}
+.dur{font-size:14.5px;color:var(--ink-2);margin-top:8px}
+.dur b{color:var(--ink);font-weight:600}
+.mrow{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.2fr) 64px minmax(0,1.4fr) 40px;gap:6px;margin-bottom:6px;align-items:center}
+.mrow input{min-height:42px;padding:7px 9px;font-size:15px}
+.mhead{font-size:12.5px;color:var(--ink-3);margin-bottom:4px}
+@media(max-width:640px){.mrow{grid-template-columns:1fr 1fr 64px 40px;padding-bottom:8px;border-bottom:1px solid var(--rule-2)}.mrow .m-name{grid-column:1 / -1}.mrow .m-lot{grid-column:span 2}.mrow .m-spec{grid-column:1 / span 2}.mhead{display:none}}
+.x{border:1px solid var(--rule);background:var(--paper);border-radius:var(--r);width:40px;height:40px;padding:0;font-size:18px;line-height:1;color:var(--ink-3)}
+.cb{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}
+.cb input{width:20px;height:20px;accent-color:var(--acc);margin:0}
+.formbar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--rule);padding:10px 0 calc(10px + env(safe-area-inset-bottom));margin-top:24px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;z-index:5}
+.formbar .sp{flex:1}
+.hint{font-size:13.5px;color:var(--ink-3);margin-top:6px;line-height:1.55}
+
+/* 서명 창 */
+.scrim{position:fixed;inset:0;background:var(--scrim);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:520px;max-height:90vh;overflow:auto;border-radius:var(--r) var(--r) 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));border-top:3px solid var(--ink)}
+@media(min-width:640px){.scrim{align-items:center}.sheet{border-radius:var(--r)}}
+.sheet h3{font-family:var(--serif);font-size:20px;font-weight:600}
+.sheet .s2{font-size:14px;color:var(--ink-3);margin-top:2px}
+.pad{display:block;width:100%;height:180px;background:#fff;border:1px solid var(--rule);border-radius:var(--r);margin-top:12px;touch-action:none;cursor:crosshair}
+.sheet .foot2{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:flex-end}
+.sheet .foot2 .sp{flex:1}
+
+.foot{border-top:1px solid var(--rule);margin-top:20px;padding:12px 0 28px;font-size:13.5px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:var(--r);font-size:15px;max-width:calc(100vw - 32px);width:max-content;transition:opacity .2s,transform .2s;pointer-events:none;z-index:60;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media print{
+  @page{size:A4;margin:12mm}
+  html,body{background:#fff}
+  body>*:not(.wrap.main){display:none!important}
+  .wrap.main{padding:0;max-width:none}
+  header.mast,.listpane,.dhead,.foot,.noprint{display:none!important}
+  .lay{display:block}
+  .detail{padding:0}
+  .stage{background:none;padding:0;margin:0}
+  .a4{box-shadow:none;padding:0;max-width:none;font-size:10.5pt}
+  .a4 .free{min-height:90px}
+  .a4 table.fm,.a4 .signs,.a4 table.mt tr{break-inside:avoid}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="edu">교육용 예시 화면입니다. 진료 판단에 쓰는 프로그램이 아니며, 판매하지 않습니다.</div>
+<div class="wrap idline"><span><b>조서현 원장님을 위한 시제품</b> · VIP동물의료센터 노원점</span><span>환자·보호자·수의사 이름은 모두 지어낸 예시입니다. 입력한 내용은 이 기기의 브라우저에만 저장됩니다.</span></div>
+<div class="wrap main">
+  <header class="mast"><h1>수술기록지<small>수술마다 한 장씩 쌓고, A4로 인쇄합니다</small></h1><button type="button" class="btn pri" data-new="1">새 수술기록 쓰기</button></header>
+  <div class="lay mob-list" id="lay">
+    <aside class="listpane" id="listpane"></aside>
+    <section class="detail" id="detail"></section>
+  </div>
+  <footer class="foot noprint"><span>약 이름·용량을 적는 칸은 두지 않았습니다. 마취 기록은 병원에서 쓰시는 마취 기록지에 따로 남겨 주십시오.</span><button type="button" class="link" data-reset="1">예시 데이터로 되돌리기</button></footer>
+</div>
+<div id="sheetRoot"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var KEY="vip-nowon-surgery-v1";
+var HOSP="VIP동물의료센터 노원점";
+
+/* ---------- 날짜 ---------- */
+function pad(n){return (n<10?"0":"")+n;}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function pd(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2],12);}
+function add(s,n){var d=pd(s);d.setDate(d.getDate()+n);return iso(d);}
+var TODAY=iso(new Date());
+var WD=["일","월","화","수","목","금","토"];
+function kd(s){if(!s)return "";var d=pd(s);return d.getFullYear()+"년 "+(d.getMonth()+1)+"월 "+d.getDate()+"일 ("+WD[d.getDay()]+")";}
+function sd(s){var d=pd(s);return (d.getMonth()+1)+"."+d.getDate()+" "+WD[d.getDay()];}
+function mins(a,b){if(!a||!b)return null;var x=a.split(":"),y=b.split(":");var m=(+y[0]*60+ +y[1])-(+x[0]*60+ +x[1]);if(m<0)m+=1440;return m;}
+function mtxt(m){if(m==null)return "—";var h=Math.floor(m/60),r=m%60;return (h?h+"시간 ":"")+(r||!h?r+"분":"");}
+function nowHM(){var d=new Date();return pad(d.getHours())+":"+pad(d.getMinutes());}
+
+/* ---------- 사람 (근무표 시제품과 같은 가상 인물) ---------- */
+var VETS=["문채원","표승우","한도윤","서지안","길하율","탁예준","봉다인","육시훈","편소율","남궁서진"];
+var NURSES=["석지유","진하람","옥채윤","설은재","어지호","인가람","제나윤","빈소이","독고린"];
+var SEX=["수컷","암컷","중성화 수컷","중성화 암컷"];
+var SPECIES=["개","고양이","기타"];
+
+/* ---------- 예시 데이터 (모두 가상) ---------- */
+function uid(){return "s"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function seed(){
+  function R(o){var b={id:uid(),room:"1수술실",species:"개",ownerTel:"",preDx:"",assist:"",circ:"",mats:[],count:true,biopsy:"없음",lab:"",note:"",findings:"",sign:{surg:null,anes:null},updated:TODAY};for(var k in o)b[k]=o[k];return b;}
+  var list=[
+    R({date:add(TODAY,-1),chart:"N-24118",pet:"보리",breed:"말티즈",sex:"중성화 암컷",age:"7세",wt:"3.4",owner:"윤*정",room:"2수술실",
+      op:"좌측 슬개골 내측 탈구 교정술",preDx:"좌측 슬개골 내측 탈구",surgeon:"문채원",assist:"석지유",anes:"탁예준",circ:"설은재",
+      t1:"09:40",t2:"10:12",t3:"11:28",t4:"11:46",
+      findings:"활차구가 얕고 슬개골이 내측으로 쉽게 빠지는 상태였습니다.\n활차구 성형 후 경골 조면을 외측으로 옮겨 핀 2개로 고정했습니다.\n관절낭을 겹쳐 봉합한 뒤 슬개골이 제자리에서 움직이는 것을 확인했습니다.",
+      mats:[["K-강선","1.0 mm","2",""],["흡수성 봉합사","3-0","2",""],["흡수성 봉합사","4-0","1",""]],
+      note:"수술 후 방사선 촬영은 담당 수의사 오더대로 진행합니다.",sign:{surg:{name:"문채원",at:add(TODAY,-1)+" 11:58"},anes:{name:"탁예준",at:add(TODAY,-1)+" 12:03"}}}),
+    R({date:add(TODAY,-1),chart:"N-23977",pet:"치즈",species:"고양이",breed:"코리안 숏헤어",sex:"중성화 수컷",age:"9세",wt:"5.1",owner:"강*호",
+      op:"방광 절개술 (결석 제거)",preDx:"방광 결석",surgeon:"표승우",assist:"진하람",anes:"탁예준",circ:"어지호",
+      t1:"13:20",t2:"13:48",t3:"14:35",t4:"14:52",
+      findings:"방광벽이 전체적으로 두꺼워져 있었고 내부에서 결석 여러 개를 꺼냈습니다.\n요도 쪽으로 세척해 남은 결석이 없는 것을 확인했습니다.\n결석은 성분 분석을 의뢰했습니다.",
+      mats:[["흡수성 봉합사","4-0","2",""],["요도 카테터","3.5 Fr","1",""]],biopsy:"있음",lab:"결석 성분 분석 · 외부 검사기관",
+      sign:{surg:{name:"표승우",at:add(TODAY,-1)+" 15:05"},anes:null}}),
+    R({date:add(TODAY,-3),chart:"N-24002",pet:"두부",breed:"래브라도 리트리버",sex:"중성화 수컷",age:"6세",wt:"31.8",owner:"임*수",room:"2수술실",
+      op:"우측 TPLO",preDx:"우측 전십자인대 단열",surgeon:"문채원",assist:"석지유, 옥채윤",anes:"탁예준",circ:"설은재",
+      t1:"09:10",t2:"09:52",t3:"11:41",t4:"12:05",
+      findings:"관절 안쪽을 열어 보니 전십자인대가 끊어져 있었고, 내측 반월판은 손상 없이 유지되어 있었습니다.\n계획한 각도로 절골 후 플레이트로 고정했고, 수술 중 방사선으로 위치를 확인했습니다.",
+      mats:[["TPLO 플레이트","3.5 mm, 6홀","1","LOT 2611-0482"],["잠금 나사","3.5 mm × 26","3","LOT 2609-1175"],["피질골 나사","3.5 mm × 30","3","LOT 2609-1102"],["흡수성 봉합사","2-0","2",""],["흡수성 봉합사","3-0","1",""]],
+      note:"임플란트 로트 번호는 재료 대장에도 함께 적었습니다.",sign:{surg:{name:"문채원",at:add(TODAY,-3)+" 12:20"},anes:{name:"탁예준",at:add(TODAY,-3)+" 12:24"}}}),
+    R({date:add(TODAY,-4),chart:"N-23860",pet:"망고",breed:"비숑 프리제",sex:"중성화 암컷",age:"12세",wt:"6.9",owner:"한*린",
+      op:"담낭 절제술",preDx:"담낭 점액종",surgeon:"표승우",assist:"진하람",anes:"육시훈",circ:"어지호",
+      t1:"10:05",t2:"10:40",t3:"12:02",t4:"12:30",
+      findings:"담낭이 크게 늘어나 있었고 안쪽은 끈적한 내용물로 차 있었습니다.\n총담관이 막히지 않았음을 확인한 뒤 담낭을 떼어 냈습니다.\n떼어 낸 담낭은 조직검사와 배양 검사를 의뢰했습니다.",
+      mats:[["혈관 결찰 클립","중형","4",""],["흡수성 봉합사","3-0","2",""],["복강 세척용 생리식염수","1 L","2",""]],biopsy:"있음",lab:"조직검사·세균 배양 · 외부 검사기관",
+      sign:{surg:{name:"표승우",at:add(TODAY,-4)+" 12:45"},anes:{name:"육시훈",at:add(TODAY,-4)+" 12:50"}}}),
+    R({date:add(TODAY,-6),chart:"N-24051",pet:"콩이",breed:"포메라니안",sex:"수컷",age:"2세",wt:"2.7",owner:"서*아",
+      op:"위 절개술 (이물 제거)",preDx:"위 내 이물",surgeon:"한도윤",assist:"옥채윤",anes:"육시훈",circ:"인가람",
+      t1:"20:15",t2:"20:38",t3:"21:20",t4:"21:41",
+      findings:"위 안에서 고무 장난감 조각 2개를 꺼냈습니다.\n위벽 색과 탄력은 양호했고, 소장 전체를 따라가며 다른 이물이 없는 것을 확인했습니다.",
+      mats:[["흡수성 봉합사","3-0","2",""]],note:"야간 응급 수술입니다.",sign:{surg:{name:"한도윤",at:add(TODAY,-6)+" 21:55"},anes:{name:"육시훈",at:add(TODAY,-6)+" 21:58"}}}),
+    R({date:add(TODAY,-8),chart:"N-23711",pet:"나비",species:"고양이",breed:"페르시안",sex:"중성화 암컷",age:"11세",wt:"4.2",owner:"조*경",
+      op:"좌측 편측 유선 절제술 (유선 종괴)",preDx:"좌측 유선 종괴",surgeon:"문채원",assist:"석지유",anes:"탁예준",circ:"설은재",
+      t1:"14:00",t2:"14:30",t3:"15:44",t4:"16:02",
+      findings:"좌측 유선을 따라 종괴를 포함해 한쪽 유선 전체를 떼어 냈습니다.\n주변 림프절도 함께 떼어 조직검사를 의뢰했습니다.",
+      mats:[["흡수성 봉합사","3-0","2",""],["비흡수성 봉합사","4-0","1",""]],biopsy:"있음",lab:"조직검사 · 외부 검사기관",
+      sign:{surg:{name:"문채원",at:add(TODAY,-8)+" 16:20"},anes:{name:"탁예준",at:add(TODAY,-8)+" 16:22"}}})];
+  /* 오늘 작성 중인 기록 1건 */
+  list.unshift(R({date:TODAY,chart:"N-24140",pet:"단비",breed:"시바",sex:"중성화 수컷",age:"8세",wt:"10.6",owner:"남*희",
+    op:"회음 탈장 정복술 (우측)",preDx:"",surgeon:"표승우",assist:"진하람",anes:"탁예준",circ:"",t1:"09:30",t2:"10:05",t3:"",t4:"",
+    findings:"",mats:[["흡수성 봉합사","2-0","",""]],count:false}));
+  return {v:1,recs:list};
+}
+var db;
+function load(){try{var s=localStorage.getItem(KEY);if(s){var o=JSON.parse(s);if(o&&o.v===1&&Array.isArray(o.recs)){db=o;return;}}}catch(e){}db=seed();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){toast("저장 공간이 부족합니다. 서명 이미지를 줄여 주십시오");}}
+function rec(id){for(var i=0;i<db.recs.length;i++)if(db.recs[i].id===id)return db.recs[i];return null;}
+function done(r){return !!(r.sign&&r.sign.surg&&r.sign.anes);}
+
+/* ---------- 도우미 ---------- */
+var $=function(s){return document.querySelector(s);};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
+var tt;function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on");},2700);}
+var ICON={l:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',print:'<svg viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>'};
+function blank(v,w){return v?esc(v):'<span class="blank">'+(w||"")+'</span>';}
+
+/* ---------- 화면 이동 (뒤로가기로 앱이 닫히지 않게) ---------- */
+var cur={view:"list"};
+var ui={q:"",surg:"",month:""};
+function go(s){cur=s;history.pushState({app:1,s:s},"");render(true);}
+function openSheet(m){cur=Object.assign({},cur,{modal:m});history.pushState({app:1,s:cur},"");render(false);}
+function closeSheet(){if(cur.modal)history.back();}
+window.addEventListener("popstate",function(e){
+  var st=e.state||{};
+  if(!st.app||st.base){
+    var atFirst=cur.view==="list"&&!cur.modal;
+    history.pushState({app:1,s:{view:"list"}},"");
+    if(atFirst)toast("앱을 닫으려면 홈 화면으로 나가 주십시오");
+    else{cur={view:"list"};render(true);}
+    return;
+  }
+  if(cur.view==="edit"&&dirty&&!(st.s&&st.s.view==="edit")){
+    if(!confirm("저장하지 않은 내용이 있습니다. 나가시겠습니까?")){history.pushState({app:1,s:cur},"");return;}
+  }
+  var was=cur.view;cur=st.s||{view:"list"};render(cur.view!==was);
+});
+
+/* ---------- 목록 ---------- */
+function filtered(){
+  var q=ui.q.trim();
+  return db.recs.filter(function(r){
+    if(ui.surg&&r.surgeon!==ui.surg)return false;
+    if(ui.month&&r.date.slice(0,7)!==ui.month)return false;
+    if(q){var h=[r.pet,r.owner,r.op,r.chart,r.surgeon,r.breed].join(" ");if(h.indexOf(q)<0)return false;}
+    return true;
+  }).sort(function(a,b){return a.date===b.date?(a.t1<b.t1?1:-1):(a.date<b.date?1:-1);});
+}
+function renderList(){
+  var months={};db.recs.forEach(function(r){months[r.date.slice(0,7)]=1;});
+  var ms=Object.keys(months).sort().reverse();
+  var list=filtered(),sel=cur.id;
+  var draft=db.recs.filter(function(r){return !done(r);}).length;
+  var h='<div class="tools"><label class="q"><input type="search" id="q" placeholder="환자·보호자·수술명·차트번호" aria-label="찾기" value="'+esc(ui.q)+'"></label></div>'+
+    '<div class="fl"><select id="fSurg" aria-label="집도의"><option value="">집도의 전체</option>'+VETS.map(function(v){return '<option'+(ui.surg===v?" selected":"")+'>'+v+'</option>';}).join("")+'</select>'+
+    '<select id="fMonth" aria-label="달"><option value="">모든 달</option>'+ms.map(function(m){return '<option value="'+m+'"'+(ui.month===m?" selected":"")+'>'+m.slice(0,4)+'년 '+(+m.slice(5))+'월</option>';}).join("")+'</select></div>'+
+    '<p class="cnt">'+list.length+'건'+(draft?' · 서명 전 '+draft+'건':"")+'</p>';
+  h+=list.length?'<ol class="recs">'+list.map(function(r){
+    return '<li><button type="button" data-open="'+r.id+'"'+(r.id===sel?' aria-current="true"':"")+'><div class="l1"><span class="dt n">'+sd(r.date)+(r.t2?" "+r.t2:"")+'</span><span class="pt">'+esc(r.pet)+'</span><span class="sp">'+esc(r.species==="기타"?r.breed:r.breed||r.species)+'</span></div>'+
+      '<div class="op">'+esc(r.op||"(수술명 없음)")+'</div><div class="l3"><span>집도 '+esc(r.surgeon||"—")+'</span><span>'+esc(r.chart)+'</span>'+(done(r)?'<span class="st done">서명 완료</span>':'<span class="st draft">'+(r.sign&&(r.sign.surg||r.sign.anes)?"서명 1/2":"작성 중")+'</span>')+'</div></button></li>';
+  }).join("")+'</ol>':'<p class="empty">조건에 맞는 기록이 없습니다.</p>';
+  $("#listpane").innerHTML=h;
+}
+
+/* ---------- A4 기록지 ---------- */
+function sheetHTML(r){
+  var anesM=mins(r.t1,r.t4),opM=mins(r.t2,r.t3);
+  function sg(role,label,who){var s=r.sign&&r.sign[role];
+    return '<div><div class="r">'+label+'</div><div class="who">'+blank(who,"")+'</div>'+(s?(s.img?'<img alt="'+esc(s.name)+' 서명" src="'+s.img+'">':'<div class="typed">'+esc(s.name)+'</div>')+'<div class="at n">'+esc(s.at)+' 서명</div>':'<span class="ln"></span>')+'</div>';}
+  var mats=(r.mats||[]).filter(function(m){return m[0];});
+  return '<article class="a4" id="a4"><div class="top"><h2>수술 기록지</h2><div class="hp"><b>'+HOSP+'</b>차트번호 '+blank(r.chart,"          ")+'</div></div>'+
+    '<table class="fm n"><tr><th>수술일</th><td>'+blank(kd(r.date))+'</td><th>수술실</th><td>'+blank(r.room)+'</td></tr>'+
+    '<tr><th>환자명</th><td>'+blank(r.pet)+'</td><th>보호자</th><td>'+blank(r.owner)+(r.ownerTel?' · '+esc(r.ownerTel):"")+'</td></tr>'+
+    '<tr><th>종 · 품종</th><td>'+blank([r.species,r.breed].filter(Boolean).join(" · "))+'</td><th>성별 · 나이 · 체중</th><td>'+blank([r.sex,r.age,r.wt?r.wt+" kg":""].filter(Boolean).join(" · "))+'</td></tr>'+
+    '<tr><th>수술명</th><td colspan="3"><b>'+blank(r.op)+'</b></td></tr>'+
+    '<tr><th>수술 전 진단명</th><td colspan="3">'+blank(r.preDx)+'</td></tr>'+
+    '<tr><th>집도의</th><td>'+blank(r.surgeon)+'</td><th>보조</th><td>'+blank(r.assist)+'</td></tr>'+
+    '<tr><th>마취 담당</th><td>'+blank(r.anes)+'</td><th>순환 간호</th><td>'+blank(r.circ)+'</td></tr>'+
+    '<tr><th>마취 시작</th><td>'+blank(r.t1)+'</td><th>마취 종료</th><td>'+blank(r.t4)+(anesM!=null?' <span style="color:#444">(마취 '+mtxt(anesM)+')</span>':"")+'</td></tr>'+
+    '<tr><th>수술 시작</th><td>'+blank(r.t2)+'</td><th>수술 종료</th><td>'+blank(r.t3)+(opM!=null?' <span style="color:#444">(수술 '+mtxt(opM)+')</span>':"")+'</td></tr></table>'+
+    '<div class="sec">수술 소견 · 경과</div><div class="free">'+blank(r.findings)+'</div>'+
+    '<div class="sec">사용 재료</div><table class="mt n"><thead><tr><th>품목</th><th>규격</th><th style="text-align:right">수량</th><th>로트 · 일련번호</th></tr></thead><tbody>'+
+    (mats.length?mats.map(function(m){return '<tr><td>'+esc(m[0])+'</td><td>'+esc(m[1])+'</td><td class="q">'+esc(m[2])+'</td><td>'+esc(m[3])+'</td></tr>';}).join(""):'<tr><td colspan="4" class="blank">&nbsp;</td></tr>')+'</tbody></table>'+
+    '<table class="fm"><tr><th>거즈·기구 수</th><td><span class="chk'+(r.count?" on":"")+'"></span>수술 전·종료 시 수 일치 확인</td><th>검체 의뢰</th><td>'+(r.biopsy==="있음"?'<span class="chk on"></span>있음'+(r.lab?' · '+esc(r.lab):""):'<span class="chk"></span>없음')+'</td></tr></table>'+
+    '<div class="sec">특이사항</div><div class="free s">'+blank(r.note)+'</div>'+
+    '<div class="signs">'+sg("surg","집도의 서명",r.surgeon)+sg("anes","마취 담당 서명",r.anes)+'<div><div class="r">확인 (원장)</div><span class="ln"></span></div></div>'+
+    '<div class="fine"><span>'+HOSP+' · 수술 기록지</span><span>마지막 수정 '+esc(r.updated||"")+'</span></div></article>';
+}
+
+function renderDetail(){
+  var r=rec(cur.id);
+  if(!r){$("#detail").innerHTML='<div class="welcome"><h2>기록을 골라 주십시오</h2><p>왼쪽 목록에서 기록을 누르면 A4 기록지 모양으로 보입니다. 새 수술은 위의 「새 수술기록 쓰기」를 눌러 주십시오.</p><p>서명은 집도의와 마취 담당이 화면에 손가락이나 펜으로 합니다. 두 사람 서명이 모두 들어가면 「서명 완료」로 바뀝니다.</p></div>';return;}
+  var st=done(r)?"집도의·마취 담당 서명을 마친 기록입니다.":(r.sign&&(r.sign.surg||r.sign.anes)?"서명이 한 사람만 들어가 있습니다.":"아직 서명 전입니다.");
+  var h='<div class="dhead noprint"><button type="button" class="btn sm quiet back" data-back="1">'+ICON.l+'목록</button><span class="stline">'+st+'</span><span class="sp"></span>'+
+    '<button type="button" class="btn sm" data-edit="'+r.id+'">고치기</button>'+
+    '<button type="button" class="btn sm" data-sign="surg"'+(r.sign.surg?' disabled title="서명 완료"':"")+'>집도의 서명</button>'+
+    '<button type="button" class="btn sm" data-sign="anes"'+(r.sign.anes?' disabled title="서명 완료"':"")+'>마취 담당 서명</button>'+
+    '<button type="button" class="btn sm pri" data-print="1">'+ICON.print+'A4 인쇄</button></div>'+
+    '<div class="stage">'+sheetHTML(r)+'</div>'+
+    '<div class="dhead noprint" style="margin-top:12px"><button type="button" class="link" data-dup="'+r.id+'">이 기록을 바탕으로 새로 쓰기</button><span class="sp"></span><button type="button" class="link warn" data-del="'+r.id+'">이 기록 지우기</button></div>';
+  $("#detail").innerHTML=h;
+}
+
+/* ---------- 입력 양식 ---------- */
+var dirty=false,draftRec=null;
+function blankRec(){return {id:uid(),date:TODAY,chart:"",pet:"",species:"개",breed:"",sex:"",age:"",wt:"",owner:"",ownerTel:"",room:"1수술실",op:"",preDx:"",surgeon:"",assist:"",anes:"",circ:"",t1:"",t2:"",t3:"",t4:"",findings:"",mats:[["","","",""]],count:false,biopsy:"없음",lab:"",note:"",sign:{surg:null,anes:null},updated:TODAY};}
+function opt(list,v,ph){return '<option value="">'+(ph||"고르기")+'</option>'+list.map(function(x){return '<option'+(x===v?" selected":"")+'>'+esc(x)+'</option>';}).join("");}
+function inp(id,label,v,attr){return '<div'+(attr&&attr.cls?' class="'+attr.cls+'"':"")+'><label class="f" for="'+id+'">'+label+(attr&&attr.req?'<em>*</em>':"")+'</label><input type="'+(attr&&attr.type||"text")+'" id="'+id+'" value="'+esc(v||"")+'"'+(attr&&attr.ph?' placeholder="'+esc(attr.ph)+'"':"")+(attr&&attr.list?' list="'+attr.list+'"':"")+(attr&&attr.im?' inputmode="'+attr.im+'"':"")+'></div>';}
+function sel(id,label,list,v,attr){return '<div'+(attr&&attr.cls?' class="'+attr.cls+'"':"")+'><label class="f" for="'+id+'">'+label+(attr&&attr.req?'<em>*</em>':"")+'</label><select id="'+id+'">'+opt(list,v)+'</select></div>';}
+function tbtn(id){return '<button type="button" class="btn sm quiet" data-now="'+id+'" style="margin-top:4px">지금</button>';}
+function renderEdit(){
+  var isNew=!rec(cur.id);
+  if(!draftRec||draftRec.id!==cur.id){var src=rec(cur.id);draftRec=src?JSON.parse(JSON.stringify(src)):(cur.dup?cur.dup:blankRec());if(!src)draftRec.id=cur.id;if(!draftRec.mats.length)draftRec.mats.push(["","","",""]);}
+  var r=draftRec;
+  var ops={};db.recs.forEach(function(x){if(x.op)ops[x.op]=1;});
+  var matN={};db.recs.forEach(function(x){(x.mats||[]).forEach(function(m){if(m[0])matN[m[0]]=1;});});
+  var h='<div class="dhead noprint"><button type="button" class="btn sm quiet back" data-back="1">'+ICON.l+'목록</button><span class="stline">'+(isNew?"새 수술기록입니다.":"기록을 고치고 있습니다."+(r.sign.surg||r.sign.anes?" 저장하시면 이미 받은 서명은 지워지고 다시 받아야 합니다.":""))+'</span></div>'+
+  '<form class="form" id="edForm" autocomplete="off">'+
+  '<div class="fsec"><h3>환자 · 보호자</h3><div class="grid g4">'+
+    inp("e-date","수술일",r.date,{type:"date",req:1})+inp("e-chart","차트번호",r.chart,{ph:"N-00000"})+inp("e-pet","환자명",r.pet,{req:1})+sel("e-species","종",SPECIES,r.species)+
+    inp("e-breed","품종",r.breed)+sel("e-sex","성별",SEX,r.sex)+inp("e-age","나이",r.age,{ph:"예) 7세"})+inp("e-wt","체중 (kg)",r.wt,{im:"decimal"})+
+    inp("e-owner","보호자",r.owner)+inp("e-tel","보호자 연락처",r.ownerTel,{im:"tel"})+sel("e-room","수술실",["1수술실","2수술실","처치실"],r.room)+'</div></div>'+
+  '<div class="fsec"><h3>수술</h3><div class="grid">'+
+    inp("e-op","수술명",r.op,{req:1,list:"opList",ph:"예) 좌측 슬개골 내측 탈구 교정술"})+
+    inp("e-pre","수술 전 진단명 (담당 수의사가 적습니다)",r.preDx)+'</div>'+
+    '<datalist id="opList">'+Object.keys(ops).map(function(o){return '<option value="'+esc(o)+'">';}).join("")+'</datalist>'+
+    '<div class="grid g4" style="margin-top:12px">'+sel("e-surgeon","집도의",VETS,r.surgeon,{req:1})+inp("e-assist","보조",r.assist,{ph:"여러 명은 쉼표로",list:"nurseList"})+sel("e-anes","마취 담당",VETS.concat(NURSES),r.anes)+sel("e-circ","순환 간호",NURSES,r.circ)+'</div>'+
+    '<datalist id="nurseList">'+NURSES.concat(VETS).map(function(o){return '<option value="'+o+'">';}).join("")+'</datalist></div>'+
+  '<div class="fsec"><h3>시각</h3><div class="grid g4">'+
+    ['t1:마취 시작','t2:수술 시작','t3:수술 종료','t4:마취 종료'].map(function(x){var a=x.split(":");return '<div><label class="f" for="e-'+a[0]+'">'+a[1]+'</label><input type="time" id="e-'+a[0]+'" value="'+esc(r[a[0]]||"")+'">'+tbtn(a[0])+'</div>';}).join("")+
+    '</div><p class="dur n" id="dur"></p></div>'+
+  '<div class="fsec"><h3>수술 소견 · 경과</h3><textarea id="e-find" rows="7" placeholder="열어 보고 확인한 것, 한 일, 마무리 순서대로 적어 주십시오.">'+esc(r.findings)+'</textarea></div>'+
+  '<div class="fsec"><h3>사용 재료</h3><div class="mhead mrow"><span>품목</span><span>규격</span><span>수량</span><span>로트 · 일련번호</span><span></span></div><div id="mats">'+matsHTML(r.mats)+'</div>'+
+    '<datalist id="matList">'+Object.keys(matN).map(function(o){return '<option value="'+esc(o)+'">';}).join("")+'</datalist>'+
+    '<button type="button" class="btn sm" data-addmat="1" style="margin-top:4px">재료 한 줄 더하기</button><p class="hint">임플란트처럼 추적이 필요한 재료는 로트 번호를 적어 두시면 나중에 같은 로트를 쓴 환자를 찾을 수 있습니다.</p></div>'+
+  '<div class="fsec"><h3>확인 · 검체</h3><label class="cb"><input type="checkbox" id="e-count"'+(r.count?" checked":"")+'>거즈·기구 수가 수술 전과 종료 시 일치하는 것을 확인했습니다</label>'+
+    '<div class="grid g2" style="margin-top:8px">'+sel("e-biopsy","검체 의뢰",["없음","있음"],r.biopsy)+inp("e-lab","검사 종류 · 기관",r.lab,{ph:"예) 조직검사 · 외부 검사기관"})+'</div></div>'+
+  '<div class="fsec"><h3>특이사항</h3><textarea id="e-note" rows="3" style="min-height:80px" placeholder="수술 중 있었던 일, 다음 담당자에게 넘길 내용">'+esc(r.note)+'</textarea></div>'+
+  '<div class="formbar"><button type="submit" class="btn pri">저장</button><button type="button" class="btn" data-back="1">취소</button><span class="sp"></span><span class="hint" style="margin:0">* 표시는 꼭 적어 주십시오</span></div></form>';
+  $("#detail").innerHTML=h;dur();
+}
+function matsHTML(mats){return mats.map(function(m,i){return '<div class="mrow" data-row="'+i+'"><input class="m-name" aria-label="품목" placeholder="품목" list="matList" value="'+esc(m[0])+'"><input class="m-spec" aria-label="규격" placeholder="규격" value="'+esc(m[1])+'"><input class="m-qty" aria-label="수량" placeholder="수량" inputmode="numeric" value="'+esc(m[2])+'"><input class="m-lot" aria-label="로트 번호" placeholder="로트 번호" value="'+esc(m[3])+'"><button type="button" class="x" data-delmat="'+i+'" aria-label="이 줄 지우기">×</button></div>';}).join("");}
+function readMats(){return Array.prototype.map.call(document.querySelectorAll("#mats .mrow"),function(row){return [row.querySelector(".m-name").value.trim(),row.querySelector(".m-spec").value.trim(),row.querySelector(".m-qty").value.trim(),row.querySelector(".m-lot").value.trim()];});}
+function dur(){var el=$("#dur");if(!el)return;var a=mins($("#e-t1").value,$("#e-t4").value),o=mins($("#e-t2").value,$("#e-t3").value);el.innerHTML='마취 시간 <b>'+mtxt(a)+'</b> · 수술 시간 <b>'+mtxt(o)+'</b>';}
+function readForm(){
+  var r=draftRec;function v(id){var e=$("#"+id);return e?e.value.trim():"";}
+  r.date=v("e-date");r.chart=v("e-chart");r.pet=v("e-pet");r.species=v("e-species");r.breed=v("e-breed");r.sex=v("e-sex");r.age=v("e-age");r.wt=v("e-wt");
+  r.owner=v("e-owner");r.ownerTel=v("e-tel");r.room=v("e-room");r.op=v("e-op");r.preDx=v("e-pre");r.surgeon=v("e-surgeon");r.assist=v("e-assist");r.anes=v("e-anes");r.circ=v("e-circ");
+  r.t1=v("e-t1");r.t2=v("e-t2");r.t3=v("e-t3");r.t4=v("e-t4");r.findings=$("#e-find").value.replace(/\s+$/,"");r.mats=readMats();r.count=$("#e-count").checked;r.biopsy=v("e-biopsy");r.lab=v("e-lab");r.note=$("#e-note").value.trim();
+  return r;
+}
+
+/* ---------- 서명 ---------- */
+var padCtx=null,drawn=false;
+function renderSheet(){
+  var root=$("#sheetRoot");
+  if(!cur.modal){root.innerHTML="";document.body.classList.remove("lock");return;}
+  var m=cur.modal,r=rec(cur.id);if(!r){root.innerHTML="";return;}
+  document.body.classList.add("lock");
+  var who=m.role==="surg"?r.surgeon:r.anes,label=m.role==="surg"?"집도의":"마취 담당";
+  root.innerHTML='<div class="scrim" data-close="1"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sgT"><h3 id="sgT">'+label+' 서명</h3>'+
+    '<p class="s2">'+esc(r.pet)+' · '+esc(r.op)+' · '+(who?esc(who)+' 선생님이 직접 서명해 주십시오':'양식에 '+label+'이 비어 있습니다. 먼저 이름을 적어 주십시오')+'</p>'+
+    '<canvas class="pad" id="pad" aria-label="서명 칸"></canvas>'+
+    '<div class="foot2"><button type="button" class="btn quiet" data-clearpad="1">다시 쓰기</button><span class="sp"></span><button type="button" class="btn" data-close="1">닫기</button><button type="button" class="btn pri" data-savesign="1"'+(who?"":" disabled")+'>서명 넣기</button></div></div></div>';
+  setupPad();
+}
+function setupPad(){
+  var c=$("#pad");if(!c)return;var dpr=window.devicePixelRatio||1,rc=c.getBoundingClientRect();
+  c.width=Math.round(rc.width*dpr);c.height=Math.round(rc.height*dpr);
+  padCtx=c.getContext("2d");padCtx.scale(dpr,dpr);padCtx.lineWidth=2.2;padCtx.lineCap="round";padCtx.lineJoin="round";padCtx.strokeStyle="#111";drawn=false;
+  var down=false,last=null;
+  function pt(e){var b=c.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top];}
+  c.addEventListener("pointerdown",function(e){down=true;last=pt(e);c.setPointerCapture(e.pointerId);e.preventDefault();});
+  c.addEventListener("pointermove",function(e){if(!down)return;var p=pt(e);padCtx.beginPath();padCtx.moveTo(last[0],last[1]);padCtx.lineTo(p[0],p[1]);padCtx.stroke();last=p;drawn=true;});
+  function up(){down=false;}
+  c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up);
+}
+function stamp(){var d=new Date();return iso(d)+" "+pad(d.getHours())+":"+pad(d.getMinutes());}
+/* 서명 이미지는 작게 줄여 저장합니다 */
+function padImage(){var c=$("#pad"),w=360,h=Math.round(w*c.height/c.width),o=document.createElement("canvas");o.width=w;o.height=h;var x=o.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(c,0,0,w,h);return o.toDataURL("image/jpeg",0.7);}
+
+/* ---------- 전체 그리기 ---------- */
+function render(top){
+  var lay=$("#lay");
+  var mobDetail=cur.view==="detail"||cur.view==="edit";
+  lay.className="lay "+(mobDetail?"mob-detail":"mob-list");
+  renderList();
+  if(cur.view==="edit")renderEdit();else renderDetail();
+  renderSheet();
+  if(top)window.scrollTo(0,0);
+}
+
+/* ---------- 이벤트 ---------- */
+document.addEventListener("click",function(e){
+  if(e.target.classList&&e.target.classList.contains("scrim")){closeSheet();return;}
+  var t=e.target.closest("button");if(!t)return;var d=t.dataset;
+  if(d.close){closeSheet();return;}
+  if(d.open){if(cur.view==="edit"&&dirty&&!confirm("저장하지 않은 내용이 있습니다. 다른 기록을 여시겠습니까?"))return;dirty=false;draftRec=null;
+    if(cur.view==="detail")history.replaceState({app:1,s:{view:"detail",id:d.open}},""),cur={view:"detail",id:d.open},render(true);else go({view:"detail",id:d.open});return;}
+  if(d.new){if(cur.view==="edit"&&dirty&&!confirm("저장하지 않은 내용이 있습니다. 새로 쓰시겠습니까?"))return;dirty=false;draftRec=null;go({view:"edit",id:uid()});return;}
+  if(d.back){history.back();return;}
+  if(d.edit){dirty=false;draftRec=null;go({view:"edit",id:d.edit});return;}
+  if(d.dup){var s=rec(d.dup),c=JSON.parse(JSON.stringify(s)),nid=uid();c.id=nid;c.date=TODAY;c.chart="";c.pet="";c.breed="";c.sex="";c.age="";c.wt="";c.owner="";c.ownerTel="";c.preDx="";c.t1=c.t2=c.t3=c.t4="";c.findings="";c.note="";c.count=false;c.biopsy="없음";c.lab="";c.sign={surg:null,anes:null};c.mats=c.mats.map(function(m){return [m[0],m[1],"",""];});
+    dirty=true;draftRec=c;go({view:"edit",id:nid});toast("수술명·담당자·재료 품목을 가져왔습니다. 환자 정보를 채워 주십시오");return;}
+  if(d.del){var r=rec(d.del);if(!confirm(r.pet+" · "+r.op+" 기록을 지우시겠습니까? 되돌릴 수 없습니다."))return;db.recs=db.recs.filter(function(x){return x.id!==d.del;});save();toast("기록을 지웠습니다");cur={view:"list"};history.replaceState({app:1,s:cur},"");render(true);return;}
+  if(d.print){window.print();return;}
+  if(d.sign){openSheet({t:"sign",role:d.sign});return;}
+  if(d.clearpad){var c2=$("#pad");padCtx.clearRect(0,0,c2.width,c2.height);drawn=false;return;}
+  if(d.savesign){if(!drawn){toast("서명 칸에 서명해 주십시오");return;}var r2=rec(cur.id),role=cur.modal.role;r2.sign[role]={name:role==="surg"?r2.surgeon:r2.anes,at:stamp(),img:padImage()};save();toast(done(r2)?"두 분 서명이 모두 들어갔습니다":"서명을 넣었습니다");closeSheet();return;}
+  if(d.addmat){draftRec.mats=readMats();draftRec.mats.push(["","","",""]);$("#mats").innerHTML=matsHTML(draftRec.mats);dirty=true;var rows=document.querySelectorAll("#mats .m-name");rows[rows.length-1].focus();return;}
+  if(d.delmat!=null){draftRec.mats=readMats();draftRec.mats.splice(+d.delmat,1);if(!draftRec.mats.length)draftRec.mats.push(["","","",""]);$("#mats").innerHTML=matsHTML(draftRec.mats);dirty=true;return;}
+  if(d.now){$("#e-"+d.now).value=nowHM();dur();dirty=true;return;}
+  if(d.reset){if(confirm("입력하신 기록을 모두 지우고 예시 데이터로 되돌리시겠습니까?")){db=seed();save();dirty=false;draftRec=null;ui={q:"",surg:"",month:""};cur={view:"list"};history.replaceState({app:1,s:cur},"");render(true);toast("예시 데이터로 되돌렸습니다");}return;}
+});
+document.addEventListener("submit",function(e){
+  if(e.target.id!=="edForm")return;e.preventDefault();
+  var r=readForm(),miss=[];if(!r.date)miss.push("수술일");if(!r.pet)miss.push("환자명");if(!r.op)miss.push("수술명");if(!r.surgeon)miss.push("집도의");
+  if(miss.length){toast(miss.join(", ")+"을(를) 적어 주십시오");var f={"수술일":"e-date","환자명":"e-pet","수술명":"e-op","집도의":"e-surgeon"}[miss[0]];$("#"+f).focus();return;}
+  r.mats=r.mats.filter(function(m){return m[0]||m[1]||m[2]||m[3];});
+  var old=rec(r.id);
+  if(old&&(old.sign.surg||old.sign.anes)&&JSON.stringify(Object.assign({},old,{sign:null,updated:""}))!==JSON.stringify(Object.assign({},r,{sign:null,updated:""}))){r.sign={surg:null,anes:null};}
+  r.updated=stamp();
+  if(old)db.recs[db.recs.indexOf(old)]=r;else db.recs.push(r);
+  save();dirty=false;draftRec=null;
+  toast(old?"고친 내용을 저장했습니다":"새 수술기록을 저장했습니다");
+  cur={view:"detail",id:r.id};history.replaceState({app:1,s:cur},"");render(true);
+});
+document.addEventListener("input",function(e){
+  var id=e.target.id||"";
+  if(id==="q"){if(!e.isComposing){ui.q=e.target.value;renderListKeep();}return;}
+  if(e.target.closest&&e.target.closest("#edForm")){dirty=true;if(/^e-t\d$/.test(id))dur();}
+});
+document.addEventListener("compositionend",function(e){if(e.target.id==="q"){ui.q=e.target.value;renderListKeep();}});
+function renderListKeep(){var q=$("#q"),pos=q.selectionStart;renderList();q=$("#q");q.focus();try{q.setSelectionRange(pos,pos);}catch(_){}}
+document.addEventListener("change",function(e){
+  if(e.target.id==="fSurg"){ui.surg=e.target.value;renderList();}
+  if(e.target.id==="fMonth"){ui.month=e.target.value;renderList();}
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&cur.modal)closeSheet();});
+window.addEventListener("beforeunload",function(e){if(dirty&&cur.view==="edit"){e.preventDefault();e.returnValue="";}});
+
+load();
+/* 넓은 화면에서는 처음부터 가장 최근 기록을 펼쳐 둡니다 */
+if(window.matchMedia("(min-width:1040px)").matches){var f0=filtered()[0];if(f0)cur={view:"list",id:f0.id};}
+history.replaceState({app:1,base:1},"");
+history.pushState({app:1,s:cur},"");
+render(false);
+})();
+</script>
+</body>
+</html>
