@@ -282,8 +282,8 @@ footer.foot{border-top:1px solid var(--rule);margin-top:36px;padding-top:14px;fo
 </head>
 <body>
 <div class="edu-note" style="background:#eceef1;color:#55595f;font:13px/1.5 -apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;padding:8px 16px;text-align:center;border-bottom:1px solid #d9dde2">교육용 예시 화면입니다. 진료 판단에 쓰는 프로그램이 아니며, 판매하지 않습니다.</div>
-<div class="idline"><span><b>김관중 원장님을 위한 시제품</b> · VIP동물의료센터 서초점</span><span>환자·보호자·직원 이름은 모두 지어낸 예시이며, 입력한 내용은 이 기기에만 저장됩니다.</span></div>
-<div class="top"><div class="wrap"><h1>수술실 일정 보드<span>서초점</span></h1><div class="clock num" id="clock"></div></div></div>
+<div class="idline"><span><b>김관중 원장님을 위한 시제품</b> · VIP동물의료센터 서초동작점</span><span>환자·보호자·직원 이름은 모두 지어낸 예시이며, 입력한 내용은 이 기기에만 저장됩니다.</span></div>
+<div class="top"><div class="wrap"><h1>수술실 일정 보드<span>서초동작점</span></h1><div class="clock num" id="clock"></div></div></div>
 <nav class="views" aria-label="화면"><div class="wrap" id="tabs"></div></nav>
 <main class="wrap" id="main"></main>
 <footer class="wrap foot">
@@ -718,7 +718,7 @@ document.addEventListener("submit",function(e){
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&cur.modal)closeSheet();});
 function printDay(){
   var d=ui.day,l=onDay(d),bad={};dayClashes(d).forEach(function(z){bad[z.c.id]=1;bad[z.x.o.id]=1;});
-  $("#printRoot").innerHTML='<h1>수술실 일정 · '+kd(d)+'</h1><p>VIP동물의료센터 서초점 · 인쇄 '+kd(TODAY)+' '+hm(nowMin())+'</p>'+
+  $("#printRoot").innerHTML='<h1>수술실 일정 · '+kd(d)+'</h1><p>VIP동물의료센터 서초동작점 · 인쇄 '+kd(TODAY)+' '+hm(nowMin())+'</p>'+
     '<table class="ptab"><thead><tr><th>수술실</th><th>시각</th><th>환자</th><th>보호자</th><th>수술명</th><th>집도의</th><th>마취 담당</th><th>금식 안내</th><th>동의서</th><th>혈액검사</th><th>메모</th></tr></thead><tbody>'+
     db.rooms.map(function(r){return l.filter(function(c){return c.room===r.id;}).map(function(c){
       return '<tr><td>'+esc(r.name)+'</td><td>'+esc(c.start)+'–'+hm(endOf(c))+(bad[c.id]?' (겹침)':'')+'</td><td>'+esc(c.pet)+' ('+esc(c.sp)+' · '+esc(c.breed)+')</td><td>'+esc(c.owner)+'</td><td>'+esc(c.op)+'</td><td>'+esc(c.surgeon)+'</td><td>'+esc(c.anes)+'</td>'+
