@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eceeed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1312" media="(prefers-color-scheme: dark)">
+<title>수액 스티커 · 서형수 원장님을 위한 시제품</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Nanum+Gothic+Coding:wght@400;700&display=swap">
+<style>
+/* 24시블레스 묶음 공통 색·글꼴(처치표·수액 스티커·수술 후 안내문과 같음). */
+:root{
+  --bg:#eceeed;--sheet:#fbfcfb;--sunk:#e1e5e3;
+  --ink:#121917;--ink-2:#37423f;--ink-3:#5a6562;
+  --rule:#cbd2cf;--rule-2:#dde2e0;
+  --acc:#b0421a;--acc-ink:#fff8f4;--acc-wash:#f6e3d9;
+  --ok:#1d6646;--ok-wash:#d8eadf;--late:#9c1f19;--late-wash:#f5dad6;
+  --scrim:rgb(12 18 16 / .45);
+  --sans:"Nanum Gothic","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:"Nanum Gothic Coding",ui-monospace,Menlo,monospace;
+  --r:3px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0e1312;--sheet:#151c1a;--sunk:#1c2422;
+  --ink:#e2e8e5;--ink-2:#bac4c0;--ink-3:#8d9995;
+  --rule:#2e3936;--rule-2:#222b29;
+  --acc:#ec8d5c;--acc-ink:#1d0f08;--acc-wash:#3a2318;
+  --ok:#79c49d;--ok-wash:#163026;--late:#f08c82;--late-wash:#3b1c19;
+  --scrim:rgb(0 0 0 / .62);
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.m{font-family:var(--mono);font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:16px}
+@media(min-width:768px){.wrap{padding-inline:28px}}
+
+.edu{background:var(--sunk);color:var(--ink-2);font-size:13px;line-height:1.5;padding:8px 16px;text-align:center;border-bottom:1px solid var(--rule)}
+.idl{font-size:13px;color:var(--ink-3);padding:8px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px}
+.idl b{color:var(--ink-2)}
+header.top{background:var(--sheet);border-bottom:2px solid var(--ink);position:sticky;top:0;z-index:30}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 28px;padding-top:12px}
+.brand .hosp{font-size:12px;color:var(--ink-3);letter-spacing:.02em}
+.brand h1{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+nav.tabs{display:flex;overflow-x:auto;scrollbar-width:none;margin-bottom:-2px;flex:1 1 auto}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{border:0;background:none;padding:10px 14px 11px;font-size:15.5px;color:var(--ink-3);border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs button:first-child{padding-left:0}
+nav.tabs button[aria-current="page"]{color:var(--ink);font-weight:800;border-bottom-color:var(--acc)}
+.who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-3);padding-bottom:8px}
+.who select{min-height:36px;padding:2px 8px;width:auto;font-size:14px}
+@media(max-width:767px){header.top .wrap{gap:2px 12px}.who{order:2;width:100%;padding-bottom:4px}nav.tabs{order:3;width:100%}}
+main{padding:22px 0 72px}
+
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:var(--r);border:1px solid var(--rule);background:var(--sheet);font-size:15px;font-weight:700;white-space:nowrap;color:var(--ink)}
+.btn:hover{border-color:var(--ink-3)}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn.sm{min-height:36px;padding:0 10px;font-size:14px}
+.btn.ghost{border-color:transparent;background:none;color:var(--ink-2);font-weight:400;text-decoration:underline;text-underline-offset:3px}
+.btn.bad{color:var(--late)}
+.btn[aria-pressed="true"]{background:var(--acc-wash);border-color:var(--acc);color:var(--acc)}
+input[type=text],input[type=search],input[type=date],input[type=time],input[type=tel],select,textarea{width:100%;min-height:44px;border:1px solid var(--rule);border-radius:var(--r);background:var(--sheet);padding:8px 10px;font-size:16px;line-height:1.45}
+textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-wash)}
+::placeholder{color:var(--ink-3);opacity:.85}
+.f label{display:block;font-size:13.5px;color:var(--ink-2);margin-bottom:4px;font-weight:700}
+.fg{display:grid;gap:12px}
+@media(min-width:600px){.fg.c2{grid-template-columns:1fr 1fr}.fg .wide{grid-column:1/-1}}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:var(--r);overflow:hidden}
+.seg button{border:0;background:var(--sheet);min-height:40px;padding:0 16px;font-size:14.5px;color:var(--ink-2)}
+.seg button+button{border-left:1px solid var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);font-weight:800}
+
+.vhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px;margin-bottom:6px}
+.vhead h2{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.vhead .acts{display:flex;flex-wrap:wrap;gap:8px}
+.lede{color:var(--ink-2);font-size:15px;max-width:68ch;margin-bottom:18px}
+.view{display:none}.view.on{display:block}
+
+/* 만들기: 왼쪽 입력, 오른쪽 실제 크기 미리보기 */
+.mk{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.mk{grid-template-columns:minmax(0,1fr) 440px;align-items:start}.pv{position:sticky;top:96px}}
+.blk{border-top:2px solid var(--ink);padding-top:12px;margin-bottom:22px}
+.blk h3{font-size:15px;font-weight:800;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.blk h3 small{font-size:12.5px;font-weight:400;color:var(--ink-3)}
+.recent{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.recent button{border:1px solid var(--rule);background:var(--sheet);border-radius:var(--r);padding:5px 10px;font-size:14px;min-height:36px}
+.recent button b{font-weight:800}
+.recent button span{color:var(--ink-3);font-family:var(--mono);font-size:12.5px;margin-left:4px}
+.adds{display:grid;gap:8px}
+.addrow{display:grid;grid-template-columns:1fr 130px 40px;gap:6px;align-items:center}
+.addrow .x{border:1px solid var(--rule);background:var(--sheet);min-height:44px;border-radius:var(--r);color:var(--late);font-size:13px}
+.hint{font-size:13px;color:var(--ink-3);margin-top:5px;line-height:1.5}
+.hint.strong{color:var(--ink-2);background:var(--sunk);padding:8px 10px;border-left:3px solid var(--ink)}
+.rate input{font-family:var(--mono);font-size:22px;font-weight:700;min-height:52px}
+.prevrate{font-size:13.5px;color:var(--acc);font-weight:700;margin-top:5px}
+.editing{background:var(--acc-wash);border-left:3px solid var(--acc);padding:10px 12px;font-size:14.5px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.pv h3{font-size:15px;font-weight:800;margin-bottom:10px}
+.pvopts{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:14px}
+.pvopts label{font-size:14px;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+.pvopts select{width:auto;min-height:40px;padding:4px 8px}
+.stage{background:var(--sunk);padding:22px 12px;display:flex;justify-content:center;align-items:center;min-height:200px;overflow:hidden}
+.stage .lbl{zoom:1.5;box-shadow:0 1px 0 rgb(0 0 0 / .08),0 0 0 1px #9aa29f}
+.stage .lbl.s100{zoom:1}
+@media(max-width:480px){.stage .lbl.s100{zoom:.8}.stage .lbl.s60{zoom:1.25}}
+.pv .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pv .acts .btn{flex:1 1 auto}
+.pv .size-note{font-size:13px;color:var(--ink-3);margin-top:10px}
+
+/* 스티커 자체: 화면 모드와 관계없이 흰 종이에 검은 글자 */
+.lbl{background:#fff;color:#000;font-family:var(--sans);overflow:hidden;display:flex;flex-direction:column;line-height:1.18;word-break:keep-all}
+.lbl.s60{width:60mm;height:40mm;padding:2.2mm 2.6mm}
+.lbl.s100{width:100mm;height:50mm;padding:3mm 3.6mm}
+.lbl .l1{display:flex;align-items:baseline;gap:1.6mm;border-bottom:.35mm solid #000;padding-bottom:.8mm}
+.lbl .nm{font-weight:800;font-size:11.5pt;letter-spacing:-.02em}
+.lbl .cg{font-family:var(--mono);font-weight:700;font-size:7.5pt}
+.lbl .wt{margin-left:auto;font-family:var(--mono);font-size:7.5pt}
+.lbl .fl{font-weight:800;font-size:8.6pt;margin-top:1mm}
+.lbl .fl span{font-family:var(--mono);font-weight:700}
+.lbl .ad{font-size:7.2pt;margin-top:.4mm}
+.lbl .rt{display:flex;align-items:baseline;gap:1.4mm;margin-top:auto;padding-top:.8mm}
+.lbl .rt .k{font-size:7pt;font-weight:700}
+.lbl .rt b{font-family:var(--mono);font-size:14pt;letter-spacing:-.02em}
+.lbl .rt .pr{font-size:6.6pt;margin-left:auto;border:.3mm solid #000;padding:.2mm .8mm}
+.lbl .ft{font-size:6.4pt;border-top:.25mm solid #000;margin-top:.8mm;padding-top:.6mm;display:flex;flex-wrap:wrap;gap:0 2mm}
+.lbl .ft .m{font-size:6.4pt}
+.lbl .mo{font-size:7.4pt;margin-top:.6mm}
+.lbl.s100 .nm{font-size:15pt}
+.lbl.s100 .cg,.lbl.s100 .wt{font-size:9pt}
+.lbl.s100 .fl{font-size:10.5pt;margin-top:1.4mm}
+.lbl.s100 .ad{font-size:8.6pt}
+.lbl.s100 .rt b{font-size:19pt}
+.lbl.s100 .rt .k{font-size:8.4pt}
+.lbl.s100 .rt .pr{font-size:7.6pt}
+.lbl.s100 .ft{font-size:7.2pt}
+.lbl.s100 .ft .m{font-size:7.2pt}
+.lbl .empty{color:#888}
+
+/* 출력 기록 */
+.hfilter{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.hfilter input{max-width:340px}
+.hlist{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.hi{display:grid;gap:4px 20px;padding:14px 0;border-bottom:1px solid var(--rule)}
+@media(min-width:820px){.hi{grid-template-columns:110px minmax(0,1.1fr) minmax(0,1fr) auto;align-items:start}}
+.hi .when{font-family:var(--mono);font-size:13.5px;color:var(--ink-3)}
+.hi .when b{display:block;color:var(--ink);font-size:15px}
+.hi .hw b{font-size:17px;font-weight:800}
+.hi .hw .cage{font-family:var(--mono);font-weight:700;font-size:13.5px;margin-left:6px;color:var(--ink-2)}
+.hi .hw div{font-size:14px;color:var(--ink-2)}
+.hi .rt{font-family:var(--mono);font-size:19px;font-weight:700}
+.hi .rt small{font-family:var(--sans);font-size:12.5px;font-weight:400;color:var(--ink-3);margin-left:4px}
+.hi .st{font-size:12.5px;font-weight:800;margin-right:8px}
+.hi .st.live{color:var(--ok)}
+.hi .st.old{color:var(--ink-3);text-decoration:line-through}
+.hi .st.chg{color:var(--acc)}
+.hi .sub{font-size:13px;color:var(--ink-3)}
+.hi .acts{display:flex;flex-wrap:wrap;gap:6px}
+.hi.replaced .who b,.hi.replaced .rt{color:var(--ink-3)}
+.empty-row{padding:20px 0;color:var(--ink-3)}
+
+footer.foot{margin-top:56px;padding-top:14px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+footer.foot a{color:var(--ink-2)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(10px);background:var(--ink);color:var(--bg);font-size:15px;padding:11px 18px;border-radius:var(--r);opacity:0;pointer-events:none;transition:.2s;max-width:calc(100% - 32px);text-align:center;z-index:70}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+#print{display:none}
+@media print{
+  html,body{background:#fff!important;margin:0}
+  body>*:not(#print){display:none!important}
+  #print{display:block}
+  #print .lbl{break-after:page;page-break-after:always;box-shadow:none}
+  #print .lbl:last-child{break-after:auto;page-break-after:auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style id="pagesize">@page{size:60mm 40mm;margin:0}</style>
+</head>
+<body>
+<div class="edu">교육용 예시 화면입니다. 진료 판단에 쓰는 프로그램이 아니며, 판매하지 않습니다.</div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><div class="hosp">24시블레스동물메디컬센터</div><h1>수액 스티커</h1></div>
+    <nav class="tabs" aria-label="화면">
+      <button data-view="make" aria-current="page">스티커 만들기</button>
+      <button data-view="hist">출력 기록</button>
+    </nav>
+    <label class="who">준비하시는 분 <select id="me" aria-label="준비하시는 분"></select></label>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="idl"><span><b>서형수 원장님을 위한 시제품</b> · 24시블레스동물메디컬센터</span><span>손으로 쓰던 수액 스티커를 인쇄로 바꾼 예시입니다.</span></div>
+<main>
+
+<section class="view on" id="v-make">
+  <div class="vhead"><h2>스티커 만들기</h2><div class="acts"><button class="btn sm ghost" data-act="clear">새 스티커로 비우기</button></div></div>
+  <p class="lede">수의사가 처방한 내용을 그대로 옮겨 적으시면 오른쪽에 실제 크기로 스티커가 그려집니다. 이 화면은 속도나 첨가량을 계산하지 않습니다. 적으신 글자 그대로 인쇄됩니다.</p>
+  <div class="editing" id="editing" hidden></div>
+  <div class="mk">
+    <div>
+      <div class="blk">
+        <h3>환자 <small>최근 환자를 누르시면 이름·케이지·체중이 채워집니다</small></h3>
+        <div class="recent" id="recent"></div>
+        <div class="fg c2">
+          <div class="f"><label for="f-name">환자 이름</label><input type="text" id="f-name" data-f="name"></div>
+          <div class="f"><label for="f-cage">케이지</label><input type="text" id="f-cage" data-f="cage" class="m"></div>
+          <div class="f"><label for="f-sp">종</label><select id="f-sp" data-f="sp"><option>개</option><option>고양이</option><option>기타</option></select></div>
+          <div class="f"><label for="f-wt">체중 <span class="muted" style="font-weight:400">(측정값 그대로)</span></label><input type="text" id="f-wt" data-f="wt" class="m" placeholder="예: 3.4 kg"></div>
+        </div>
+      </div>
+      <div class="blk">
+        <h3>수액</h3>
+        <div class="fg c2">
+          <div class="f"><label for="f-fluid">수액 종류</label><input type="text" id="f-fluid" data-f="fluid" list="fluids" placeholder="목록에서 고르시거나 직접 적어 주세요"><datalist id="fluids"><option value="생리식염수"><option value="하트만 용액"><option value="5% 포도당"></datalist></div>
+          <div class="f"><label for="f-vol">수액 백 용량</label><input type="text" id="f-vol" data-f="vol" class="m" placeholder="예: 500 mL"></div>
+        </div>
+      </div>
+      <div class="blk">
+        <h3>첨가제 <small>없으면 비워 두세요</small></h3>
+        <div class="adds" id="adds"></div>
+        <button class="btn sm" data-act="add-add" style="margin-top:8px">첨가제 줄 더하기</button>
+      </div>
+      <div class="blk">
+        <h3>속도와 시작</h3>
+        <div class="fg c2">
+          <div class="f rate wide"><label for="f-rate">주입 속도 (처방 그대로)</label><input type="text" id="f-rate" data-f="rate" placeholder="예: 12 mL/h" autocomplete="off"><div class="prevrate" id="prevrate" hidden></div>
+            <p class="hint strong">처방하신 값을 단위까지 그대로 적어 주세요. 이 칸은 계산하지 않고, 적힌 글자를 스티커에 옮기기만 합니다.</p></div>
+          <div class="f"><label for="f-sd">시작 날짜</label><input type="date" id="f-sd" data-f="sd" class="m"></div>
+          <div class="f"><label for="f-st">시작 시각</label><input type="time" id="f-st" data-f="st" class="m"></div>
+          <div class="f"><label for="f-vet">처방 수의사</label><select id="f-vet" data-f="vet"></select></div>
+          <div class="f"><label for="f-prep">준비한 사람</label><select id="f-prep" data-f="prep"></select></div>
+          <div class="f wide"><label for="f-memo">메모 <span class="muted" style="font-weight:400">(100×50 스티커에만 나옵니다)</span></label><input type="text" id="f-memo" data-f="memo" placeholder="예: 주입 펌프 사용, 왼쪽 앞다리"></div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="pv" aria-label="스티커 미리보기">
+      <h3>미리보기</h3>
+      <div class="pvopts">
+        <div class="seg" role="group" aria-label="스티커 크기"><button data-size="60x40">60×40 mm</button><button data-size="100x50">100×50 mm</button></div>
+        <label>매수 <select id="copies"><option>1</option><option>2</option><option>3</option></select></label>
+      </div>
+      <div class="stage" id="stage"></div>
+      <div class="acts"><button class="btn acc" data-act="print">스티커 출력</button><button class="btn" data-act="save-only">기록만 남기기</button></div>
+      <p class="size-note">라벨 프린터에 끼운 용지와 같은 크기를 골라 주세요. 인쇄 창이 뜨면 여백은 「없음」, 배율은 100%로 두시면 됩니다.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="view" id="v-hist">
+  <div class="vhead"><h2>출력 기록</h2></div>
+  <p class="lede">출력한 스티커가 최근 순서로 쌓입니다. 속도가 바뀌면 「고쳐서 새로 출력」을 눌러 주세요. 새 스티커에 이전 속도가 작게 함께 찍히고, 이전 스티커는 「교체됨」으로 바뀝니다.</p>
+  <div class="hfilter"><input type="search" id="hq" placeholder="환자 이름·케이지로 찾기" aria-label="출력 기록 찾기"><label class="muted" style="font-size:14px;display:flex;gap:6px;align-items:center"><input type="checkbox" id="hlive"> 사용 중인 스티커만</label></div>
+  <ul class="hlist" id="hlist"></ul>
+</section>
+
+<footer class="foot">
+  <span>화면 속 환자·직원 정보와 수액 내용은 모두 가상입니다. 입력하신 내용은 이 기기의 브라우저에만 저장됩니다.</span>
+  <span>함께 만든 시제품: <a href="seo-hyeongsu.html">입원 처치표</a> · <a href="seo-hyeongsu-postop.html">수술 후 안내문</a></span>
+  <button class="btn sm ghost" data-act="reset">예시로 되돌리기</button>
+</footer>
+</main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="print"></div>
+
+<script>
+(function(){
+"use strict";
+var KEY="shs-fluid-v1";
+var VETS=["강도윤","민서진","오태경","표하린"],NURSES=["진유나","백승아","곽민재","여다은","탁지호"];
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function pad(n){return (n<10?"0":"")+n}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function hm(d){return pad(d.getHours())+":"+pad(d.getMinutes())}
+function uid(){return "f"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function md(s){if(!s)return "";var p=s.split("-");return (+p[1])+"/"+(+p[2])}
+function stamp(t){var d=new Date(t);return (d.getMonth()+1)+"/"+d.getDate()+" "+hm(d)}
+function ago(h){var d=new Date(Date.now()-h*36e5);d.setMinutes(Math.floor(d.getMinutes()/5)*5,0,0);return d}
+function blank(){var n=new Date();return {name:"",cage:"",sp:"개",wt:"",fluid:"",vol:"",adds:[],rate:"",sd:iso(n),st:hm(n),vet:VETS[0],prep:S?S.me:NURSES[0],memo:"",from:null}}
+
+/* ---------- 예시 데이터 (값은 화면 시연용으로 지어낸 것) ---------- */
+function E(h,d,prev){var t=ago(h);return {id:uid(),at:t.toISOString(),d:d,prev:prev||null,replaced:false,reprints:0}}
+function D(o,startH){var s=ago(startH);o.sd=iso(s);o.st=hm(s);o.adds=o.adds||[];o.memo=o.memo||"";return o}
+function seed(){
+  var S0={v:1,me:"진유나",size:"60x40",hist:[],draft:null};
+  var b1=E(20,D({name:"보리",cage:"ICU-1",sp:"개",wt:"3.4 kg",fluid:"하트만 용액",vol:"500 mL",adds:[{n:"KCl",a:"10 mEq"}],rate:"12 mL/h",vet:"강도윤",prep:"여다은"},20));
+  var n1=E(6,D({name:"나비",cage:"ICU-2",sp:"고양이",wt:"3.9 kg",fluid:"생리식염수",vol:"250 mL",rate:"8 mL/h",vet:"민서진",prep:"진유나"},6));
+  var c1=E(9,D({name:"치즈",cage:"격리-1",sp:"고양이",wt:"4.6 kg",fluid:"하트만 용액",vol:"500 mL",rate:"10 mL/h",vet:"표하린",prep:"탁지호",memo:"격리실 전용 펌프"},9));
+  var d1=E(2,D({name:"두부",cage:"입원-4",sp:"개",wt:"18.6 kg",fluid:"하트만 용액",vol:"1000 mL",rate:"40 mL/h",vet:"강도윤",prep:"백승아",memo:"주입 펌프 사용, 처치 전 입마개 준비"},2));
+  var b2d=JSON.parse(JSON.stringify(b1.d));b2d.rate="9 mL/h";var s2=ago(3);b2d.sd=iso(s2);b2d.st=hm(s2);b2d.prep="진유나";
+  var b2=E(3,b2d,b1.id);b1.replaced=true;
+  S0.hist=[b1,c1,n1,b2,d1].sort(function(a,b){return a.at<b.at?1:-1});
+  var dr=D({name:"몽실",cage:"입원-6",sp:"개",wt:"6.1 kg",fluid:"하트만 용액",vol:"250 mL",rate:"",vet:"민서진",prep:"진유나"},0);dr.from=null;
+  S0.draft=dr;
+  return S0;
+}
+
+var S=null,saveT;
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||"null");if(o&&o.v===1&&o.hist&&o.draft){S=o;return}}catch(e){}S=seed()}
+function save(){clearTimeout(saveT);saveT=setTimeout(function(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("이 브라우저에는 저장할 수 없습니다. 개인 정보 보호 모드인지 확인해 주세요.")}},200)}
+function entry(id){for(var i=0;i<S.hist.length;i++)if(S.hist[i].id===id)return S.hist[i];return null}
+
+/* ---------- 화면 전환 + 뒤로가기 ---------- */
+var nav={view:"make"},FIRST="make";
+function show(v){
+  nav.view=v;
+  $$("section.view").forEach(function(s){s.classList.toggle("on",s.id==="v-"+v)});
+  $$("nav.tabs button").forEach(function(b){if(b.dataset.view===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  render();window.scrollTo(0,0);
+}
+function go(v){if(v===nav.view){render();return}history.pushState({app:1,view:v},"");show(v)}
+history.replaceState({app:1,base:1},"");
+history.pushState({app:1,view:FIRST},"");
+window.addEventListener("popstate",function(e){
+  var s=e.state||{};
+  if(!s.app||s.base){
+    history.pushState({app:1,view:FIRST},"");
+    if(nav.view!==FIRST)show(FIRST);else toast("앱을 닫으시려면 홈 화면으로 나가 주세요");
+    return;
+  }
+  if(s.view&&s.view!==nav.view)show(s.view);
+});
+
+/* ---------- 스티커 ---------- */
+function prevRate(d){if(!d.from)return "";var p=entry(d.from);return p&&p.d.rate&&p.d.rate!==d.rate?p.d.rate:""}
+function sticker(d,size,pr){
+  var big=size==="100x50",ad=d.adds.filter(function(a){return a.n.trim()});
+  var adTxt;
+  if(!ad.length)adTxt='<div class="ad">첨가제 없음</div>';
+  else if(big||ad.length===1)adTxt=ad.map(function(a){return '<div class="ad">+ '+esc(a.n)+(a.a?' '+esc(a.a):'')+'</div>'}).join("");
+  else adTxt='<div class="ad">+ '+esc(ad[0].n)+(ad[0].a?' '+esc(ad[0].a):'')+' 외 '+(ad.length-1)+'종</div>';
+  return '<div class="lbl '+(big?'s100':'s60')+'">'+
+    '<div class="l1"><span class="nm">'+(d.name?esc(d.name):'<span class="empty">환자 이름</span>')+'</span><span class="cg">'+esc(d.cage)+'</span><span class="wt">'+esc(d.sp==="개"||d.sp==="고양이"?d.sp+" ":"")+esc(d.wt)+'</span></div>'+
+    '<div class="fl">'+(d.fluid?esc(d.fluid):'<span class="empty">수액 종류</span>')+' <span>'+esc(d.vol)+'</span></div>'+adTxt+
+    (big&&d.memo?'<div class="mo">'+esc(d.memo)+'</div>':'')+
+    '<div class="rt"><span class="k">속도</span><b>'+(d.rate?esc(d.rate):'<span class="empty">____</span>')+'</b>'+(pr?'<span class="pr">변경 · 이전 '+esc(pr)+'</span>':'')+'</div>'+
+    '<div class="ft"><span>시작 <span class="m">'+md(d.sd)+' '+esc(d.st)+'</span></span><span>처방 '+esc(d.vet)+'</span><span>준비 '+esc(d.prep)+'</span>'+(big?'<span>출력 <span class="m">'+stamp(Date.now())+'</span></span>':'')+'</div></div>';
+}
+
+/* ---------- 그리기 ---------- */
+function opts(sel,list,val){sel.innerHTML=list.map(function(n){return '<option'+(n===val?' selected':'')+'>'+esc(n)+'</option>'}).join("")}
+function render(){
+  opts($("#me"),NURSES.concat(VETS),S.me);
+  if(nav.view==="make")renderMake();else renderHist();
+}
+function renderMake(){
+  var d=S.draft;
+  $$("[data-f]").forEach(function(el){var k=el.dataset.f;if(el.tagName==="SELECT")return;if(document.activeElement!==el)el.value=d[k]||""});
+  $("#f-sp").value=d.sp;
+  opts($("#f-vet"),VETS,d.vet);opts($("#f-prep"),NURSES.concat(VETS),d.prep);
+  renderAdds();
+  var seen={},rec=[];
+  S.hist.forEach(function(h){if(!seen[h.d.name]){seen[h.d.name]=1;rec.push(h)}});
+  $("#recent").innerHTML=rec.slice(0,8).map(function(h){return '<button data-recent="'+h.id+'"><b>'+esc(h.d.name)+'</b><span>'+esc(h.d.cage)+'</span></button>'}).join("")||'<span class="muted" style="font-size:14px">아직 출력한 스티커가 없습니다.</span>';
+  var ed=$("#editing"),src=d.from&&entry(d.from);
+  if(src){ed.hidden=false;ed.innerHTML='<span><b>'+esc(src.d.name)+'</b>의 '+stamp(src.at)+' 스티커를 고치는 중입니다. 출력하시면 새 스티커로 기록되고, 이전 스티커는 「교체됨」으로 바뀝니다.</span><button class="btn sm" data-act="clear">고치기 그만두기</button>'}
+  else ed.hidden=true;
+  var pr=prevRate(d),pe=$("#prevrate");pe.hidden=!pr;pe.textContent=pr?"이전 스티커의 속도: "+pr+" — 새 스티커에 「변경」 표시와 함께 찍힙니다.":"";
+  $$("[data-size]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.size===S.size)});
+  renderStage();
+}
+function renderAdds(){
+  var box=$("#adds"),a=S.draft.adds;
+  if(box.contains(document.activeElement)&&box.children.length===a.length)return;
+  box.innerHTML=a.length?a.map(function(x,i){return '<div class="addrow"><input type="text" data-add="'+i+'" data-k="n" value="'+esc(x.n)+'" placeholder="첨가제 이름" aria-label="첨가제 '+(i+1)+' 이름"><input type="text" class="m" data-add="'+i+'" data-k="a" value="'+esc(x.a)+'" placeholder="양 (처방대로)" aria-label="첨가제 '+(i+1)+' 양"><button class="x" data-act="del-add" data-i="'+i+'" aria-label="첨가제 '+(i+1)+' 지우기">빼기</button></div>'}).join(""):'<p class="hint" style="margin:0">첨가제가 없는 수액입니다. 스티커에는 「첨가제 없음」으로 찍힙니다.</p>';
+}
+function renderStage(){$("#stage").innerHTML=sticker(S.draft,S.size,prevRate(S.draft))}
+function renderHist(){
+  var q=($("#hq").value||"").trim(),live=$("#hlive").checked;
+  var L=S.hist.filter(function(h){return (!q||(h.d.name+h.d.cage).indexOf(q)>=0)&&(!live||!h.replaced)});
+  $("#hlist").innerHTML=L.length?L.map(function(h){
+    var p=h.prev&&entry(h.prev),chg=p&&p.d.rate!==h.d.rate;
+    var ad=h.d.adds.filter(function(a){return a.n.trim()}).map(function(a){return a.n+(a.a?" "+a.a:"")}).join(", ");
+    return '<li class="hi'+(h.replaced?' replaced':'')+'"><div class="when"><b>'+hm(new Date(h.at))+'</b>'+stamp(h.at).split(" ")[0]+' 출력</div>'+
+      '<div class="hw"><b>'+esc(h.d.name)+'</b><span class="cage">'+esc(h.d.cage)+'</span><div>'+esc(h.d.fluid)+' '+esc(h.d.vol)+(ad?' + '+esc(ad):'')+'</div><div class="sub">시작 '+md(h.d.sd)+' '+esc(h.d.st)+' · 처방 '+esc(h.d.vet)+' · 준비 '+esc(h.d.prep)+(h.reprints?' · 다시 출력 '+h.reprints+'번':'')+'</div></div>'+
+      '<div><span class="st '+(h.replaced?'old':'live')+'">'+(h.replaced?'교체됨':'사용 중')+'</span>'+(chg?'<span class="st chg">속도 변경</span>':'')+'<div class="rt">'+esc(h.d.rate)+(chg?'<small>이전 '+esc(p.d.rate)+'</small>':'')+'</div></div>'+
+      '<div class="acts"><button class="btn sm" data-reprint="'+h.id+'">다시 출력</button>'+(h.replaced?'':'<button class="btn sm acc" data-edit="'+h.id+'">고쳐서 새로 출력</button>')+'<button class="btn sm ghost" data-del="'+h.id+'">지우기</button></div></li>';
+  }).join(""):'<li class="empty-row">찾으시는 스티커가 없습니다.</li>';
+}
+
+/* ---------- 출력 ---------- */
+function doPrint(d,pr){
+  var n=+$("#copies").value||1,h="";
+  for(var i=0;i<n;i++)h+=sticker(d,S.size,pr);
+  $("#print").innerHTML=h;
+  $("#pagesize").textContent=S.size==="100x50"?"@page{size:100mm 50mm;margin:0}":"@page{size:60mm 40mm;margin:0}";
+  window.print();
+}
+function commit(){
+  var d=S.draft;
+  if(!d.name.trim()||!d.fluid.trim()||!d.rate.trim()){toast("환자 이름, 수액 종류, 주입 속도를 먼저 적어 주세요");return null}
+  var src=d.from&&entry(d.from),copy=JSON.parse(JSON.stringify(d));delete copy.from;
+  var e={id:uid(),at:new Date().toISOString(),d:copy,prev:src?src.id:null,replaced:false,reprints:0};
+  if(src)src.replaced=true;
+  S.hist.unshift(e);S.draft.from=e.id;save();
+  return {e:e,pr:src&&src.d.rate!==copy.rate?src.d.rate:""};
+}
+
+/* ---------- 이벤트 ---------- */
+document.addEventListener("click",function(e){
+  var t=e.target.closest("button");if(!t)return;
+  if(t.dataset.view){go(t.dataset.view);return}
+  if(t.dataset.size){S.size=t.dataset.size;save();renderMake();return}
+  if(t.dataset.recent){var r=entry(t.dataset.recent).d;["name","cage","sp","wt"].forEach(function(k){S.draft[k]=r[k]});save();renderMake();$("#f-fluid").focus();return}
+  if(t.dataset.reprint){var x=entry(t.dataset.reprint),p=x.prev&&entry(x.prev);x.reprints++;save();doPrint(x.d,p&&p.d.rate!==x.d.rate?p.d.rate:"");renderHist();toast(x.d.name+" 스티커를 다시 출력합니다");return}
+  if(t.dataset.edit){var y=entry(t.dataset.edit),nd=JSON.parse(JSON.stringify(y.d)),n=new Date();nd.sd=iso(n);nd.st=hm(n);nd.prep=S.me;nd.from=y.id;S.draft=nd;save();go("make");setTimeout(function(){var f=$("#f-rate");f.focus();f.select()},30);toast("바뀐 속도를 적고 출력해 주세요");return}
+  if(t.dataset.del){var z=entry(t.dataset.del);if(confirm(z.d.name+" "+stamp(z.at)+" 스티커 기록을 지우시겠습니까?")){S.hist=S.hist.filter(function(h){return h!==z});if(S.draft.from===z.id)S.draft.from=null;save();renderHist()}return}
+  var act=t.dataset.act;if(!act)return;
+  if(act==="add-add"){S.draft.adds.push({n:"",a:""});save();renderAdds();var ins=$$("#adds input[data-k=n]");ins[ins.length-1].focus();renderStage()}
+  else if(act==="del-add"){S.draft.adds.splice(+t.dataset.i,1);save();renderAdds();renderStage()}
+  else if(act==="clear"){S.draft=blank();save();renderMake();toast("새 스티커를 만들 수 있게 비웠습니다")}
+  else if(act==="print"){var c=commit();if(c){doPrint(c.e.d,c.pr);renderMake();toast("출력 기록에 남겼습니다")}}
+  else if(act==="save-only"){var c2=commit();if(c2){renderMake();toast("출력하지 않고 기록만 남겼습니다")}}
+  else if(act==="reset"){if(confirm("입력하신 내용을 모두 지우고 예시로 되돌리시겠습니까?")){clearTimeout(saveT);try{localStorage.removeItem(KEY)}catch(_){}S=seed();render();toast("예시로 되돌렸습니다")}}
+});
+document.addEventListener("input",function(e){
+  var t=e.target;
+  if(t.id==="hq"){renderHist();return}
+  if(t.dataset.f){S.draft[t.dataset.f]=t.value;save();if(t.dataset.f==="rate")renderMake();else renderStage();return}
+  if(t.dataset.add){S.draft.adds[+t.dataset.add][t.dataset.k]=t.value;save();renderStage()}
+});
+document.addEventListener("change",function(e){
+  var t=e.target;
+  if(t.id==="me"){S.me=t.value;save();return}
+  if(t.id==="hlive"){renderHist();return}
+  if(t.dataset.f){S.draft[t.dataset.f]=t.value;save();renderStage()}
+});
+var tt;function toast(m){var el=$("#toast");el.textContent=m;el.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){el.classList.remove("on")},2600)}
+
+load();render();
+})();
+</script>
+</body>
+</html>

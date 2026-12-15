@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f0e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1815" media="(prefers-color-scheme: dark)">
+<title>보호자 안내문 · 고희곤 원장님을 위한 시제품</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Nanum+Gothic:wght@400;700&display=swap">
+<style>
+/* 고희곤 원장님 시제품 공통 색: 귀리빛 종이, 호두색 먹, 호박색 포인트. 제목은 나눔명조, 본문은 나눔고딕. */
+:root{
+  --bg:#f4f0e8; --paper:#fffdf8; --sunk:#e9e3d7;
+  --ink:#25211c; --ink-2:#4b443b; --ink-3:#6e665b;
+  --rule:#d6cdbd; --rule-2:#e6dfd2;
+  --acc:#87501a; --acc-ink:#fffaf2; --acc-wash:#f2e2c9;
+  --warn:#ad2f1c; --warn-wash:#f6ddd5;
+  --serif:"Nanum Myeongjo","AppleMyungjo","Batang",serif;
+  --sans:"Nanum Gothic","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --r:2px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#1a1815; --paper:#22201b; --sunk:#2b2722;
+  --ink:#eee8de; --ink-2:#cbc2b4; --ink-3:#a2988b;
+  --rule:#3e3831; --rule-2:#2f2b25;
+  --acc:#e2a96a; --acc-ink:#24170a; --acc-wash:#3b2b1a;
+  --warn:#f2937d; --warn-wash:#3e221c;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:16px}
+@media(min-width:768px){.wrap{padding-inline:28px}}
+.edu{background:var(--sunk);color:var(--ink-2);font-size:13px;padding:7px 16px;text-align:center}
+.mast{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;padding-top:14px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.brand{display:flex;flex-direction:column;line-height:1.35}
+.brand b{font-family:var(--serif);font-weight:800;font-size:17px;letter-spacing:-.01em}
+.brand span{font-size:12.5px;color:var(--ink-3)}
+.suite{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px}
+.suite a{color:var(--ink-3);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+.suite a:hover{color:var(--ink)}
+.suite a[aria-current]{color:var(--ink);font-weight:700;border-bottom-color:var(--acc)}
+.ttl{padding-top:22px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.ttl h1{font-family:var(--serif);font-weight:800;font-size:28px;letter-spacing:-.02em}
+.ttl p{color:var(--ink-3);font-size:14.5px}
+@media(min-width:768px){.ttl h1{font-size:34px}}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);margin-top:10px;border-bottom:1px solid var(--rule)}
+nav.tabs .wrap{display:flex;gap:4px}
+nav.tabs button{border:0;background:none;min-height:48px;padding:0 12px;font-size:15.5px;color:var(--ink-3);border-bottom:3px solid transparent;margin-bottom:-1px}
+nav.tabs button:first-child{padding-left:0}
+nav.tabs button[aria-current="page"]{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
+main{padding:20px 0 72px}
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 15px;border-radius:var(--r);border:1px solid var(--rule);background:var(--paper);font-size:15px;font-weight:700;white-space:nowrap}
+.btn:hover{border-color:var(--ink-3)}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.sm{min-height:38px;padding:0 11px;font-size:14px}
+.btn.ghost{border-color:transparent;background:none;color:var(--acc)}
+.btn.bad{color:var(--warn)}
+label.f{display:block;font-size:14px;color:var(--ink-2);margin-bottom:4px}
+label.f small{color:var(--ink-3);font-size:12.5px;margin-left:4px}
+input[type=text],input[type=search],input[type=date],select,textarea{width:100%;min-height:44px;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper);padding:8px 10px;font-size:16px;line-height:1.5}
+textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-wash)}
+::placeholder{color:var(--ink-3);opacity:.8}
+.grid{display:grid;gap:12px}
+@media(min-width:560px){.g2{grid-template-columns:1fr 1fr}}
+.gp{grid-template-columns:1fr 1fr}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:var(--r);overflow:hidden}
+.seg button{border:0;background:var(--paper);min-height:40px;padding:0 14px;font-size:14.5px;color:var(--ink-2)}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);font-weight:700}
+.hint{font-size:13.5px;color:var(--ink-3);margin-top:6px}
+.note{font-size:14px;color:var(--ink-2);border-left:3px solid var(--acc);padding:3px 0 3px 12px;max-width:62em}
+.empty{padding:18px 0;color:var(--ink-3)}
+footer.foot{border-top:1px solid var(--rule);margin-top:40px;padding-top:14px;font-size:13.5px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:var(--r);font-size:15px;max-width:calc(100vw - 32px);width:max-content;transition:opacity .2s,transform .2s;pointer-events:none;z-index:60;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* 작성 */
+.desk{display:grid;gap:24px}
+@media(min-width:1040px){.desk{grid-template-columns:minmax(380px,460px) minmax(0,1fr);gap:36px;align-items:start}.panes{display:none!important}.desk>.pv{position:sticky;top:64px;max-height:calc(100vh - 78px);overflow:auto}.desk>.pv[hidden],.desk>.ed[hidden]{display:block!important}}
+.panes{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.saved{font-size:13px;color:var(--ink-3)}
+.blk{padding:18px 0;border-top:1px solid var(--rule)}
+.blk:first-child{border-top:0;padding-top:0}
+.blk>h2{font-family:var(--serif);font-weight:800;font-size:17px;margin-bottom:10px;display:flex;gap:10px;align-items:baseline}
+.blk>h2 .no{font-family:var(--sans);font-size:12.5px;font-weight:700;color:var(--acc);letter-spacing:.06em}
+.topics{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.topics label{display:grid;grid-template-columns:auto 1fr;gap:0 10px;padding:9px 2px;border-bottom:1px solid var(--rule-2);cursor:pointer}
+.topics input{accent-color:var(--acc);width:17px;height:17px;margin:4px 0 0;grid-row:span 2}
+.topics b{font-size:15px}
+.topics span{font-size:13px;color:var(--ink-3)}
+.topics label:has(input:checked) b{color:var(--acc)}
+.sx{padding:12px 0;border-bottom:1px solid var(--rule-2)}
+.sx .hd{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.sx .hd input[type=text]{font-weight:700;min-height:40px}
+.sx .on{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--ink-2);white-space:nowrap;cursor:pointer}
+.sx .on input{accent-color:var(--acc);width:17px;height:17px;margin:0}
+.sx.off textarea,.sx.off .hd input[type=text]{opacity:.45}
+.sx textarea{font-size:15px;min-height:92px}
+.mbar{position:sticky;bottom:0;z-index:15;display:flex;gap:8px;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--rule);margin-top:18px}
+.mbar .btn{flex:1}
+@media(min-width:1040px){.mbar{display:none}}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pvbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.pvbar .sp{flex:1 1 auto}
+.stage{background:var(--sunk);padding:18px;border-radius:var(--r)}
+@media(max-width:560px){.stage{margin-inline:-16px;border-radius:0;padding:10px}}
+.a4{background:#fff;color:#1d1b18;max-width:794px;margin:0 auto;padding:48px 56px 40px;font-size:14.5px;line-height:1.8;box-shadow:0 1px 2px rgb(0 0 0 / .12)}
+@media(max-width:620px){.a4{padding:22px 16px}}
+.a4 .mh{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.a4 .mh .hn{font-family:var(--serif);font-weight:800;font-size:14px}
+.a4 .mh .to{text-align:right;font-size:12.5px;color:#5d574f;line-height:1.55}
+.a4 h1{font-family:var(--serif);font-weight:800;font-size:27px;line-height:1.35;margin:26px 0 0;letter-spacing:-.02em}
+.a4 .intro{margin-top:12px;font-size:15px;color:#2f2b26}
+.a4 .fx{margin-top:18px;display:grid;grid-template-columns:9em 1fr;border-top:1.5px solid #1d1b18}
+.a4 .fx span{padding:8px 0;border-bottom:1px solid #ddd6ca;font-size:14px}
+.a4 .fx span:nth-child(odd){color:#6b645a;padding-right:12px}
+.a4 .fx span:nth-child(even){white-space:pre-line;font-weight:700;min-height:2.4em}
+@media(max-width:620px){.a4 .fx{grid-template-columns:1fr}.a4 .fx span:nth-child(odd){border-bottom:0;padding-bottom:0}}
+.a4 .s{margin-top:18px;break-inside:avoid;display:grid;grid-template-columns:9em 1fr;gap:0 0}
+.a4 .s h3{font-family:var(--serif);font-weight:800;font-size:14.5px;line-height:1.6;padding-right:12px}
+.a4 .s p{white-space:pre-line}
+@media(max-width:620px){.a4 .s{grid-template-columns:1fr}}
+.a4 .memo{margin-top:20px;padding:12px 16px;background:#f5efe4;white-space:pre-line}
+.a4 .memo b{display:block;font-size:12.5px;color:#6b645a;font-weight:700}
+.a4 .ft{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;margin-top:26px;padding-top:10px;border-top:1px solid #cfc8bc;font-size:12.5px;color:#5d574f}
+.a4 .ft .sg{font-family:var(--serif);font-size:14px;color:#1d1b18;white-space:nowrap}
+.kt{background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);max-width:430px;margin:0 auto;padding:16px;font-size:14.5px;line-height:1.7;white-space:pre-wrap;font-family:var(--sans)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tools input{max-width:360px}
+.list{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--rule)}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--rule-2)}
+.list .nm{font-family:var(--serif);font-weight:800;font-size:17px}
+.list .nm small{font-family:var(--sans);font-weight:400;font-size:13.5px;color:var(--ink-3);margin-left:8px}
+.list .meta{font-size:13.5px;color:var(--ink-3)}
+.list .ops{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:560px){.list li{grid-template-columns:1fr}.list .ops{justify-content:flex-start}}
+.tlist{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--rule)}
+.tlist li{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--rule-2)}
+.tlist .nm{flex:1;min-width:0}
+.tlist .nm b{display:block}
+.tlist .nm span{font-size:13.5px;color:var(--ink-3)}
+.ted{max-width:780px}
+.ted .sec{padding:16px 0;border-top:1px solid var(--rule)}
+.ted .sec h3{font-size:13px;font-weight:700;letter-spacing:.05em;color:var(--ink-3);margin-bottom:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;padding:8px 0;border-bottom:1px solid var(--rule-2)}
+.row .in{display:grid;gap:6px}
+.row label{font-size:13.5px;color:var(--ink-2);display:flex;gap:6px;align-items:center}
+.row label input{accent-color:var(--acc);margin:0}
+.ib{border:1px solid var(--rule);background:var(--paper);border-radius:var(--r);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.ib svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
+.ex{margin-bottom:16px}
+@media print{
+  @page{size:A4;margin:13mm}
+  body{background:#fff}
+  body>*:not(main){display:none!important}
+  main{padding:0}
+  main>*:not(#v){display:none!important}
+  .ed,.panes,.pvbar,.mbar,.hint,.ex{display:none!important}
+  .desk{display:block}
+  .desk>.pv{position:static;max-height:none;overflow:visible;display:block!important}
+  .stage{background:none;padding:0;margin:0}
+  .a4{box-shadow:none;padding:0;max-width:none;font-size:11pt}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="edu">교육용 예시 화면입니다. 진료 판단에 쓰는 프로그램이 아니며, 판매하지 않습니다.</div>
+<header class="wrap mast">
+  <div class="brand"><b>닥터캣고양이병원</b><span>고희곤 원장님을 위한 시제품</span></div>
+  <nav class="suite" aria-label="시제품 모음"><a href="go-heegon.html">검진 결과서</a><a href="go-heegon-guide.html" aria-current="page">보호자 안내문</a><a href="go-heegon-roster.html">직원 근무표</a><a href="go-heegon-blog.html">블로그 초안</a></nav>
+</header>
+<div class="wrap ttl"><h1>보호자 안내문</h1><p>진료실에서 말로 드린 설명을 종이 한 장과 카톡 글로 남겨 드립니다</p></div>
+<nav class="tabs" aria-label="화면"><div class="wrap" id="tabs"></div></nav>
+<main class="wrap"><div id="v"></div>
+<footer class="foot">
+  <span>화면 속 환자·보호자 정보는 모두 가상입니다. 입력하신 내용은 이 기기의 브라우저에만 저장됩니다.</span>
+  <button type="button" class="btn ghost sm" id="reset">예시 데이터로 되돌리기</button>
+</footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var KEY="drcat-guide-v1";
+var HOSP={name:"닥터캣고양이병원",tel:"02-000-0000 (예시 번호)"};
+var VETS=["한지수","오세린","문태오","백하은"];
+function pad(n){return (n<10?"0":"")+n;}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function pd(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2],12);}
+function add(s,n){var d=pd(s);d.setDate(d.getDate()+n);return iso(d);}
+var TODAY=iso(new Date());
+function kd(s){if(!s)return "";var d=pd(s);return d.getFullYear()+"년 "+(d.getMonth()+1)+"월 "+d.getDate()+"일";}
+var $=function(s){return document.querySelector(s);};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
+function uid(p){return (p||"x")+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function clone(o){return JSON.parse(JSON.stringify(o));}
+var tT;function toast(m){var el=$("#toast");el.textContent=m;el.classList.add("on");clearTimeout(tT);tT=setTimeout(function(){el.classList.remove("on");},2600);}
+var IC={x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+var EX='<p class="note ex">템플릿의 문장은 <b>예시 문구</b>입니다. 병원의 진료 방침과 원장님 말투에 맞게 고쳐 쓰십시오. 약 이름과 양, 시각처럼 고양이마다 다른 내용은 담당 수의사가 칸에 직접 적습니다.</p>';
+
+/* ---------- 템플릿 ----------
+   공통 문장은 고양이 보호자 누구에게나 맞는 일반적인 안내만 담았습니다. 약 용량·시각·기간은 넣지 않고 칸으로 두었습니다. */
+function F(l,h,lg){return {k:uid("f"),label:l,hint:h||"",long:!!lg};}
+function S_(h,t){return {k:uid("s"),h:h,t:t,on:true};}
+function seedTpls(){return [
+ {id:"t-pill",name:"집에서 약 먹이기",desc:"알약·물약·가루약 먹이는 요령",title:"집에서 약 먹이는 방법",
+  intro:"{환자}에게 집에서 약을 먹이실 때 참고하실 내용입니다. 약 이름과 먹이는 양, 횟수는 함께 드린 처방전과 아래 칸에 적힌 대로 지켜 주십시오.",
+  fields:[F("처방된 약","약 이름·양·횟수는 처방전대로 담당 수의사가 적어 주십시오",true),F("먹이는 기간","예: 다음 진료 때까지"),F("음식과 함께 줘도 되는지","약마다 다르니 담당 수의사가 적어 주십시오")],
+  secs:[S_("알약 먹이기","한 손으로 머리를 위에서 감싸 코끝이 천장을 향하게 살짝 들어 주십시오. 다른 손으로 아래턱을 살짝 내리고 혀 안쪽 깊숙이 약을 넣은 뒤, 입을 닫고 목을 부드럽게 쓸어 주십시오."),
+   S_("먹인 뒤에는","알약이나 캡슐을 먹인 뒤에는 주사기로 물을 조금 넣어 주시거나 습식 사료를 한 입 주십시오. 약이 목에 걸려 남지 않게 하는 데 도움이 됩니다."),
+   S_("물약과 가루약","물약은 송곳니 뒤쪽 입꼬리 틈으로 조금씩 넣어 주십시오. 한 번에 많이 넣으면 사레가 들 수 있습니다. 가루약을 음식에 섞어도 되는지는 약마다 달라 먼저 여쭤 주십시오."),
+   S_("잘 안 될 때","먹이기가 너무 힘들면 약의 모양(알약, 물약, 가루)을 바꿀 수 있는지 상의해 드리겠습니다. 약을 뱉었거나 먹인 뒤 토했다면 다시 먹이기 전에 병원에 먼저 여쭤 주십시오. 먹이다 물리거나 긁혀 상처가 났다면 깨끗이 씻고, 붓거나 아프면 사람 병원 진료를 받아 주십시오."),
+   S_("약을 멈추기 전에","좋아진 것 같아도 담당 수의사와 상의하기 전에는 약을 멈추거나 양을 바꾸지 마십시오.")]},
+ {id:"t-spay",name:"중성화 수술 후 관리",desc:"상처, 넥칼라, 화장실, 바로 연락하실 때",title:"중성화 수술 뒤 집에서 돌보기",
+  intro:"{환자}가 중성화 수술을 마치고 오늘 집으로 갑니다. 수술 부위가 아무는 동안 지켜봐 주실 내용입니다.",
+  fields:[F("식사를 다시 시작하는 때","담당 수의사가 정한 시각을 적어 주십시오"),F("넥칼라·환묘복","예: 실밥 확인하는 날까지"),F("처방된 약","약 이름·양·횟수는 처방전대로",true),F("상처 확인하러 오시는 날","")],
+  secs:[S_("오늘 밤","마취에서 깨는 중이라 조금 비틀거리거나 평소보다 오래 잘 수 있습니다. 조용하고 따뜻한 곳에서 쉬게 해 주십시오."),
+   S_("상처 살피기","하루 한두 번 수술 부위를 살펴봐 주십시오. 핥거나 물지 못하게 넥칼라나 환묘복을 씌워 주시고, 붓거나 진물·피가 나면 사진을 찍어 병원에 보내 주십시오."),
+   S_("움직임","상처가 아물 때까지 높은 곳에 뛰어오르거나 다른 고양이와 거칠게 노는 것을 줄여 주십시오. 캣타워 높은 칸은 잠시 막아 두시면 좋습니다."),
+   S_("화장실","수술 뒤 며칠은 소변과 대변을 평소처럼 보는지 살펴봐 주십시오. 담당 수의사가 모래를 바꾸도록 권해 드렸다면 그 기간 동안 지켜 주십시오."),
+   S_("바로 연락 주셔야 할 때","상처가 벌어지거나 피가 계속 나는 경우, 숨쉬기 힘들어 보이는 경우, 담당 수의사가 말씀드린 때가 지나도 먹지 않는 경우, 화장실에 자주 들어가는데 소변이 나오지 않는 경우에는 시간과 관계없이 바로 연락 주십시오.")]},
+ {id:"t-carrier",name:"이동장 적응",desc:"병원 오는 날이 덜 힘들도록",title:"병원 오기 전, 이동장과 친해지기",
+  intro:"고양이는 낯선 곳과 낯선 냄새에 예민합니다. 이동장에 미리 익숙해지면 {환자}도 보호자님도 병원 오는 날이 한결 수월해집니다.",
+  fields:[F("다음 내원 날짜",""),F("이번에 준비하실 것","예: 집에서 찍은 영상, 먹는 사료 이름",true)],
+  secs:[S_("이동장은 늘 꺼내 두기","병원 가는 날에만 이동장을 꺼내면 이동장 자체가 싫은 기억이 됩니다. 평소 지내는 방에 문을 열어 둔 채 놓아 두고, 안에 쓰던 담요를 깔아 주십시오."),
+   S_("안에서 좋은 일이 생기게","이동장 안에 간식을 놓아 두거나 밥그릇을 이동장 가까이 옮겨 주시면, 스스로 들어가는 데 익숙해집니다. 며칠에서 몇 주에 걸쳐 천천히 해 주십시오."),
+   S_("이동장 고르기","위쪽 뚜껑이 열리거나 위아래가 나뉘는 이동장이면 진료실에서 억지로 꺼내지 않고 그대로 진찰할 수 있습니다."),
+   S_("오시는 길","이동장은 흔들리지 않게 품에 안듯 들어 주십시오. 차에서는 좌석 바닥에 두시거나 안전띠로 고정해 주시고, 수건으로 덮어 주시면 바깥이 덜 보여 덜 긴장합니다."),
+   S_("대기실에서","병원에 오시면 이동장을 바닥보다 의자 위나 무릎 위에 두어 주십시오. 덮개는 진료실에 들어갈 때까지 덮어 두셔도 좋습니다.")]},
+ {id:"t-fast",name:"검사·마취 전 준비",desc:"금식과 오시는 날 안내",title:"검사와 마취 전 준비 안내",
+  intro:"{환자}의 검사(또는 마취가 필요한 처치) 일정이 잡혔습니다. 안전하게 진행하려면 정해진 때부터 음식을 끊어야 합니다. 시각은 아래 칸에 담당 수의사가 적어 드린 대로 지켜 주십시오.",
+  fields:[F("예약 날짜와 도착 시각",""),F("음식을 끊는 때","담당 수의사가 정한 시각을 적어 주십시오"),F("물","끊어야 할 때만 담당 수의사가 시각을 적어 주십시오"),F("평소 먹는 약","먹일 약과 거를 약을 담당 수의사가 적어 주십시오",true)],
+  secs:[S_("고양이가 여럿이라면","다른 고양이 밥을 몰래 먹지 않도록, 음식을 끊는 때부터는 {환자}를 다른 방에 따로 두어 주십시오."),
+   S_("금식을 지키지 못하셨다면","실수로 음식을 먹었다면 오시기 전에 꼭 병원에 알려 주십시오. 일정을 다시 잡는 편이 안전할 수 있습니다."),
+   S_("오시는 날","동의서를 쓰고 설명을 듣는 데 시간이 걸립니다. 적힌 시각에 맞춰 와 주십시오."),
+   S_("끝나면","검사나 처치가 끝나면 담당 수의사가 전화로 알려 드리고, 데리러 오실 시각을 안내해 드립니다.")]},
+ {id:"t-multi",name:"퇴원 후 합사",desc:"집에 있던 고양이와 다시 만나게 하기",title:"퇴원한 고양이와 집 고양이, 다시 만나게 하기",
+  intro:"병원에 다녀온 고양이에게서는 병원 냄새가 나서, 함께 살던 고양이가 몰라보고 경계하기도 합니다. {환자}가 집에 다시 적응하는 동안 아래 순서를 참고해 주십시오.",
+  fields:[F("따로 지내야 하는 기간","상처나 전염 걱정으로 따로 두어야 하면 담당 수의사가 적어 주십시오"),F("이번 진료 요약","보호자께 설명드린 말로 적어 주십시오",true)],
+  secs:[S_("처음에는 따로","집에 오면 우선 조용한 방에 밥, 물, 화장실을 따로 마련해 {환자}가 혼자 쉬게 해 주십시오."),
+   S_("냄새부터 익숙하게","서로 쓰던 담요를 바꿔 놓아 주시거나, 같은 수건으로 두 고양이를 번갈아 쓰다듬어 냄새를 섞어 주십시오."),
+   S_("천천히 만나게","방묘문이나 문틈 너머로 먼저 보게 하고, 서로 편안해 보이면 함께 있는 시간을 조금씩 늘려 주십시오. 하악거리거나 털을 세우면 다시 떼어 놓고 더 천천히 해 주십시오."),
+   S_("연락 주셔야 할 때","다투다 상처가 났거나, 어느 한쪽이 숨어서 밥을 먹지 않거나 화장실에 가지 않으면 병원에 알려 주십시오.")]},
+ {id:"t-urine",name:"집에서 소변 살피기",desc:"화장실 기록과 바로 오셔야 할 때",title:"집에서 화장실과 소변 살피기",
+  intro:"고양이는 아픈 티를 잘 내지 않아 화장실이 중요한 단서가 됩니다. {환자}의 소변을 아래처럼 살펴봐 주십시오.",
+  fields:[F("살펴볼 기간","예: 다음 진료 때까지"),F("기록해 오실 것","담당 수의사가 적어 주십시오",true)],
+  secs:[S_("덩어리 세기","응고형 모래를 쓰신다면 하루에 소변 덩어리가 몇 개인지, 크기가 평소와 비슷한지 적어 주십시오. 사진을 찍어 두시면 진료 때 도움이 됩니다."),
+   S_("함께 적어 주실 것","화장실에 자주 들어가는데 조금씩만 보는지, 힘을 주며 오래 앉아 있는지, 소변 색이 붉은지, 화장실 밖에 소변을 보는지 적어 주십시오."),
+   S_("바로 연락 주셔야 할 때","화장실을 계속 들락거리는데 소변이 거의 또는 전혀 나오지 않으면 기다리지 마시고 바로 연락 주십시오. 특히 수컷 고양이는 요도가 막히면 짧은 시간 안에 위험해질 수 있습니다.")]}];}
+
+function fromTpl(t){return {title:t.title,intro:t.intro,fields:clone(t.fields),secs:clone(t.secs)};}
+function blankDoc(t){var d=fromTpl(t);d.id=uid("d");d.tid=t.id;d.tname=t.name;d.p={name:"",owner:""};d.vet="";d.date=TODAY;d.vals={};d.memo="";d.updated=new Date().toISOString();return d;}
+function seed(){
+  var T=seedTpls(),tm={};T.forEach(function(t){tm[t.id]=t;});
+  function D(tid,name,owner,vet,date,vals,memo,ago){var d=blankDoc(tm[tid]);d.p={name:name,owner:owner};d.vet=vet;d.date=date;d.memo=memo;d.fields.forEach(function(f,i){if(vals[i])d.vals[f.k]=vals[i];});d.updated=new Date(Date.now()-ago*3600e3).toISOString();return d;}
+  var docs=[
+   D("t-spay","나비","최○○ 님","오세린",TODAY,["오늘 저녁 8시부터 물과 사료를 조금씩 주십시오.","실밥 확인하는 날까지 씌워 주십시오.","처방전에 적힌 대로 하루 두 번 먹여 주십시오.","수술 뒤 열흘째 되는 날 오전"],"수술은 잘 끝났습니다. 배 쪽 털을 민 자리가 조금 붉어 보일 수 있는데, 며칠 지나면 대개 가라앉습니다. 붓거나 진물이 나면 사진을 보내 주십시오.",1),
+   D("t-pill","호두","박○○ 님","한지수",add(TODAY,-1),["처방전에 적힌 약을 아침저녁으로 먹여 주십시오.","2주 뒤 재진 때까지","알약은 사료와 함께 주셔도 됩니다."],"알약을 잘 삼키지 않으면 다음 진료 때 물약으로 바꿀 수 있는지 함께 보겠습니다.",26),
+   D("t-carrier","두부","윤○○ 님","문태오",add(TODAY,-3),["",""],"",72)];
+  return {v:1,tpls:T,docs:docs,cur:docs[0].id,pv:"a4"};
+}
+var S;
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||"null");if(o&&o.v===1&&o.tpls&&o.docs){S=o;return;}}catch(e){}S=seed();}
+var sv;function save(){clearTimeout(sv);sv=setTimeout(function(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast("이 브라우저에는 저장할 수 없습니다. 개인 정보 보호 모드인지 확인해 주십시오.");}},200);}
+function tpl(id){for(var i=0;i<S.tpls.length;i++)if(S.tpls[i].id===id)return S.tpls[i];return null;}
+function doc(){for(var i=0;i<S.docs.length;i++)if(S.docs[i].id===S.cur)return S.docs[i];return null;}
+function ensureDoc(){var d=doc();if(!d){d=blankDoc(S.tpls[0]);S.docs.unshift(d);S.cur=d.id;}return d;}
+function josa(w,p){var c=w.charCodeAt(w.length-1),b=c>=0xac00&&c<=0xd7a3?(c-0xac00)%28>0:false;var m={"은":["은","는"],"는":["은","는"],"이":["이","가"],"가":["이","가"],"을":["을","를"],"를":["을","를"],"에게":["에게","에게"]}[p];return w+(m?(b?m[0]:m[1]):p);}
+function fill(t,d){var pn=d.p.name||"고양이";return String(t||"").replace(/\{환자\}(은|는|이|가|을|를|에게|도)?/g,function(_,p){return p?josa(pn,p):pn;});}
+
+/* ---------- 화면 이동 (뒤로가기로 앱이 닫히지 않게) ---------- */
+var TABS=[["write","작성"],["docs","저장한 안내문"],["tpl","템플릿"]];
+var cur={view:"write",pane:"ed"};
+function go(s){cur=s;history.pushState({app:1,s:s,doc:S.cur},"");render(true);}
+window.addEventListener("popstate",function(e){
+  var st=e.state||{};
+  if(!st.app||st.base){
+    var atFirst=cur.view==="write"&&cur.pane!=="pv";
+    history.pushState({app:1,s:{view:"write",pane:"ed"}},"");
+    if(atFirst)toast("앱을 닫으려면 홈 화면으로 나가 주십시오");else{cur={view:"write",pane:"ed"};render(true);}
+    return;
+  }
+  cur=st.s||{view:"write",pane:"ed"};
+  if(st.doc&&S.docs.some(function(x){return x.id===st.doc;}))S.cur=st.doc;
+  render(true);
+});
+function render(scroll){
+  $("#tabs").innerHTML=TABS.map(function(t){return '<button type="button" data-tab="'+t[0]+'"'+(t[0]===cur.view?' aria-current="page"':'')+'>'+t[1]+'</button>';}).join("");
+  var v=$("#v");
+  if(cur.view==="docs")v.innerHTML=vDocs();
+  else if(cur.view==="tpl")v.innerHTML=cur.tid?vTed(cur.tid):vTpl();
+  else{v.innerHTML=vWrite();drawPreview();}
+  if(scroll)window.scrollTo(0,0);
+}
+
+/* ---------- 작성 ---------- */
+function vWrite(){
+  var d=ensureDoc(),pv=cur.pane==="pv";
+  var h='<div class="panes"><div class="seg" role="group" aria-label="보기"><button data-pane="ed" aria-pressed="'+!pv+'">입력</button><button data-pane="pv" aria-pressed="'+pv+'">미리보기</button></div><span class="saved" id="savedAt"></span></div>';
+  h+='<div class="desk"><section class="ed"'+(pv?" hidden":"")+' aria-label="입력">'+EX;
+  h+='<div class="blk"><h2><span class="no">1</span>안내할 주제</h2><div class="topics" role="radiogroup" aria-label="안내할 주제">'+S.tpls.map(function(t){return '<label><input type="radio" name="tid" value="'+t.id+'"'+(t.id===d.tid?" checked":"")+'><b>'+esc(t.name)+'</b><span>'+esc(t.desc)+'</span></label>';}).join("")+'</div></div>';
+  h+='<div class="blk"><h2><span class="no">2</span>받으실 분</h2><div class="grid gp">'+
+    '<div><label class="f" for="i-name">고양이 이름</label><input type="text" id="i-name" data-k="p.name" value="'+esc(d.p.name)+'"></div>'+
+    '<div><label class="f" for="i-owner">보호자</label><input type="text" id="i-owner" data-k="p.owner" value="'+esc(d.p.owner)+'" placeholder="예: 김○○ 님"></div>'+
+    '<div><label class="f" for="i-vet">담당 수의사</label><input type="text" id="i-vet" data-k="vet" list="vets" value="'+esc(d.vet)+'"><datalist id="vets">'+VETS.map(function(x){return '<option value="'+x+'">';}).join("")+'</datalist></div>'+
+    '<div><label class="f" for="i-date">드리는 날</label><input type="date" id="i-date" data-k="date" value="'+esc(d.date)+'"></div></div></div>';
+  h+='<div class="blk"><h2><span class="no">3</span>담당 수의사가 적는 칸</h2><div class="grid">'+d.fields.map(function(f){var v=d.vals[f.k]||"",id="fv-"+f.k;
+    return '<div><label class="f" for="'+id+'">'+esc(f.label)+'</label>'+(f.long?'<textarea id="'+id+'" data-fv="'+f.k+'" rows="2" placeholder="'+esc(f.hint)+'">'+esc(v)+'</textarea>':'<input type="text" id="'+id+'" data-fv="'+f.k+'" placeholder="'+esc(f.hint)+'" value="'+esc(v)+'">')+'</div>';}).join("")+
+    '</div><p class="hint">비워 두신 칸은 종이에 빈칸으로 나와 손으로 적으실 수 있습니다.</p></div>';
+  h+='<div class="blk"><h2><span class="no">4</span>안내 문장</h2><p class="hint" style="margin:0 0 6px">이번 보호자께만 고쳐 쓰셔도 템플릿은 바뀌지 않습니다. 빼실 문단은 체크를 풀어 주십시오.</p>'+
+    '<div><label class="f" for="i-title">제목</label><input type="text" id="i-title" data-k="title" value="'+esc(d.title)+'"></div>'+
+    '<div style="margin-top:10px"><label class="f" for="i-intro">첫 문단 <small>{환자}는 고양이 이름으로 바뀝니다</small></label><textarea id="i-intro" data-k="intro" rows="3">'+esc(d.intro)+'</textarea></div>'+
+    d.secs.map(function(s,i){return '<div class="sx'+(s.on?"":" off")+'"><div class="hd"><input type="text" data-sh="'+i+'" value="'+esc(s.h)+'" aria-label="소제목"><label class="on"><input type="checkbox" data-son="'+i+'"'+(s.on?" checked":"")+'>넣기</label></div><textarea data-st="'+i+'" rows="3" aria-label="'+esc(s.h)+' 문장">'+esc(s.t)+'</textarea></div>';}).join("")+
+    '<div class="acts"><button class="btn sm" data-act="s-add">문단 더하기</button><button class="btn sm" data-act="s-reset">템플릿 문장으로 되돌리기</button></div></div>';
+  h+='<div class="blk"><h2><span class="no">5</span>담당 수의사가 덧붙이는 말씀</h2><textarea id="i-memo" data-k="memo" rows="3" aria-label="덧붙이는 말씀" placeholder="이 보호자께만 따로 드리는 말씀">'+esc(d.memo)+'</textarea></div>';
+  h+='<div class="acts"><button class="btn" data-act="new">새 안내문</button></div>';
+  h+='<div class="mbar"><button class="btn" data-pane="pv">미리보기</button><button class="btn pri" data-act="print">A4 인쇄</button></div>';
+  h+='</section><section class="pv"'+(pv?"":" hidden")+' aria-label="미리보기"><div class="pvbar"><div class="seg" role="group" aria-label="보기 방식"><button data-mode="a4" aria-pressed="'+(S.pv==="a4")+'">A4 종이</button><button data-mode="kt" aria-pressed="'+(S.pv==="kt")+'">카톡 글</button></div><span class="sp"></span><button class="btn sm" data-act="copy">카톡 글 복사</button><button class="btn sm pri" data-act="print">A4 인쇄</button></div><div class="stage" id="stage"></div></section></div>';
+  return h;
+}
+function a4(d){
+  var h='<article class="a4" aria-label="A4 안내문"><div class="mh"><span class="hn">'+HOSP.name+'</span><span class="to">'+esc([d.p.name,d.p.owner?"보호자 "+d.p.owner:""].filter(Boolean).join(" · "))+(d.date?'<br>'+esc(kd(d.date)):'')+'</span></div>';
+  h+='<h1>'+esc(fill(d.title,d))+'</h1>';
+  if(d.intro.trim())h+='<p class="intro">'+esc(fill(d.intro,d))+'</p>';
+  if(d.fields.length)h+='<div class="fx">'+d.fields.map(function(f){var v=(d.vals[f.k]||"").trim();return '<span>'+esc(f.label)+'</span><span>'+esc(v)+'</span>';}).join("")+'</div>';
+  d.secs.forEach(function(s){if(!s.on||!s.t.trim())return;h+='<div class="s"><h3>'+esc(s.h)+'</h3><p>'+esc(fill(s.t,d))+'</p></div>';});
+  if(d.memo.trim())h+='<div class="memo"><b>담당 수의사가 드리는 말씀</b>'+esc(fill(d.memo.trim(),d))+'</div>';
+  h+='<div class="ft"><span>궁금하신 점은 언제든 전화 주십시오.<br>'+HOSP.name+' '+HOSP.tel+'</span><span class="sg">담당 수의사 '+esc(d.vet||"　　　")+'</span></div></article>';
+  return h;
+}
+function plain(d){
+  var L=["["+HOSP.name+"] "+fill(d.title,d)];
+  var who=[d.p.name,d.p.owner].filter(Boolean).join(" · ");if(who)L.push(who+(d.vet?" · 담당 수의사 "+d.vet:""));
+  if(d.intro.trim()){L.push("");L.push(fill(d.intro,d));}
+  d.fields.forEach(function(f){var v=(d.vals[f.k]||"").trim();if(v){L.push("");L.push("■ "+f.label);L.push(v);}});
+  d.secs.forEach(function(s){if(!s.on||!s.t.trim())return;L.push("");L.push("■ "+s.h);L.push(fill(s.t,d));});
+  if(d.memo.trim()){L.push("");L.push("■ 담당 수의사가 드리는 말씀");L.push(fill(d.memo.trim(),d));}
+  L.push("");L.push("궁금하신 점은 언제든 전화 주십시오. "+HOSP.tel);
+  return L.join("\n");
+}
+function drawPreview(){var st=$("#stage"),d=doc();if(!st||!d)return;st.innerHTML=S.pv==="kt"?'<div class="kt">'+esc(plain(d))+'</div>':a4(d);var sa=$("#savedAt");if(sa){var u=new Date(d.updated);sa.textContent="저장됨 "+pad(u.getHours())+":"+pad(u.getMinutes());}}
+
+/* ---------- 저장한 안내문 ---------- */
+function vDocs(){var q=(cur.q||"").trim();return '<div class="tools"><input type="search" id="dq" placeholder="고양이·보호자·담당 수의사·주제로 찾기" aria-label="안내문 찾기" value="'+esc(q)+'"><button class="btn pri" data-act="new">새 안내문</button></div><ul class="list" id="dlist">'+docItems(q)+'</ul>';}
+function docItems(q){
+  var L=S.docs.slice().sort(function(a,b){return (b.updated||"").localeCompare(a.updated||"");}).filter(function(d){return !q||[d.p.name,d.p.owner,d.vet,d.tname].join(" ").indexOf(q)>=0;});
+  if(!L.length)return '<li class="empty" style="display:block">'+(q?"찾는 안내문이 없습니다.":"저장한 안내문이 없습니다.")+'</li>';
+  return L.map(function(d){var u=new Date(d.updated);return '<li><div><div class="nm">'+esc(d.p.name||"이름 없음")+'<small>'+esc(d.p.owner)+'</small></div><div class="meta">'+esc(d.tname)+' · '+esc(d.vet||"담당 미입력")+' · '+esc(kd(d.date))+' · 고친 때 '+(u.getMonth()+1)+'/'+u.getDate()+' '+pad(u.getHours())+':'+pad(u.getMinutes())+'</div></div><div class="ops"><button class="btn sm" data-open="'+d.id+'">열기</button><button class="btn sm" data-openpv="'+d.id+'">인쇄·복사</button><button class="btn sm bad" data-del="'+d.id+'">지우기</button></div></li>';}).join("");
+}
+
+/* ---------- 템플릿 ---------- */
+function vTpl(){
+  var h=EX+'<p class="hint" style="margin:0">템플릿을 고치면 앞으로 새로 쓰는 안내문부터 바뀝니다. 문장 안의 {환자}는 고양이 이름으로 바뀝니다.</p>';
+  h+='<ul class="tlist">'+S.tpls.map(function(t){return '<li><span class="nm"><b>'+esc(t.name)+'</b><span>'+esc(t.title)+' · 칸 '+t.fields.length+'개 · 문단 '+t.secs.length+'개</span></span><button class="btn sm" data-ted="'+t.id+'">고치기</button></li>';}).join("")+'</ul>';
+  return h+'<div class="acts"><button class="btn pri" data-act="tpl-new">새 템플릿</button></div>';
+}
+function vTed(id){
+  var t=tpl(id);if(!t)return '<p class="empty">없는 템플릿입니다.</p>';
+  var h='<div class="ted"><div class="acts" style="margin:0 0 14px"><button class="btn sm" data-back>← 템플릿 목록</button></div>'+EX;
+  h+='<div class="grid g2"><div><label class="f" for="t-name">주제 이름</label><input type="text" id="t-name" data-t="name" value="'+esc(t.name)+'"></div><div><label class="f" for="t-desc">한 줄 설명</label><input type="text" id="t-desc" data-t="desc" value="'+esc(t.desc)+'"></div></div>';
+  h+='<div style="margin-top:12px"><label class="f" for="t-title">안내문 제목</label><input type="text" id="t-title" data-t="title" value="'+esc(t.title)+'"></div>';
+  h+='<div style="margin-top:12px"><label class="f" for="t-intro">첫 문단</label><textarea id="t-intro" data-t="intro" rows="3">'+esc(t.intro)+'</textarea></div>';
+  h+='<div class="sec" style="margin-top:16px"><h3>담당 수의사가 적는 칸</h3>'+t.fields.map(function(f,i){return '<div class="row"><div class="in"><input type="text" data-tf="'+i+'|label" value="'+esc(f.label)+'" aria-label="칸 이름"><input type="text" data-tf="'+i+'|hint" value="'+esc(f.hint)+'" placeholder="칸 안에 흐리게 보일 안내" aria-label="칸 안내"><label><input type="checkbox" data-tfl="'+i+'"'+(f.long?" checked":"")+'>여러 줄로 적기</label></div><button class="ib" data-fdel="'+i+'" aria-label="칸 빼기">'+IC.x+'</button></div>';}).join("")+'<div class="acts"><button class="btn sm" data-act="f-add">칸 더하기</button></div></div>';
+  h+='<div class="sec"><h3>문단</h3>'+t.secs.map(function(s,i){return '<div class="row"><div class="in"><input type="text" data-ts="'+i+'|h" value="'+esc(s.h)+'" aria-label="소제목"><textarea data-ts="'+i+'|t" rows="3" aria-label="문장">'+esc(s.t)+'</textarea></div><button class="ib" data-sdel="'+i+'" aria-label="문단 빼기">'+IC.x+'</button></div>';}).join("")+'<div class="acts"><button class="btn sm" data-act="ts-add">문단 더하기</button></div></div>';
+  h+='<div class="sec"><div class="acts" style="margin:0"><button class="btn" data-act="tpl-try">이 템플릿으로 안내문 쓰기</button><button class="btn bad" data-act="tpl-del">이 템플릿 지우기</button></div><p class="hint">고치신 내용은 바로 저장됩니다.</p></div></div>';
+  return h;
+}
+
+/* ---------- 입력 ---------- */
+function touch(){var d=doc();if(d)d.updated=new Date().toISOString();save();drawPreview();}
+document.addEventListener("input",function(e){
+  var t=e.target,d=doc(),a=t.dataset;
+  if(t.id==="dq"){cur.q=t.value;history.replaceState({app:1,s:cur,doc:S.cur},"");$("#dlist").innerHTML=docItems(t.value.trim());return;}
+  if(a.k&&d){var p=a.k.split(".");if(p.length===2)d.p[p[1]]=t.value;else d[a.k]=t.value;touch();return;}
+  if(a.fv&&d){d.vals[a.fv]=t.value;touch();return;}
+  if(a.sh&&d){d.secs[+a.sh].h=t.value;touch();return;}
+  if(a.st&&d){d.secs[+a.st].t=t.value;touch();return;}
+  var tp=cur.tid?tpl(cur.tid):null;if(!tp)return;
+  if(a.t){tp[a.t]=t.value;save();return;}
+  if(a.tf){var x=a.tf.split("|");tp.fields[+x[0]][x[1]]=t.value;save();return;}
+  if(a.ts){var y=a.ts.split("|");tp.secs[+y[0]][y[1]]=t.value;save();return;}
+});
+document.addEventListener("change",function(e){
+  var t=e.target,d=doc(),a=t.dataset;
+  if(t.name==="tid"&&d){var nt=tpl(t.value);if(!nt)return;
+    var typed=Object.keys(d.vals).some(function(k){return String(d.vals[k]).trim();});
+    if(typed&&!confirm("주제를 바꾸면 칸에 적으신 내용과 고치신 문장이 새 주제의 것으로 바뀝니다. 바꾸시겠습니까?")){render();return;}
+    var f=fromTpl(nt);d.title=f.title;d.intro=f.intro;d.fields=f.fields;d.secs=f.secs;d.vals={};d.tid=nt.id;d.tname=nt.name;touch();render();return;}
+  if(a.son&&d){d.secs[+a.son].on=t.checked;t.closest(".sx").classList.toggle("off",!t.checked);touch();return;}
+  if(a.tfl&&cur.tid){tpl(cur.tid).fields[+a.tfl].long=t.checked;save();return;}
+});
+document.addEventListener("click",function(e){
+  var t=e.target.closest("button");if(!t)return;var a=t.dataset;
+  if(a.tab){if(a.tab!==cur.view||cur.tid)go({view:a.tab,pane:"ed"});return;}
+  if(a.pane){if(a.pane===cur.pane)return;if(a.pane==="pv")go({view:"write",pane:"pv"});else history.back();return;}
+  if(a.mode){S.pv=a.mode;save();document.querySelectorAll("[data-mode]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.mode===S.pv);});drawPreview();return;}
+  if(a.open){S.cur=a.open;save();go({view:"write",pane:"ed"});return;}
+  if(a.openpv){S.cur=a.openpv;save();go({view:"write",pane:"pv"});return;}
+  if(a.del){var x=S.docs.filter(function(d){return d.id===a.del;})[0];if(!x||!confirm((x.p.name||"이름 없는")+" 안내문을 지우시겠습니까? 되돌릴 수 없습니다."))return;S.docs=S.docs.filter(function(d){return d.id!==x.id;});if(S.cur===x.id)S.cur=S.docs[0]?S.docs[0].id:null;save();render();toast("지웠습니다");return;}
+  if(a.ted){go({view:"tpl",tid:a.ted});return;}
+  if(t.hasAttribute("data-back")){history.back();return;}
+  var tp=cur.tid?tpl(cur.tid):null;
+  if(tp&&a.fdel){tp.fields.splice(+a.fdel,1);save();render();return;}
+  if(tp&&a.sdel){tp.secs.splice(+a.sdel,1);save();render();return;}
+  var act=a.act,d=doc();
+  if(act==="new"){var base=tpl((d||{}).tid)||S.tpls[0],n=blankDoc(base);n.vet=(d||{}).vet||"";S.docs.unshift(n);S.cur=n.id;save();if(cur.view==="write"&&cur.pane!=="pv")render(true);else go({view:"write",pane:"ed"});var f=$("#i-name");if(f)f.focus();toast("새 안내문입니다");return;}
+  if(act==="s-add"&&d){d.secs.push(S_("새 소제목",""));touch();render();return;}
+  if(act==="s-reset"&&d){var ot=tpl(d.tid);if(!ot){toast("원래 템플릿이 지워져 되돌릴 수 없습니다");return;}if(!confirm("고치신 제목·첫 문단·문장을 템플릿의 문장으로 되돌리시겠습니까? 칸에 적으신 내용은 그대로 둡니다."))return;var g=fromTpl(ot);d.title=g.title;d.intro=g.intro;d.secs=g.secs;touch();render();toast("템플릿 문장으로 되돌렸습니다");return;}
+  if(act==="copy"&&d){copyText(plain(d));return;}
+  if(act==="print"){if(S.pv!=="a4"){S.pv="a4";save();}if(cur.pane!=="pv"&&window.innerWidth<1040)go({view:"write",pane:"pv"});else render();setTimeout(function(){window.print();},80);return;}
+  if(act==="tpl-new"){var nt={id:uid("t"),name:"새 주제",desc:"",title:"새 안내문",intro:"",fields:[F("담당 수의사가 적는 칸","",true)],secs:[S_("소제목","")]};S.tpls.push(nt);save();go({view:"tpl",tid:nt.id});return;}
+  if(!tp)return;
+  if(act==="f-add"){tp.fields.push(F("새 칸",""));save();render();return;}
+  if(act==="ts-add"){tp.secs.push(S_("새 소제목",""));save();render();return;}
+  if(act==="tpl-try"){var n2=blankDoc(tp);S.docs.unshift(n2);S.cur=n2.id;save();go({view:"write",pane:"ed"});return;}
+  if(act==="tpl-del"){if(S.tpls.length<2){toast("템플릿은 하나 이상 있어야 합니다");return;}if(!confirm("「"+tp.name+"」 템플릿을 지우시겠습니까? 이미 쓴 안내문은 그대로 남습니다."))return;S.tpls=S.tpls.filter(function(x){return x.id!==tp.id;});save();history.back();toast("지웠습니다");return;}
+});
+function copyText(s){
+  function fb(){var ta=document.createElement("textarea");ta.value=s;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("복사했습니다. 카카오톡에 붙여 넣어 주십시오.");}catch(_){toast("복사하지 못했습니다");}ta.remove();}
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(s).then(function(){toast("복사했습니다. 카카오톡에 붙여 넣어 주십시오.");},fb);else fb();
+}
+$("#reset").addEventListener("click",function(){if(!confirm("쓰신 안내문과 고치신 템플릿을 모두 지우고 예시 데이터로 되돌리시겠습니까?"))return;clearTimeout(sv);try{localStorage.removeItem(KEY);}catch(_){}S=seed();cur={view:"write",pane:"ed"};render(true);toast("예시 데이터로 되돌렸습니다");});
+
+load();
+history.replaceState({app:1,base:1},"");
+history.pushState({app:1,s:cur,doc:S.cur},"");
+render();
+})();
+</script>
+</body>
+</html>

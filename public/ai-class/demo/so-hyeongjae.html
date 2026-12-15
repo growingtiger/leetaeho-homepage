@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1814" media="(prefers-color-scheme: dark)">
+<title>보호자 안내 · 소형재 원장님을 위한 시제품</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Nanum+Myeongjo:wght@700;800&display=swap">
+<style>
+/* 소형재 원장님 시제품 공통 — 크림 종이, 먹색 글, 황토 한 색.
+   제목은 나눔명조, 본문은 나눔고딕. 장식 대신 위계와 여백으로. */
+:root{
+  --bg:#f5f2ea; --paper:#fffdf8; --sunk:#ebe6da;
+  --ink:#22201b; --ink-2:#4a463d; --ink-3:#6b665b;
+  --rule:#d6cfbf; --rule-2:#e6e0d2;
+  --acc:#85570f; --acc-ink:#fffaf0; --acc-wash:#f2e4c8;
+  --warn:#a3341f; --warn-wash:#f7e1d9; --ok:#3b6a38;
+  --scrim:rgb(28 24 16 / .46);
+  --serif:"Nanum Myeongjo","AppleMyungjo","Batang",serif;
+  --sans:"Nanum Gothic","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --r:2px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#1a1814; --paper:#221f1a; --sunk:#2b2720;
+  --ink:#ece6d8; --ink-2:#cbc3b2; --ink-3:#a19987;
+  --rule:#3f3a31; --rule-2:#302c25;
+  --acc:#deb066; --acc-ink:#1f1708; --acc-wash:#3a2f1b;
+  --warn:#f0977e; --warn-wash:#3d241c; --ok:#9fcf97;
+  --scrim:rgb(0 0 0 / .62);
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+body.lock{overflow:hidden}
+h1,h2,h3,h4,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.n{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:16px}
+@media(min-width:768px){.wrap{padding-inline:32px}}
+
+.edu{background:var(--sunk);color:var(--ink-3);font-size:13px;line-height:1.5;padding:7px 16px;text-align:center}
+.mast{padding-top:22px}
+.mast .kick{font-size:13px;color:var(--ink-3);letter-spacing:.02em}
+.mast .kick b{color:var(--acc);font-weight:700}
+.mast .ttl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;margin-top:4px}
+.mast h1{font-family:var(--serif);font-weight:800;font-size:27px;letter-spacing:-.02em;line-height:1.3}
+.mast .ttl p{font-size:15px;color:var(--ink-3)}
+@media(min-width:768px){.mast h1{font-size:34px}}
+.sibs{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:10px;font-size:13.5px}
+.sibs span{color:var(--ink-3)}
+.sibs a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule)}
+.sibs a:hover{color:var(--acc);border-color:var(--acc)}
+.sibs a[aria-current]{color:var(--ink);font-weight:700;border-bottom:0}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--rule);margin-top:14px}
+nav.tabs .wrap{display:flex;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{flex:1 1 0;border:0;background:none;min-height:50px;font-size:15.5px;color:var(--ink-3);border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap;padding:0 6px}
+nav.tabs button[aria-current="page"]{color:var(--ink);font-weight:800;border-bottom-color:var(--acc)}
+nav.tabs .c{font-size:12.5px;margin-left:4px;color:var(--warn);font-weight:700}
+@media(min-width:768px){nav.tabs button{flex:0 0 auto;padding:0 22px}nav.tabs button:first-child{padding-left:0}}
+main{padding:22px 0 64px;min-height:50vh}
+
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 15px;border-radius:var(--r);border:1px solid var(--rule);background:var(--paper);font-size:15px;font-weight:700;white-space:nowrap;color:var(--ink)}
+.btn:hover{border-color:var(--ink-3)}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn.sm{min-height:38px;padding:0 11px;font-size:14px}
+.btn.ghost{border-color:transparent;background:none;color:var(--acc)}
+.btn.bad{color:var(--warn)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+label.f,.f>.lb{display:block;font-size:14px;color:var(--ink-2);margin-bottom:5px;font-weight:700}
+label.f small,.f>.lb small{color:var(--ink-3);font-size:12.5px;margin-left:4px;font-weight:400}
+input[type=text],input[type=search],input[type=date],input[type=number],input[type=tel],select,textarea{width:100%;min-height:44px;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper);padding:8px 10px;font-size:16px;line-height:1.55}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-wash)}
+::placeholder{color:var(--ink-3);opacity:.8}
+.grid{display:grid;gap:12px}
+@media(min-width:560px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;background:var(--paper)}
+.seg button{border:0;background:none;min-height:40px;padding:0 14px;font-size:14.5px;color:var(--ink-2)}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);font-weight:700}
+.hint{font-size:13.5px;color:var(--ink-3);margin-top:6px}
+.empty{padding:22px 0;color:var(--ink-3)}
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px;margin-bottom:12px}
+.sec-h h2{font-family:var(--serif);font-weight:800;font-size:21px;letter-spacing:-.01em}
+.sec-h p{font-size:14px;color:var(--ink-3)}
+.note{font-size:14px;color:var(--ink-2);border-left:3px solid var(--acc);padding:3px 0 3px 12px;margin:0 0 18px;max-width:62em}
+.row-acts{display:flex;flex-wrap:wrap;gap:8px}
+
+footer.foot{border-top:1px solid var(--rule);padding-top:14px;padding-bottom:28px;font-size:13.5px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:var(--r);font-size:15px;max-width:calc(100vw - 32px);width:max-content;transition:opacity .2s,transform .2s;pointer-events:none;z-index:80;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* 아래에서 올라오는 시트(휴대폰) / 가운데 창(PC) */
+.sheet{position:fixed;inset:0;z-index:60;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center}
+.sheet-in{background:var(--bg);width:100%;max-height:88vh;overflow:auto;padding:18px 16px calc(18px + env(safe-area-inset-bottom));border-top:3px solid var(--acc)}
+@media(min-width:700px){.sheet{align-items:center}.sheet-in{max-width:560px;border:1px solid var(--rule);border-top:3px solid var(--acc)}}
+.sheet-in h3{font-family:var(--serif);font-weight:800;font-size:20px;margin-bottom:12px}
+.sheet-in .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;justify-content:flex-end}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 작성 — PC는 왼쪽 입력, 오른쪽 휴대폰 미리보기 */
+.desk{display:grid;gap:24px}
+@media(min-width:1000px){.desk{grid-template-columns:minmax(380px,460px) minmax(0,1fr);gap:40px;align-items:start}.panes,.mbar{display:none!important}.desk>.pv{position:sticky;top:66px;max-height:calc(100vh - 78px);overflow:auto}.desk>[hidden]{display:block!important}}
+.panes{margin-bottom:14px}
+.step{padding:18px 0;border-top:1px solid var(--rule)}
+.step:first-child{border-top:0;padding-top:0}
+.step>h2{font-size:13.5px;font-weight:800;color:var(--ink-3);margin-bottom:12px;display:flex;gap:10px;align-items:baseline}
+.step>h2 .no{font-family:var(--serif);font-size:18px;color:var(--acc)}
+.tpls{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tpls label{display:flex;align-items:center;gap:8px;min-height:50px;padding:6px 10px;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper);font-size:14.5px;line-height:1.35;cursor:pointer}
+.tpls input{accent-color:var(--acc);width:17px;height:17px;margin:0;flex:none}
+.tpls label:has(input:checked){border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);font-weight:800}
+.blk{padding:12px 0;border-bottom:1px dashed var(--rule)}
+.blk:last-of-type{border-bottom:0}
+.blk .top{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.blk .top input[type=text]{min-height:38px;font-weight:700;font-size:15px}
+.blk .top label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-3);white-space:nowrap}
+.blk .top input[type=checkbox]{accent-color:var(--acc);width:17px;height:17px}
+.blk.off textarea,.blk.off .top input[type=text]{opacity:.45}
+.blk.w .top input[type=text]{color:var(--warn)}
+.ex{font-size:13.5px;color:var(--ink-2);background:var(--acc-wash);padding:9px 12px;margin-bottom:6px}
+.ex b{color:var(--ink)}
+.saved{font-size:13px;color:var(--ink-3);margin-top:10px}
+.mbar{position:sticky;bottom:0;z-index:15;display:flex;gap:8px;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--rule);margin-top:18px}
+.mbar .btn{flex:1}
+
+.pvbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.pvbar .sp{flex:1 1 auto}
+.stage{background:var(--sunk);padding:26px 16px;display:flex;justify-content:center}
+@media(max-width:560px){.stage{margin-inline:-16px;padding:14px 10px}}
+/* 휴대폰 — 보호자가 받아 보는 화면. 늘 밝은 종이로 둡니다. */
+.phone{width:100%;max-width:380px;background:#fff;color:#24221d;border:9px solid #2a2722;border-radius:30px;overflow:hidden;font-size:15.5px;line-height:1.7;box-shadow:0 10px 30px rgb(0 0 0 / .16)}
+.phone .bar{height:22px;background:#2a2722;display:flex;justify-content:center}
+.phone .bar i{width:80px;height:14px;background:#000;border-radius:0 0 10px 10px}
+.phone .scr{max-height:640px;overflow:auto}
+.g-hd{padding:22px 20px 16px;background:#f7f1e4;border-bottom:1px solid #e5dcc6}
+.g-hd .h{font-size:12.5px;color:#7a5410;font-weight:800;letter-spacing:.04em}
+.g-hd h1{font-family:var(--serif);font-weight:800;font-size:23px;line-height:1.35;margin-top:4px;letter-spacing:-.01em}
+.g-hd .to{font-size:13.5px;color:#5d584d;margin-top:8px}
+.g-bd{padding:6px 20px 22px}
+.g-bd .intro{margin:14px 0 4px}
+.g-s{padding:14px 0;border-bottom:1px solid #eee7d8}
+.g-s h2{font-size:15.5px;font-weight:800;margin-bottom:3px}
+.g-s p{white-space:pre-line;color:#3a372f}
+.g-s.w{border:0;background:#fbeee9;margin:14px -20px 0;padding:16px 20px}
+.g-s.w h2{color:#9b2f1b}
+.g-memo{margin-top:16px;padding:12px 14px;border-left:3px solid #85570f;background:#faf6ec}
+.g-memo .k{font-size:12.5px;color:#7a5410;font-weight:800}
+.g-memo p{white-space:pre-line}
+.g-next{margin-top:18px;padding:14px;border:1px solid #d9cfb8}
+.g-next .k{font-size:12.5px;color:#6b665b;font-weight:800}
+.g-next b{font-size:17px;display:block;margin-top:2px}
+.g-call{display:block;margin-top:16px;text-align:center;padding:13px;background:#24221d;color:#fff;font-weight:800;border-radius:2px}
+.g-ft{font-size:12.5px;color:#7d776b;margin-top:14px;text-align:center}
+
+/* A4 인쇄본 */
+.a4{background:#fff;color:#1d1b17;width:100%;max-width:794px;padding:44px 50px 38px;font-size:14px;line-height:1.72;box-shadow:0 1px 3px rgb(0 0 0 / .14)}
+@media(max-width:620px){.a4{padding:24px 18px}}
+.a4 .mh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:10px;border-bottom:2px solid #1d1b17}
+.a4 .mh h1{font-family:var(--serif);font-weight:800;font-size:24px;line-height:1.3}
+.a4 .mh .hn{text-align:right;font-size:12px;color:#5a564d;white-space:nowrap}
+.a4 .mh .hn b{display:block;font-family:var(--serif);font-size:15px;color:#1d1b17}
+.a4 dl{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:3px 14px;margin:12px 0 0;font-size:13px;padding-bottom:10px;border-bottom:1px solid #cfc8b8}
+.a4 dt{color:#6b665b}.a4 dd{margin:0;font-weight:700}
+.a4 .intro{margin-top:14px}
+.a4 .s{margin-top:12px;break-inside:avoid}
+.a4 .s h3{font-size:14.5px;font-weight:800;margin-bottom:1px}
+.a4 .s p{white-space:pre-line}
+.a4 .s.w{border:1.5px solid #9b2f1b;padding:9px 12px;margin-top:16px}
+.a4 .s.w h3{color:#9b2f1b}
+.a4 .memo{margin-top:14px;border-left:3px solid #85570f;padding:4px 0 4px 12px}
+.a4 .nx{margin-top:16px;display:flex;justify-content:space-between;gap:12px;border-top:1px solid #cfc8b8;padding-top:10px;font-size:13.5px}
+.a4 .fine{font-size:11.5px;color:#77715f;margin-top:16px}
+#printA4{display:none}
+
+/* 목록 */
+.list{border-top:1px solid var(--rule)}
+.li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:13px 0;border-bottom:1px solid var(--rule-2);align-items:center}
+.li .t{font-weight:800}
+.li .t span{font-weight:400;color:var(--ink-3);font-size:14px;margin-left:6px}
+.li .m{font-size:13.5px;color:var(--ink-3)}
+.li .a{grid-row:1/3;grid-column:2;display:flex;gap:6px}
+.li.on .t{color:var(--acc)}
+.tbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tbar input{flex:1 1 220px;width:auto}
+
+/* 템플릿 */
+.tw{display:grid;gap:22px}
+@media(min-width:900px){.tw{grid-template-columns:260px minmax(0,1fr);gap:40px;align-items:start}.tw>.tl{position:sticky;top:66px}}
+.tl button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--rule-2);background:none;padding:12px 2px;font-size:15px}
+.tl button[aria-current]{font-weight:800;color:var(--acc)}
+.tl button small{display:block;color:var(--ink-3);font-size:12.5px}
+.sblk{padding:12px 0;border-top:1px solid var(--rule-2)}
+.sblk .top{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.sblk .top input[type=text]{font-weight:700}
+.ic{width:38px;height:38px;border:1px solid var(--rule);background:var(--paper);border-radius:var(--r);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+.chk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-3);white-space:nowrap}
+.chk input{accent-color:var(--warn);width:16px;height:16px}
+
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff}
+  body>*:not(#printA4){display:none!important}
+  #printA4{display:block!important}
+  .a4{box-shadow:none;padding:0;max-width:none;font-size:10.5pt}
+}
+
+</style>
+</head>
+<body>
+<div class="edu">교육용 예시 화면입니다. 진료 판단에 쓰는 프로그램이 아니며, 판매하지 않습니다.</div>
+<header class="mast"><div class="wrap">
+  <p class="kick"><b>광진동물의료센터</b> · 소형재 원장님을 위한 시제품</p>
+  <div class="ttl"><h1>진료·수술 후 보호자 안내</h1><p>진료·수술을 마친 날 보호자 휴대폰으로 보내는 한 장</p></div>
+  <nav class="sibs" aria-label="함께 만든 시제품"><span>함께 만든 시제품</span><a aria-current="page">보호자 안내</a><a href="so-hyeongjae-blog.html">케이스 블로그</a><a href="so-hyeongjae-roster.html">직원 근무표</a><a href="so-hyeongjae-stock.html">재고·주문</a></nav>
+</div></header>
+<nav class="tabs" aria-label="화면"><div class="wrap" id="tabs"></div></nav>
+<main class="wrap" id="main"><div id="v"></div></main>
+<footer class="wrap foot">
+  <span>화면 속 환자·보호자 정보는 모두 가상입니다. 입력하신 내용은 이 기기의 브라우저에만 저장됩니다.</span>
+  <button type="button" class="btn ghost sm" id="reset">예시 데이터로 되돌리기</button>
+</footer>
+<div class="sheet" id="sheet" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+"use strict";
+/* ---------- 공통 도우미 ---------- */
+var HOSP={name:"광진동물의료센터",tel:"02-000-0000 (예시 번호)"};
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
+function uid(p){return (p||"x")+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function pad(n){return (n<10?"0":"")+n;}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function pd(s){var p=String(s).split("-");return new Date(+p[0],+p[1]-1,+p[2],12);}
+function add(s,n){var d=pd(s);d.setDate(d.getDate()+n);return iso(d);}
+var TODAY=iso(new Date());
+var WK="일월화수목금토";
+function kd(s){if(!s)return "";var d=pd(s);return d.getFullYear()+"년 "+(d.getMonth()+1)+"월 "+d.getDate()+"일 ("+WK[d.getDay()]+")";}
+function sd(s){if(!s)return "";var d=pd(s);return (d.getMonth()+1)+"월 "+d.getDate()+"일 ("+WK[d.getDay()]+")";}
+function dd(s,t){return Math.round((pd(t)-pd(s))/864e5);}
+var tT;function toast(m){var el=$("#toast");el.textContent=m;el.classList.add("on");clearTimeout(tT);tT=setTimeout(function(){el.classList.remove("on");},2800);}
+function copyText(t,msg){
+  msg=msg||"복사했습니다. 붙여넣기 하시면 됩니다.";
+  function fb(){var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}document.body.removeChild(ta);toast(ok?msg:"복사하지 못했습니다. 글을 길게 눌러 직접 복사해 주십시오.");}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){toast(msg);},fb);}else fb();
+}
+function download(name,text,type){var u=URL.createObjectURL(new Blob([text],{type:type||"text/plain;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},800);}
+
+/* 저장 — 이 기기 브라우저에만 */
+function Store(key,ver,seed){
+  var t;
+  return {
+    load:function(){try{var o=JSON.parse(localStorage.getItem(key)||"null");if(o&&o.v===ver)return o;}catch(e){}return seed();},
+    save:function(S){clearTimeout(t);t=setTimeout(function(){try{localStorage.setItem(key,JSON.stringify(S));}catch(e){toast("이 브라우저에는 저장할 수 없습니다. 개인 정보 보호 모드인지 확인해 주십시오.");}},200);},
+    clear:function(){clearTimeout(t);try{localStorage.removeItem(key);}catch(e){}}
+  };
+}
+
+/* 화면 이동 — 화면·창마다 기록을 남겨 뒤로가기로 페이지를 떠나지 않게 */
+var NAV={cur:null,home:null,render:null};
+function same(a,b){return JSON.stringify(a)===JSON.stringify(b);}
+function navInit(home,render){
+  NAV.home=home;NAV.cur=home;NAV.render=render;
+  history.replaceState({app:1,base:1},"");
+  history.pushState({app:1,s:home},"");
+  window.addEventListener("popstate",function(e){
+    var st=e.state||{};
+    if(!st.app||st.base){
+      var atHome=same(NAV.cur,NAV.home);
+      history.pushState({app:1,s:NAV.home},"");
+      if(atHome)toast("앱을 닫으려면 홈 화면으로 나가 주십시오");
+      else{NAV.cur=NAV.home;NAV.render(true);}
+      return;
+    }
+    NAV.cur=st.s;NAV.render(!st.s||!st.s.m);
+  });
+}
+function go(s){NAV.cur=s;history.pushState({app:1,s:s},"");NAV.render(!s.m);}
+function swap(s){NAV.cur=s;history.replaceState({app:1,s:s},"");NAV.render(false);}
+function openM(m,x){var s=JSON.parse(JSON.stringify(NAV.cur));s.m=m;s.mx=x==null?null:x;go(s);}
+function back(){history.back();}
+function tabsHTML(T,curv){return T.map(function(t){return '<button type="button" data-tab="'+t[0]+'"'+(t[0]===curv?' aria-current="page"':'')+'>'+t[1]+(t[2]?'<span class="c n">'+t[2]+'</span>':'')+'</button>';}).join("");}
+function sheet(html){
+  var s=$("#sheet");
+  if(html==null){if(!s.hidden){s.hidden=true;s.innerHTML="";document.body.classList.remove("lock");}return;}
+  var was=!s.hidden;
+  s.innerHTML='<div class="sheet-in" role="dialog" aria-modal="true">'+html+'</div>';s.hidden=false;document.body.classList.add("lock");
+  if(!was){var f=$("input,select,textarea",s);if(f&&window.innerWidth>700)f.focus();}
+}
+document.addEventListener("click",function(e){if(e.target&&e.target.id==="sheet")back();if(e.target.closest&&e.target.closest("[data-back]"))back();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("#sheet").hidden)back();});
+
+/* ---------- 보호자 안내 ---------- */
+var VETS=["한도윤","서민재","구하린"];
+var IC={u:'<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>',d:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+
+/* 템플릿 문장은 일반적이고 조심스러운 안내만 담습니다. 약 이름·양, 기간처럼 환자마다 다른 내용은
+   담당 수의사가 '덧붙일 말'과 처방전으로 전하게 두었습니다. */
+function seedTpls(){
+  function S(h,t,w){return {k:uid("s"),h:h,t:t,w:!!w};}
+  var MED=S("약","약은 함께 드린 처방전대로 먹여 주십시오. 먹이기 어렵거나 먹인 뒤 토하면 임의로 멈추거나 바꾸지 마시고 병원에 먼저 전화 주십시오.");
+  function med(){return S(MED.h,MED.t);}
+  return [
+  {id:"t-neuter",name:"중성화 수술 후",title:"중성화 수술 후 집에서 돌보기",next:"상처 확인과 실밥 제거",
+   intro:"{환자}의 중성화 수술이 잘 끝났습니다. 상처가 아물 때까지 집에서 살펴봐 주실 내용을 정리해 드립니다.",
+   secs:[S("오늘 밤","마취에서 깨어나는 중이라 오늘은 평소보다 졸려하거나 걸음이 불안할 수 있습니다. 조용하고 따뜻한 곳에서 쉬게 해 주시고, 소파나 침대처럼 높은 곳에는 오르지 않게 살펴 주십시오."),
+     S("물과 밥","물은 집에 도착해 기운을 차리면 조금씩 주셔도 됩니다. 밥은 담당 수의사가 말씀드린 때부터 평소보다 적은 양으로 시작해 주십시오."),
+     S("상처와 넥칼라","상처를 핥거나 긁으면 덧나기 쉽습니다. 넥칼라는 실밥을 풀거나 상처를 확인하는 날까지 씌워 주십시오. 하루 한두 번 상처를 보시고 붓거나 진물이 나거나 벌어진 곳이 없는지 살펴 주십시오."),
+     S("활동과 목욕","상처가 아물 때까지 뛰기, 점프, 다른 아이와 거칠게 노는 것은 피해 주십시오. 목욕과 미용은 실밥을 푼 뒤로 미뤄 주십시오."),
+     med(),
+     S("바로 연락 주셔야 할 때","상처에서 피가 계속 나거나 벌어졌을 때, 다음 날이 지나도 기운이 없고 전혀 먹지 않을 때, 토하기를 반복하거나 숨쉬기 힘들어 보일 때, 잇몸이 하얗게 보일 때는 시간과 관계없이 바로 전화 주십시오.",1)]},
+  {id:"t-dental",name:"스케일링·발치 후",title:"스케일링·발치 후 집에서 돌보기",next:"잇몸 회복 확인",
+   intro:"{환자}의 치과 치료가 끝났습니다. 마취를 하고 치료했기 때문에 오늘 하루는 조금 더 살펴봐 주십시오.",
+   secs:[S("오늘 하루","마취 뒤라 졸려하거나 평소보다 조용할 수 있습니다. 편히 쉬게 해 주십시오."),
+     S("밥과 간식","오늘 저녁은 평소보다 적은 양을 부드럽게 불려서 주십시오. 이를 뽑았다면 담당 수의사가 말씀드린 기간 동안 딱딱한 사료, 뼈 간식, 껌은 피해 주십시오."),
+     S("입안","침에 피가 조금 섞여 나오거나 입 냄새가 남아 있을 수 있습니다. 피가 멈추지 않거나 양이 많으면 연락 주십시오."),
+     S("양치","양치는 담당 수의사가 다시 시작해도 된다고 말씀드린 날부터 해 주십시오. 스케일링은 이미 생긴 치석을 없애는 치료이고, 다시 쌓이지 않게 하는 것은 매일 하는 양치입니다."),
+     med(),
+     S("바로 연락 주셔야 할 때","입에서 피가 멈추지 않을 때, 얼굴이나 턱 아래가 부었을 때, 하루가 지나도 전혀 먹지 않을 때, 토하기를 반복하거나 숨쉬기 힘들어 보일 때는 바로 전화 주십시오.",1)]},
+  {id:"t-skin",name:"피부 진료 후",title:"피부 치료를 이어 가실 때",next:"피부 상태 확인과 치료 조정",
+   intro:"{환자}의 피부 치료를 시작했습니다. 피부는 겉으로 좋아 보여도 회복되는 데 시간이 걸립니다. 다음 진료까지 아래 내용을 지켜 주십시오.",
+   secs:[S("약과 약용 샴푸","먹는 약, 바르는 약, 약용 샴푸는 함께 드린 설명서의 방법과 횟수대로 써 주십시오. 좋아 보여도 다음 진료 전에는 임의로 끊지 말아 주십시오."),
+     S("긁는 것 막기","긁거나 핥아서 생긴 상처는 회복을 늦춥니다. 필요하면 넥칼라를 씌우거나 옷을 입혀 주십시오."),
+     S("집에서 적어 두실 것","가려운 정도를 하루 한 번 0~10점으로 적어 두시고, 같은 부위를 같은 밝기에서 며칠 간격으로 찍어 주십시오. 다음 진료 때 나아진 정도를 비교하는 데 도움이 됩니다."),
+     S("먹는 것","처방 사료를 먹고 있다면 간식이나 사람 음식은 담당 수의사와 상의한 뒤에 주십시오."),
+     S("바로 연락 주셔야 할 때","얼굴이나 눈 주위가 갑자기 붓거나, 두드러기가 넓게 퍼지거나, 약을 먹인 뒤 토하거나 기운이 없을 때, 상처에서 고름이나 심한 냄새가 날 때는 바로 전화 주십시오.",1)]},
+  {id:"t-patella",name:"슬개골 수술 후",title:"슬개골 수술 후 집에서 돌보기",next:"상처와 다리 쓰는 모습 확인",
+   intro:"{환자}의 슬개골 수술이 끝났습니다. 수술한 다리가 자리를 잡는 동안 활동을 줄여 주시는 것이 회복에 가장 중요합니다.",
+   secs:[S("지내는 곳","담당 수의사가 정한 기간 동안은 펜스나 넓은 케이지처럼 좁은 공간에서 지내게 해 주십시오. 미끄러운 바닥에는 매트를 깔아 주십시오."),
+     S("막아 주셔야 할 것","소파·침대 오르내리기, 계단, 뛰기, 다른 아이와 노는 것은 막아 주십시오. 안았다가 내려놓을 때는 뒷다리부터 천천히 바닥에 닿게 해 주십시오."),
+     S("산책과 재활","산책은 줄을 짧게 잡고 담당 수의사가 정해 드린 시간만큼만 걸어 주십시오. 재활 운동은 진료 때마다 회복 단계에 맞춰 알려 드립니다."),
+     S("다리 쓰는 모습","수술 뒤 며칠은 다리를 들고 다니거나 살짝만 디딜 수 있습니다. 날이 갈수록 디디는 힘이 늘어나는지 지켜봐 주시고, 걷는 모습을 짧게 찍어 오시면 진료에 도움이 됩니다."),
+     S("붕대와 넥칼라","붕대를 했다면 젖지 않게 해 주시고, 흘러내리거나 발끝이 붓고 차가우면 바로 알려 주십시오. 넥칼라는 상처를 확인하는 날까지 씌워 주십시오."),
+     med(),
+     S("바로 연락 주셔야 할 때","갑자기 다리를 전혀 딛지 못할 때, 미끄러지거나 떨어진 뒤 아파할 때, 상처가 벌어지거나 진물이 날 때, 기운이 없고 먹지 않을 때는 바로 전화 주십시오.",1)]},
+  {id:"t-vacc",name:"예방접종 후",title:"예방접종 후 살펴보실 것",next:"다음 예방접종",
+   intro:"{환자}가 오늘 예방접종을 했습니다. 대부분 별일 없이 지나가지만, 오늘은 집에서 조금 더 지켜봐 주십시오.",
+   secs:[S("오늘 하루","산책과 목욕은 하루 쉬고, 집에서 편히 쉬게 해 주십시오. 접종 뒤 반나절 동안은 특히 잘 지켜봐 주십시오."),
+     S("있을 수 있는 모습","주사 맞은 자리가 조금 붓거나 만지면 싫어할 수 있고, 하루 이틀 평소보다 기운이 덜할 수 있습니다."),
+     S("바로 연락 주셔야 할 때","얼굴이나 눈 주위가 붓거나, 몸에 두드러기가 올라오거나, 토하거나 설사를 하거나, 숨쉬기 힘들어하거나 기운 없이 늘어져 있으면 바로 병원으로 연락 주십시오.",1),
+     S("다음 접종","다음 접종 날짜는 아래에 적어 드렸습니다. 날짜를 맞추기 어려우시면 미리 전화로 다시 잡아 주십시오.")]}];
+}
+function copySecs(t){return t.secs.map(function(s){return {k:uid("s"),h:s.h,t:s.t,w:!!s.w,on:true};});}
+function blankDoc(t){return {id:uid("d"),tid:t.id,updated:new Date().toISOString(),p:{name:"",kind:"",owner:""},date:TODAY,vet:VETS[0],next:{date:"",time:"",what:t.next||""},intro:t.intro,title:t.title,secs:copySecs(t),memo:""};}
+function seed(){
+  var T=seedTpls(),tp={};T.forEach(function(t){tp[t.id]=t;});
+  function D(tid,p,date,vet,next,memo,hrs){var d=blankDoc(tp[tid]);d.p=p;d.date=date;d.vet=vet;d.next=next;d.memo=memo;d.updated=new Date(Date.now()-hrs*36e5).toISOString();return d;}
+  var docs=[
+    D("t-neuter",{name:"콩이",kind:"개 · 말티즈 · 1살",owner:"김○○ 님"},TODAY,"한도윤",{date:add(TODAY,10),time:"10:30",what:"상처 확인과 실밥 제거"},"넥칼라 때문에 밥을 잘 못 먹으면 식사할 때만 잠깐 벗겨 주셔도 됩니다. 이때는 꼭 곁에서 지켜봐 주십시오.",1),
+    D("t-dental",{name:"나비",kind:"고양이 · 코리안 숏헤어 · 8살",owner:"이○○ 님"},add(TODAY,-1),"서민재",{date:add(TODAY,13),time:"15:00",what:"잇몸 회복 확인"},"어금니 두 개를 뽑았습니다. 뽑은 자리는 다음 진료 때 함께 보겠습니다.",26),
+    D("t-patella",{name:"보리",kind:"개 · 포메라니안 · 4살",owner:"박○○ 님"},add(TODAY,-3),"구하린",{date:add(TODAY,4),time:"11:00",what:"상처와 다리 쓰는 모습 확인"},"",74)];
+  docs[2].secs.forEach(function(s){if(s.h==="붕대와 넥칼라")s.t="이번에는 붕대를 하지 않았습니다. 넥칼라는 상처를 확인하는 날까지 씌워 주십시오.";});
+  return {v:1,tpls:T,docs:docs,cur:docs[0].id,mode:"phone"};
+}
+var ST=Store("kj-guide-v1",1,seed),S=ST.load();
+function save(){ST.save(S);}
+function tpl(id){for(var i=0;i<S.tpls.length;i++)if(S.tpls[i].id===id)return S.tpls[i];return S.tpls[0];}
+function doc(){for(var i=0;i<S.docs.length;i++)if(S.docs[i].id===S.cur)return S.docs[i];return null;}
+function ensureDoc(){var d=doc();if(!d){d=blankDoc(S.tpls[0]);S.docs.unshift(d);S.cur=d.id;}return d;}
+function josa(w,p){var c=w.charCodeAt(w.length-1),bat=c>=0xac00&&c<=0xd7a3?(c-0xac00)%28>0:false;var m={"은":["은","는"],"는":["은","는"],"이":["이","가"],"가":["이","가"],"을":["을","를"],"를":["을","를"],"의":["의","의"]}[p];return w+(m?(bat?m[0]:m[1]):p);}
+function fill(t,d){var pn=d.p.name||"우리 아이";return String(t||"").replace(/\{환자\}(은|는|이|가|을|를|의)?/g,function(_,p){return p?josa(pn,p):pn;});}
+function t12(t){if(!t)return "";var h=+t.slice(0,2),m=t.slice(3,5);return (h<12?"오전 ":"오후 ")+((h%12)||12)+"시"+(m&&m!=="00"?" "+(+m)+"분":"");}
+function nextLine(d){if(!d.next.date)return "";return sd(d.next.date)+(d.next.time?" "+t12(d.next.time):"");}
+
+/* ---------- 보호자가 받는 화면 ---------- */
+function phoneHTML(d){
+  var on=d.secs.filter(function(s){return s.on&&(s.h||s.t);});
+  var h='<div class="phone" aria-label="보호자 휴대폰 미리보기"><div class="bar"><i></i></div><div class="scr">';
+  h+='<div class="g-hd"><p class="h">'+esc(HOSP.name)+'</p><h1>'+esc(d.title)+'</h1><p class="to">'+esc((d.p.name||"우리 아이")+" 보호자님께")+' · '+esc(sd(d.date))+' 진료 · 담당 '+esc(d.vet)+' 수의사</p></div><div class="g-bd">';
+  h+='<p class="intro">'+esc(fill(d.intro,d))+'</p>';
+  on.forEach(function(s){h+='<section class="g-s'+(s.w?' w':'')+'"><h2>'+esc(s.h)+'</h2><p>'+esc(fill(s.t,d))+'</p></section>';});
+  if(d.memo.trim())h+='<div class="g-memo"><p class="k">담당 수의사가 덧붙이는 말</p><p>'+esc(fill(d.memo,d))+'</p></div>';
+  if(d.next.date)h+='<div class="g-next"><p class="k">다음 진료</p><b>'+esc(nextLine(d))+'</b>'+(d.next.what?'<span>'+esc(d.next.what)+'</span>':'')+'</div>';
+  h+='<span class="g-call">병원에 전화하기 · '+esc(HOSP.tel)+'</span><p class="g-ft">궁금하신 점은 언제든 전화 주십시오.<br>'+esc(HOSP.name)+'</p></div></div></div>';
+  return h;
+}
+function a4HTML(d){
+  var on=d.secs.filter(function(s){return s.on&&(s.h||s.t);});
+  var h='<article class="a4"><div class="mh"><h1>'+esc(d.title)+'</h1><p class="hn"><b>'+esc(HOSP.name)+'</b>'+esc(HOSP.tel)+'</p></div>';
+  h+='<dl><dt>환자</dt><dd>'+esc(d.p.name||"")+'</dd><dt>보호자</dt><dd>'+esc(d.p.owner||"")+'</dd><dt>정보</dt><dd>'+esc(d.p.kind||"")+'</dd><dt>진료일 · 담당</dt><dd>'+esc(sd(d.date))+' · '+esc(d.vet)+'</dd></dl>';
+  h+='<p class="intro">'+esc(fill(d.intro,d))+'</p>';
+  on.forEach(function(s){h+='<div class="s'+(s.w?' w':'')+'"><h3>'+esc(s.h)+'</h3><p>'+esc(fill(s.t,d))+'</p></div>';});
+  if(d.memo.trim())h+='<div class="memo"><b>담당 수의사가 덧붙이는 말</b><p>'+esc(fill(d.memo,d))+'</p></div>';
+  h+='<div class="nx"><span>다음 진료 <b>'+esc(nextLine(d)||"정해지면 연락드리겠습니다")+'</b>'+(d.next.what?' · '+esc(d.next.what):'')+'</span><span>담당 수의사 '+esc(d.vet)+'</span></div>';
+  h+='<p class="fine">이 안내문은 일반적인 내용입니다. 아이 상태에 따라 담당 수의사가 다르게 말씀드린 내용이 있으면 그 말씀을 따라 주십시오.</p></article>';
+  return h;
+}
+function kakaoText(d){
+  var on=d.secs.filter(function(s){return s.on&&(s.h||s.t);});
+  var L=["["+HOSP.name+"] "+(d.p.name||"우리 아이")+" 보호자님께","",d.title,"",fill(d.intro,d)];
+  on.forEach(function(s){L.push("","["+s.h+"]",fill(s.t,d));});
+  if(d.memo.trim())L.push("","[담당 수의사가 덧붙이는 말]",fill(d.memo,d));
+  if(d.next.date)L.push("","다음 진료: "+nextLine(d)+(d.next.what?" · "+d.next.what:""));
+  L.push("","궁금하신 점은 언제든 전화 주십시오.",HOSP.name+" "+HOSP.tel);
+  return L.join("\n");
+}
+
+/* ---------- 그리기 ---------- */
+var TABS=[["write","작성"],["docs","저장한 안내문"],["tpl","템플릿"]];
+var pr=document.createElement("div");pr.id="printA4";document.body.appendChild(pr);
+function render(scroll){
+  var c=NAV.cur;
+  $("#tabs").innerHTML=tabsHTML(TABS.map(function(t){return t[0]==="docs"?[t[0],t[1],S.docs.length]:t;}),c.v);
+  var v=$("#v");
+  if(c.v==="write")v.innerHTML=writeHTML(c);
+  else if(c.v==="docs")v.innerHTML=docsHTML();
+  else v.innerHTML=tplHTML(c);
+  var d=doc();pr.innerHTML=d?a4HTML(d):"";
+  if(c.m==="new")sheet(newSheet());else if(c.m==="swap")sheet(swapSheet(c.mx));else sheet(null);
+  if(scroll)window.scrollTo(0,0);
+}
+function writeHTML(c){
+  var d=ensureDoc(),t=tpl(d.tid),pv=c.p==="pv";
+  var h='<div class="panes"><div class="seg" role="group" aria-label="보기"><button type="button" data-pane="ed" aria-pressed="'+!pv+'">입력</button><button type="button" data-pane="pv" aria-pressed="'+pv+'">미리보기</button></div></div>';
+  h+='<div class="desk"><div class="ed"'+(pv?' hidden':'')+'>';
+  h+='<div class="step"><h2><span class="no">1</span>안내 종류</h2><div class="tpls" role="radiogroup" aria-label="안내 종류">'+S.tpls.map(function(x){return '<label><input type="radio" name="tid" value="'+x.id+'"'+(x.id===d.tid?' checked':'')+'>'+esc(x.name)+'</label>';}).join("")+'</div></div>';
+  h+='<div class="step"><h2><span class="no">2</span>환자와 다음 진료</h2><div class="grid g2">'+
+    fld("p.name","환자 이름",d.p.name,"예: 콩이")+fld("p.owner","보호자",d.p.owner,"예: 김○○ 님")+
+    '<div style="grid-column:1/-1">'+fld("p.kind","종 · 품종 · 나이",d.p.kind,"예: 개 · 말티즈 · 1살")+'</div>'+
+    '<div><label class="f" for="f-date">진료일</label><input type="date" id="f-date" data-f="date" value="'+esc(d.date)+'"></div>'+
+    '<div><label class="f" for="f-vet">담당 수의사</label><select id="f-vet" data-f="vet">'+VETS.map(function(n){return '<option'+(n===d.vet?' selected':'')+'>'+n+'</option>';}).join("")+'</select></div>'+
+    '<div><label class="f" for="f-nd">다음 진료일 <small>비워 두셔도 됩니다</small></label><input type="date" id="f-nd" data-f="next.date" value="'+esc(d.next.date)+'"></div>'+
+    '<div><label class="f" for="f-nt">시각</label><input type="text" id="f-nt" data-f="next.time" inputmode="numeric" placeholder="예: 10:30" value="'+esc(d.next.time)+'"></div>'+
+    '<div style="grid-column:1/-1">'+fld("next.what","다음 진료에서 할 일",d.next.what,"예: 실밥 제거")+'</div></div></div>';
+  h+='<div class="step"><h2><span class="no">3</span>안내 내용</h2><p class="ex"><b>예시 문구입니다.</b> 원장님이 병원 기준에 맞게 고쳐 쓰시면 됩니다. 여기서 고친 내용은 이 안내문에만 반영되고, 모든 안내문에 쓰시려면 템플릿 화면에서 고쳐 주십시오.</p>';
+  h+=fld("title","제목",d.title,"")+'<div style="margin-top:10px"><label class="f" for="f-intro">첫 문장 <small>{환자}는 이름으로 바뀝니다</small></label><textarea id="f-intro" data-f="intro" rows="3">'+esc(d.intro)+'</textarea></div>';
+  d.secs.forEach(function(s,i){
+    h+='<div class="blk'+(s.on?'':' off')+(s.w?' w':'')+'" data-i="'+i+'"><div class="top"><input type="text" data-s="h" value="'+esc(s.h)+'" aria-label="소제목"><label><input type="checkbox" data-s="on"'+(s.on?' checked':'')+'>넣기</label></div><textarea data-s="t" rows="3" aria-label="'+esc(s.h)+' 내용">'+esc(s.t)+'</textarea></div>';
+  });
+  h+='<div style="margin-top:14px"><label class="f" for="f-memo">담당 수의사가 덧붙이는 말 <small>이 환자에게만 해당하는 내용</small></label><textarea id="f-memo" data-f="memo" rows="3" placeholder="예: 넥칼라는 식사할 때만 잠깐 벗겨 주셔도 됩니다.">'+esc(d.memo)+'</textarea></div>';
+  h+='<p class="saved" id="saved">입력하시는 대로 이 기기에 저장됩니다.</p>';
+  h+='<div class="row-acts" style="margin-top:12px"><button type="button" class="btn" data-act="new">새 안내문</button></div></div>';
+  h+='<div class="mbar"><button type="button" class="btn" data-pane="pv">미리보기</button><button type="button" class="btn acc" data-act="kakao">카톡 글 복사</button></div>';
+  h+='</div><div class="pv"'+(pv?'':' hidden')+'>';
+  h+='<div class="pvbar"><div class="seg" role="group" aria-label="미리보기 형식"><button type="button" data-mode="phone" aria-pressed="'+(S.mode!=="a4")+'">보호자 휴대폰</button><button type="button" data-mode="a4" aria-pressed="'+(S.mode==="a4")+'">A4 인쇄본</button></div><span class="sp"></span><button type="button" class="btn acc sm" data-act="kakao">카톡으로 보낼 글 복사</button><button type="button" class="btn sm" data-act="print">A4로 인쇄</button></div>';
+  h+='<div class="stage" id="stage">'+(S.mode==="a4"?a4HTML(d):phoneHTML(d))+'</div>';
+  h+='<p class="hint">카톡 글은 위 화면과 같은 내용을 글자로만 옮긴 것입니다. 보호자 카톡 대화방에 붙여넣으시면 됩니다.</p>';
+  if(pv)h+='<div class="mbar"><button type="button" class="btn" data-back>입력으로</button><button type="button" class="btn acc" data-act="kakao">카톡 글 복사</button></div>';
+  h+='</div></div>';
+  return h;
+}
+function fld(k,l,val,ph){var id="f-"+k.replace(".","-");return '<div><label class="f" for="'+id+'">'+l+'</label><input type="text" id="'+id+'" data-f="'+k+'" value="'+esc(val)+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+'></div>';}
+function docsHTML(){
+  var q=(NAV.cur.q||"").trim();
+  var L=S.docs.slice().sort(function(a,b){return (b.updated||"").localeCompare(a.updated||"");}).filter(function(x){return !q||[x.p.name,x.p.owner,x.vet,tpl(x.tid).name].join(" ").indexOf(q)>=0;});
+  var h='<div class="sec-h"><h2>저장한 안내문</h2><p>최근에 고친 순서입니다</p></div><div class="tbar"><input type="search" id="dq" placeholder="환자·보호자·수의사·안내 종류로 찾기" value="'+esc(q)+'" aria-label="찾기"><button type="button" class="btn acc" data-act="new">새 안내문</button></div><div class="list">';
+  if(!L.length)h+='<p class="empty">찾는 안내문이 없습니다.</p>';
+  L.forEach(function(x){h+='<div class="li'+(x.id===S.cur?' on':'')+'"><p class="t">'+esc(x.p.name||"이름 없음")+'<span>'+esc(x.p.owner||"")+'</span></p><p class="m">'+esc(tpl(x.tid).name)+' · '+esc(sd(x.date))+' · '+esc(x.vet)+(x.next.date?' · 다음 진료 '+esc(sd(x.next.date)):'')+'</p><div class="a"><button type="button" class="btn sm" data-open="'+x.id+'">열기</button><button type="button" class="btn sm ghost bad" data-del="'+x.id+'">지우기</button></div></div>';});
+  return h+'</div>';
+}
+function tplHTML(c){
+  var t=c.t?tpl(c.t):null;
+  var h='<div class="sec-h"><h2>템플릿</h2><p>새 안내문을 만들 때 처음 채워지는 문장입니다</p></div><p class="note">모두 예시 문구입니다. 원장님이 병원 기준에 맞게 고쳐 쓰시면 됩니다. 이미 만든 안내문은 바뀌지 않고, 다음에 만드는 안내문부터 반영됩니다.</p><div class="tw"><div class="tl"'+(t&&window.innerWidth<900?' hidden':'')+'>';
+  S.tpls.forEach(function(x){h+='<button type="button" data-tp="'+x.id+'"'+(t&&t.id===x.id?' aria-current="true"':'')+'>'+esc(x.name)+'<small>'+x.secs.length+'개 항목</small></button>';});
+  h+='<div class="row-acts" style="margin-top:12px"><button type="button" class="btn sm" data-act="tnew">새 템플릿</button></div></div><div class="te">';
+  if(!t){h+='<p class="empty">왼쪽에서 고칠 템플릿을 골라 주십시오.</p></div></div>';return h;}
+  if(window.innerWidth<900)h+='<button type="button" class="btn sm ghost" data-back style="padding-left:0;margin-bottom:8px">← 템플릿 목록</button>';
+  h+='<div class="grid g2"><div><label class="f" for="t-name">이름 <small>목록에 보이는 이름</small></label><input type="text" id="t-name" data-t="name" value="'+esc(t.name)+'"></div><div><label class="f" for="t-title">보호자께 보이는 제목</label><input type="text" id="t-title" data-t="title" value="'+esc(t.title)+'"></div></div>';
+  h+='<div style="margin-top:10px"><label class="f" for="t-intro">첫 문장 <small>{환자}는 이름으로 바뀝니다</small></label><textarea id="t-intro" data-t="intro" rows="2">'+esc(t.intro)+'</textarea></div>';
+  h+='<div style="margin-top:10px"><label class="f" for="t-next">다음 진료에서 할 일(기본값)</label><input type="text" id="t-next" data-t="next" value="'+esc(t.next||"")+'"></div><div style="margin-top:14px">';
+  t.secs.forEach(function(s,i){h+='<div class="sblk" data-i="'+i+'"><div class="top"><input type="text" data-ts="h" value="'+esc(s.h)+'" aria-label="소제목"><label class="chk"><input type="checkbox" data-ts="w"'+(s.w?' checked':'')+'>주의 상자</label><button type="button" class="ic" data-mv="-1" aria-label="위로">'+IC.u+'</button><button type="button" class="ic" data-mv="1" aria-label="아래로">'+IC.d+'</button><button type="button" class="ic" data-rm aria-label="항목 지우기">'+IC.x+'</button></div><textarea data-ts="t" rows="3" aria-label="'+esc(s.h)+' 내용">'+esc(s.t)+'</textarea></div>';});
+  h+='</div><div class="row-acts" style="margin-top:12px"><button type="button" class="btn sm" data-act="sadd">항목 추가</button><button type="button" class="btn sm" data-act="tdup">복사본 만들기</button><button type="button" class="btn sm ghost bad" data-act="tdel">이 템플릿 지우기</button></div></div></div>';
+  return h;
+}
+function newSheet(){return '<h3>새 안내문</h3><p class="hint" style="margin:0 0 12px">어떤 진료 뒤 안내인지 골라 주십시오.</p><div class="tpls">'+S.tpls.map(function(x){return '<button type="button" class="btn" data-mk="'+x.id+'">'+esc(x.name)+'</button>';}).join("")+'</div><div class="acts"><button type="button" class="btn ghost" data-back>닫기</button></div>';}
+function swapSheet(tid){var t=tpl(tid);return '<h3>「'+esc(t.name)+'」 문장으로 바꾸시겠습니까?</h3><p>지금 안내문의 제목, 첫 문장, 항목이 이 템플릿 문장으로 바뀝니다. 환자 정보와 덧붙이는 말은 그대로 둡니다.</p><div class="acts"><button type="button" class="btn ghost" data-back>그대로 두기</button><button type="button" class="btn acc" data-swap="'+tid+'">바꾸기</button></div>';}
+
+/* 입력은 그 자리에서 저장하고 미리보기만 다시 그립니다(입력 칸 포커스 유지) */
+function refreshPv(){var d=doc(),st=$("#stage");if(st)st.innerHTML=S.mode==="a4"?a4HTML(d):phoneHTML(d);pr.innerHTML=a4HTML(d);}
+function setPath(o,k,val){var p=k.split(".");if(p.length===2)o[p[0]][p[1]]=val;else o[k]=val;}
+document.addEventListener("input",function(e){
+  var t=e.target,d=doc();
+  if(t.id==="dq"){NAV.cur.q=t.value;history.replaceState({app:1,s:NAV.cur},"");var pos=t.selectionStart;render(false);var n=$("#dq");n.focus();n.setSelectionRange(pos,pos);return;}
+  if(t.dataset.f&&d){setPath(d,t.dataset.f,t.value);d.updated=new Date().toISOString();save();refreshPv();return;}
+  if(t.dataset.s&&d){var i=+t.closest(".blk").dataset.i,s=d.secs[i];if(t.dataset.s==="on"){s.on=t.checked;t.closest(".blk").classList.toggle("off",!s.on);}else s[t.dataset.s]=t.value;d.updated=new Date().toISOString();save();refreshPv();return;}
+  var tp=NAV.cur.t&&tpl(NAV.cur.t);
+  if(t.dataset.t&&tp){tp[t.dataset.t]=t.value;save();if(t.dataset.t==="name"){var b=$('[data-tp="'+tp.id+'"]');if(b)b.firstChild.nodeValue=t.value;}return;}
+  if(t.dataset.ts&&tp){var j=+t.closest(".sblk").dataset.i;if(t.dataset.ts==="w")tp.secs[j].w=t.checked;else tp.secs[j][t.dataset.ts]=t.value;save();return;}
+});
+document.addEventListener("change",function(e){
+  var t=e.target;
+  if(t.name==="tid"){var d=doc();if(t.value===d.tid)return;var prev=d.tid;t.checked=false;$('input[name=tid][value="'+prev+'"]').checked=true;openM("swap",t.value);}
+});
+document.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b||b.closest("#sheet")&&b.hasAttribute("data-back"))return;
+  var ds=b.dataset,c=NAV.cur;
+  if(ds.tab){if(ds.tab===c.v&&!c.t&&!c.m)return;go(ds.tab==="write"?{v:"write",p:"ed"}:ds.tab==="tpl"&&window.innerWidth>=900?{v:"tpl",t:S.tpls[0].id}:{v:ds.tab});return;}
+  if(ds.pane){if(ds.pane===c.p)return;if(ds.pane==="pv")go({v:"write",p:"pv"});else back();return;}
+  if(ds.mode){S.mode=ds.mode;save();render(false);return;}
+  if(ds.open){S.cur=ds.open;save();go({v:"write",p:"ed"});return;}
+  if(ds.del){var x=S.docs.filter(function(y){return y.id===ds.del;})[0];if(!confirm((x.p.name||"이름 없는")+" 안내문을 지우시겠습니까? 되돌릴 수 없습니다."))return;S.docs=S.docs.filter(function(y){return y.id!==ds.del;});if(S.cur===ds.del)S.cur=S.docs[0]?S.docs[0].id:null;save();render(false);toast("지웠습니다");return;}
+  if(ds.mk){var nd=blankDoc(tpl(ds.mk));S.docs.unshift(nd);S.cur=nd.id;save();NAV.cur={v:"write",p:"ed"};history.replaceState({app:1,s:NAV.cur},"");render(true);toast("새 안내문을 만들었습니다. 환자 이름부터 적어 주십시오.");return;}
+  if(ds.swap){var d=doc(),tt=tpl(ds.swap);d.tid=tt.id;d.title=tt.title;d.intro=tt.intro;d.secs=copySecs(tt);if(!d.next.what||S.tpls.some(function(z){return z.next===d.next.what;}))d.next.what=tt.next||"";d.updated=new Date().toISOString();save();back();toast("「"+tt.name+"」 문장으로 바꿨습니다");return;}
+  if(ds.tp){if(c.t===ds.tp)return;if(c.t&&window.innerWidth>=900)swap({v:"tpl",t:ds.tp});else go({v:"tpl",t:ds.tp});return;}
+  var act=ds.act;
+  if(act==="new"){openM("new");return;}
+  if(act==="kakao"){copyText(kakaoText(doc()),"카톡으로 보낼 글을 복사했습니다. 대화방에 붙여넣으시면 됩니다.");return;}
+  if(act==="print"){pr.innerHTML=a4HTML(doc());window.print();return;}
+  var tp=c.t&&tpl(c.t);
+  if(act==="tnew"){var nt={id:uid("t"),name:"새 템플릿",title:"진료 후 안내",intro:"{환자}의 진료가 끝났습니다. 집에서 살펴봐 주실 내용입니다.",next:"",secs:[{k:uid("s"),h:"집에서 살펴보실 것",t:"",w:false},{k:uid("s"),h:"바로 연락 주셔야 할 때",t:"",w:true}]};S.tpls.push(nt);save();go({v:"tpl",t:nt.id});return;}
+  if(!tp)return;
+  if(act==="sadd"){tp.secs.push({k:uid("s"),h:"새 항목",t:"",w:false});save();render(false);return;}
+  if(act==="tdup"){var cp=JSON.parse(JSON.stringify(tp));cp.id=uid("t");cp.name=tp.name+" (복사본)";S.tpls.push(cp);save();swap({v:"tpl",t:cp.id});toast("복사본을 만들었습니다");return;}
+  if(act==="tdel"){if(S.tpls.length<2){toast("템플릿이 하나는 있어야 합니다");return;}if(!confirm("「"+tp.name+"」 템플릿을 지우시겠습니까? 이미 만든 안내문은 그대로 남습니다."))return;S.tpls=S.tpls.filter(function(y){return y.id!==tp.id;});S.docs.forEach(function(y){if(y.tid===tp.id)y.tid=S.tpls[0].id;});save();back();toast("지웠습니다");return;}
+  var bl=b.closest(".sblk");
+  if(bl){var i=+bl.dataset.i;if(ds.mv){var j=i+(+ds.mv);if(j<0||j>=tp.secs.length)return;var tmp=tp.secs[i];tp.secs[i]=tp.secs[j];tp.secs[j]=tmp;save();render(false);return;}if(b.hasAttribute("data-rm")){if(!confirm("「"+tp.secs[i].h+"」 항목을 지우시겠습니까?"))return;tp.secs.splice(i,1);save();render(false);return;}}
+});
+$("#reset").addEventListener("click",function(){if(!confirm("입력하신 안내문과 고치신 템플릿을 모두 지우고 예시 데이터로 되돌리시겠습니까?"))return;ST.clear();S=seed();NAV.cur=NAV.home;history.replaceState({app:1,s:NAV.home},"");render(true);toast("예시 데이터로 되돌렸습니다");});
+window.addEventListener("resize",function(){var w=window.innerWidth>=900;if(w!==render.w){render.w=w;if(NAV.cur.v==="tpl")render(false);}});render.w=window.innerWidth>=900;
+
+navInit({v:"write",p:"ed"},render);
+render(false);
+
+})();
+</script>
+</body>
+</html>
