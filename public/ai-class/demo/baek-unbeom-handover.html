@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' ">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f1f0ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111513" media="(prefers-color-scheme: dark)">
+<title>입원 인수인계 · 백운범 원장님을 위한 시제품</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 숲동물의료센터 묶음 공통 색·서체. 인수인계 화면은 병동 보드(케이지 순) → 환자 기록 → 근무 교대 정리지 세 층. */
+:root{
+  --bg:#f1f0ea; --sheet:#fcfbf7; --sunk:#e6e5dc;
+  --ink:#1a1f1b; --ink-2:#3c443e; --ink-3:#636b65; --rule:#d3d3c8;
+  --acc:#2f5d46; --acc-ink:#f4f8f5; --acc-wash:#dde8df;
+  --warn:#8f2c1d; --warn-wash:#f3ddd7;
+  --font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#111513; --sheet:#181d1a; --sunk:#0c0f0d;
+  --ink:#e7ebe7; --ink-2:#bcc5bf; --ink-3:#8d9790; --rule:#2c3430;
+  --acc:#8fc4a6; --acc-ink:#0f1a14; --acc-wash:#1e2f26;
+  --warn:#e79a88; --warn-wash:#3a1f19;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;word-break:keep-all;overflow-wrap:break-word;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.3}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+
+/* 상단 */
+.top{background:var(--sheet);border-bottom:1px solid var(--rule)}
+.top-in{max-width:1180px;margin:0 auto;padding:14px 18px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.top .org{font-size:13px;color:var(--ink-3);letter-spacing:.01em}
+.top h1{font-size:20px;font-weight:700;margin-top:1px}
+.top .clock{font-size:13px;color:var(--ink-3);text-align:right;line-height:1.4}
+.notice{max-width:1180px;margin:0 auto;padding:9px 18px;font-size:13px;color:var(--ink-2);border-bottom:1px solid var(--rule)}
+.notice b{font-weight:500;color:var(--ink)}
+
+main{max-width:1180px;margin:0 auto;padding:16px 18px 64px}
+.view{display:none}
+.view.on{display:block}
+
+/* 버튼 */
+.btn{border-radius:6px;padding:9px 14px;border:1px solid var(--ink-3);background:transparent;font-size:14px;font-weight:500;line-height:1.2;white-space:nowrap}
+.btn:hover{background:var(--sunk)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn.pri:hover{filter:brightness(1.07);background:var(--acc)}
+.btn.quiet{border-color:transparent;color:var(--ink-2);padding-left:6px;padding-right:6px}
+.btn.quiet:hover{background:transparent;text-decoration:underline}
+.btn.warnline{border-color:var(--warn);color:var(--warn)}
+.btn:focus-visible,.tile:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.back{border:0;background:none;padding:4px 0;color:var(--ink-2);font-size:14px;margin-bottom:10px}
+.back:hover{color:var(--ink);text-decoration:underline}
+
+/* 보드 머리 */
+.boardhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 16px;margin-bottom:12px}
+.boardhead h2{font-size:17px;font-weight:700}
+.boardhead .sub{font-size:13px;color:var(--ink-3);margin-top:2px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.filters{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:14px;font-size:13px;color:var(--ink-2)}
+.filters label{display:flex;align-items:center;gap:6px}
+select,input[type=text],input[type=date],input[type=datetime-local],textarea{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:7px 9px;font-size:14px}
+select{padding-right:6px}
+textarea{width:100%;resize:vertical;min-height:64px;line-height:1.5}
+.count{margin-left:auto;color:var(--ink-3)}
+
+/* 병동 보드 */
+.board{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:700px){.board{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1040px){.board{grid-template-columns:repeat(3,1fr)}}
+.tile{display:flex;flex-direction:column;justify-content:flex-start;width:100%;text-align:left;background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:12px 14px 12px;color:inherit}
+.tile:hover{border-color:var(--ink-3)}
+.tile .r1{display:flex;align-items:baseline;gap:10px}
+.cage{font-size:13px;font-weight:700;color:var(--ink-2);min-width:42px;letter-spacing:.02em}
+.pname{font-size:17px;font-weight:700}
+.tile .r1 .st{margin-left:auto}
+.tile .meta{font-size:13px;color:var(--ink-3);margin:2px 0 6px 52px}
+.tile .prob{font-size:14px;color:var(--ink);margin-left:52px}
+.tile .last{font-size:13px;color:var(--ink-2);margin:8px 0 0 52px;padding-top:8px;border-top:1px dashed var(--rule)}
+.tile .last .when{color:var(--ink-3)}
+.st{display:inline-block;font-size:12px;font-weight:500;padding:1px 7px;border-radius:4px;border:1px solid var(--rule);color:var(--ink-2);white-space:nowrap}
+.st.s-watch{border-color:var(--warn);color:var(--warn);background:var(--warn-wash)}
+.st.s-out{border-color:var(--acc);color:var(--acc);background:var(--acc-wash)}
+.empty{padding:28px 0;text-align:center;color:var(--ink-3);font-size:14px}
+.foot{margin-top:28px;padding-top:14px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;font-size:13px;color:var(--ink-3)}
+.policy{font-size:13px;color:var(--ink-2);margin:0 0 12px}
+
+/* 환자 상세 */
+.narrow{max-width:780px}
+.phead{border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:14px}
+.phead .r1{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.phead h2{font-size:22px;font-weight:700}
+.phead .meta{color:var(--ink-3);font-size:13px;margin-top:2px}
+.fields{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:18px}
+@media (min-width:600px){.fields{grid-template-columns:200px 1fr}}
+.fld label{display:block;font-size:13px;color:var(--ink-3);margin-bottom:4px}
+.fld select{width:100%}
+.fld .hint{font-size:12px;color:var(--ink-3);margin-top:4px}
+.secthead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 8px}
+.secthead h3{font-size:15px;font-weight:700}
+.tl{border-top:1px solid var(--rule)}
+.shiftlabel{font-size:12px;font-weight:700;color:var(--ink-3);padding:12px 0 4px;letter-spacing:.03em}
+.note{display:grid;grid-template-columns:58px 1fr;gap:4px 10px;padding:8px 0 10px;border-bottom:1px solid var(--rule)}
+.note .tm{font-weight:500;font-size:14px}
+.note .by{font-size:12px;color:var(--ink-3)}
+.note .kv{font-size:14px}
+.note .kv span{white-space:nowrap}
+.note .kv span+span::before{content:" · ";color:var(--ink-3)}
+.note .k{color:var(--ink-3)}
+.note .txt{font-size:14px;color:var(--ink);margin-top:2px}
+.note .miss{color:var(--warn)}
+.note .del{font-size:12px;color:var(--ink-3);background:none;border:0;padding:0;margin-top:4px;text-decoration:underline}
+.dangerzone{margin-top:26px;padding-top:12px;border-top:1px solid var(--rule);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--ink-3)}
+
+/* 기록 입력 */
+.formrow{margin-bottom:14px}
+.formrow>.lab{display:block;font-size:13px;color:var(--ink-3);margin-bottom:6px}
+.two{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:560px){.two{grid-template-columns:1fr 1fr}}
+.two input{width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--rule);background:var(--sheet);border-radius:6px;padding:7px 11px;font-size:14px;line-height:1.2}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.grp{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:start;padding:9px 0;border-top:1px solid var(--rule)}
+.grp .gl{font-size:14px;font-weight:500;padding-top:6px}
+.formbar{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;padding-top:12px;border-top:1px solid var(--rule)}
+
+/* 인수인계 */
+.hvctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:14px;font-size:13px;color:var(--ink-2)}
+.hvctl label{display:flex;align-items:center;gap:6px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--sheet);padding:7px 12px;font-size:14px}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:18px 18px 8px}
+.sheet .sh-top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.sheet .sh-top h2{font-size:19px;font-weight:700}
+.sheet .sh-top .org{font-size:12px;color:var(--ink-3)}
+.sheet .sh-top .range{font-size:13px;color:var(--ink-2)}
+@media (min-width:600px){.sheet .sh-top .range{text-align:right}}
+.hp{padding:12px 0 12px;border-bottom:1px solid var(--rule);break-inside:avoid}
+.hp:last-child{border-bottom:0}
+.hp .r1{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.hp .r1 .pname{font-size:16px}
+.hp .who{font-size:13px;color:var(--ink-3);margin:2px 0 0}
+.hp .r1 .st{margin-left:auto}
+.hp .prob{font-size:14px;margin:3px 0 6px}
+.hp .prob b{font-weight:500;color:var(--ink-3);margin-right:4px}
+.hp dl{display:grid;grid-template-columns:64px 1fr;gap:2px 10px;margin:0;font-size:14px}
+.hp dt{color:var(--ink-3)}
+.hp dd{margin:0}
+.hp dd .src{color:var(--ink-3);font-size:12px}
+.hp .miss{color:var(--warn);font-weight:500}
+.hp .none{font-size:14px;color:var(--ink-3)}
+.signoff{margin-top:16px;padding:12px 0 4px;border-top:2px solid var(--ink)}
+.signoff h3{font-size:14px;font-weight:700;margin-bottom:6px}
+.signoff ul{list-style:none;margin:0 0 8px;padding:0;font-size:14px}
+.signoff li{padding:3px 0}
+.signoff li .t{color:var(--ink-3);margin-left:6px}
+.signrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.signrow input{flex:1 1 160px;min-width:0}
+.sign-blank{display:none}
+.copyprev{margin-top:14px}
+.copyprev summary{cursor:pointer;font-size:13px;color:var(--ink-2);padding:6px 0}
+.copyprev pre{white-space:pre-wrap;font-family:var(--font);font-size:13px;background:var(--sunk);border-radius:6px;padding:12px;margin:6px 0 0;line-height:1.55}
+
+/* 알림 */
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;font-size:14px;max-width:calc(100% - 32px);z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+
+@media print{
+  @page{size:A4;margin:14mm 14mm 16mm}
+  html,body{background:#fff;color:#000}
+  :root{--ink:#000;--ink-2:#222;--ink-3:#555;--rule:#bbb;--warn:#000;--warn-wash:#fff;--acc:#000;--acc-wash:#fff;--sheet:#fff}
+  .top,.notice,.noprint,.toast,.view:not(#v-handover),#v-handover>*:not(#sheet){display:none!important}
+  main{padding:0;max-width:none}
+  .sheet{border:0;padding:0}
+  .st{border-color:#000!important;color:#000!important;background:#fff!important}
+  .hp .miss{font-weight:700;text-decoration:underline}
+  .sign-blank{display:block;margin-top:10px;font-size:13px}
+  .signrow{display:none}
+  .sheet::after{content:"상태 판단은 담당 수의사가 합니다. 이 정리지는 근무자가 적은 기록을 모은 것입니다. · 교육용 예시, 가상 데이터";display:block;margin-top:14px;font-size:10.5px;color:#555}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div>
+      <div class="org">숲동물의료센터</div>
+      <h1>입원 환자 인수인계</h1>
+    </div>
+    <div class="clock" id="clock"></div>
+  </div>
+  <p class="notice"><b>교육용 예시 화면입니다. 진료 판단에 쓰는 프로그램이 아니며, 판매하지 않습니다.</b> 화면의 환자·직원·기록은 모두 가상입니다.</p>
+</header>
+
+<main>
+  <!-- 병동 보드 -->
+  <section class="view on" id="v-board" aria-label="병동 보드">
+    <div class="boardhead">
+      <div>
+        <h2>입원 병동</h2>
+        <div class="sub" id="boardSub"></div>
+      </div>
+      <div class="actions">
+        <button class="btn" type="button" id="addPatientBtn">환자 추가</button>
+        <button class="btn pri" type="button" id="toHandoverBtn">인수인계 정리</button>
+      </div>
+    </div>
+    <p class="policy">상태 판단은 담당 수의사가 합니다. 프로그램은 적은 기록을 모아 정리합니다.</p>
+    <div class="filters">
+      <label>담당 수의사 <select id="fVet"></select></label>
+      <label>상태 <select id="fStatus"></select></label>
+      <span class="count" id="fCount"></span>
+    </div>
+    <div class="board" id="board"></div>
+    <div class="foot">
+      <span>기록은 이 기기의 브라우저에만 저장됩니다.</span>
+      <button class="btn quiet" type="button" id="resetBtn">예시로 되돌리기</button>
+    </div>
+  </section>
+
+  <!-- 환자 상세 -->
+  <section class="view narrow" id="v-patient" aria-label="환자 기록">
+    <button class="back" type="button" data-back>← 병동 보드</button>
+    <div class="phead">
+      <div class="r1"><span class="cage" id="pCage"></span><h2 id="pName"></h2><span id="pSt"></span></div>
+      <div class="meta" id="pMeta"></div>
+    </div>
+    <div class="fields">
+      <div class="fld">
+        <label for="pStatus">상태 (담당 수의사가 정합니다)</label>
+        <select id="pStatus"></select>
+      </div>
+      <div class="fld">
+        <label for="pProblem">주요 문제</label>
+        <textarea id="pProblem" rows="2"></textarea>
+        <div class="hint">고친 내용은 칸을 벗어나면 저장됩니다.</div>
+      </div>
+    </div>
+    <div class="secthead">
+      <h3>근무별 기록</h3>
+      <button class="btn pri" type="button" id="addNoteBtn">기록 추가</button>
+    </div>
+    <div class="tl" id="timeline"></div>
+    <div class="dangerzone">
+      <button class="btn warnline" type="button" id="dischargeBtn">퇴원 처리</button>
+      <span>퇴원 처리하면 병동 보드와 인수인계 정리에서 빠집니다.</span>
+    </div>
+  </section>
+
+  <!-- 기록 입력 -->
+  <section class="view narrow" id="v-note" aria-label="기록 입력">
+    <button class="back" type="button" data-back>← 환자 기록</button>
+    <div class="phead">
+      <div class="r1"><span class="cage" id="nCage"></span><h2 id="nName"></h2></div>
+      <div class="meta">해당하는 것만 누르시면 됩니다. 비워 둔 항목은 기록에 남지 않습니다.</div>
+    </div>
+    <div class="two formrow">
+      <div><label class="lab" for="nAuthor">작성자</label><input type="text" id="nAuthor" list="staffList" autocomplete="off" placeholder="이름"></div>
+      <div><label class="lab" for="nTime">기록 시각</label><input type="datetime-local" id="nTime"></div>
+    </div>
+    <datalist id="staffList"></datalist>
+    <div id="chipGroups"></div>
+    <div class="formrow" id="txNoteRow" hidden>
+      <label class="lab" for="nTxNote">못 한 처치 (다음 근무로 넘길 내용)</label>
+      <input type="text" id="nTxNote" style="width:100%" placeholder="예: 아침 채혈은 주간 근무로 넘김">
+    </div>
+    <div class="formrow">
+      <label class="lab" for="nMemo">특이사항</label>
+      <textarea id="nMemo" rows="3" placeholder="예: 02:30 위액성 구토 1회, 담당 수의사에게 보고"></textarea>
+    </div>
+    <div class="formbar">
+      <button class="btn" type="button" data-back>취소</button>
+      <button class="btn pri" type="button" id="saveNoteBtn">기록 저장</button>
+    </div>
+  </section>
+
+  <!-- 환자 추가 -->
+  <section class="view narrow" id="v-add" aria-label="환자 추가">
+    <button class="back" type="button" data-back>← 병동 보드</button>
+    <div class="phead"><h2>입원 환자 추가</h2><div class="meta">보호자 연락처는 이 화면에 적지 않습니다.</div></div>
+    <div class="two formrow">
+      <div><label class="lab" for="aCage">케이지 번호</label><input type="text" id="aCage" placeholder="예: B-05"></div>
+      <div><label class="lab" for="aName">환자 이름</label><input type="text" id="aName"></div>
+    </div>
+    <div class="two formrow">
+      <div><label class="lab" for="aSpecies">종</label><select id="aSpecies" style="width:100%"><option>개</option><option>고양이</option><option>기타</option></select></div>
+      <div><label class="lab" for="aBreed">품종·나이·성별</label><input type="text" id="aBreed" placeholder="예: 포메라니안 · 7세 암컷"></div>
+    </div>
+    <div class="two formrow">
+      <div><label class="lab" for="aVet">담당 수의사</label><select id="aVet" style="width:100%"></select></div>
+      <div><label class="lab" for="aDate">입원일</label><input type="date" id="aDate"></div>
+    </div>
+    <div class="formrow"><label class="lab" for="aProblem">주요 문제</label><textarea id="aProblem" rows="2"></textarea></div>
+    <div class="formbar">
+      <button class="btn" type="button" data-back>취소</button>
+      <button class="btn pri" type="button" id="saveAddBtn">추가</button>
+    </div>
+  </section>
+
+  <!-- 인수인계 -->
+  <section class="view" id="v-handover" aria-label="인수인계 정리">
+    <button class="back" type="button" data-back>← 병동 보드</button>
+    <div class="hvctl">
+      <span class="seg" role="group" aria-label="교대 방향">
+        <button type="button" data-dir="n2d">야간 → 주간</button>
+        <button type="button" data-dir="d2n">주간 → 야간</button>
+      </span>
+      <label>날짜 <input type="date" id="hDate"></label>
+      <button class="btn quiet" type="button" id="hLatest">직전 근무로</button>
+      <label>담당 수의사 <select id="hVet"></select></label>
+      <label>상태 <select id="hStatus"></select></label>
+    </div>
+    <div class="actions noprint" style="margin-bottom:12px">
+      <button class="btn pri" type="button" id="copyBtn">단톡방용 글 복사</button>
+      <button class="btn" type="button" id="printBtn">A4로 인쇄</button>
+    </div>
+    <article class="sheet" id="sheet"></article>
+    <details class="copyprev noprint">
+      <summary>단톡방에 붙여 넣을 글 미리 보기</summary>
+      <pre id="copyPreview"></pre>
+    </details>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var KEY='soop-ward-handover-v1', AUTHOR_KEY='soop-ward-handover-author';
+var VETS=['김도윤','이서연','박준혁','최하은'];
+var TECHS=['정민지','한유진','오세훈','윤가람'];
+var STATUS=['안정','주의 관찰','퇴원 예정'];
+var FIELDS=[
+  {k:'appetite',label:'식욕',opts:['전량 섭취','절반 섭취','소량 섭취','거부','금식 중','튜브 급식']},
+  {k:'stool',label:'배변',opts:['정상변','연변','설사','없음']},
+  {k:'urine',label:'배뇨',opts:['정상','소량','없음','카테터 배뇨']},
+  {k:'vomit',label:'구토',opts:['없음','1회','2회 이상']},
+  {k:'activity',label:'활력',opts:['양호','보통','저하']},
+  {k:'tx',label:'처치',opts:['예정 처치 완료','일부 미완료','미시행']}
+];
+var H=3600e3, D=24*H;
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pad(n){return (n<10?'0':'')+n}
+var WD=['일','월','화','수','목','금','토'];
+function hm(t){var d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())}
+function md(t){var d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()}
+function mdw(t){var d=new Date(t);return md(t)+'('+WD[d.getDay()]+')'}
+function ymd(t){var d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function dayStart(t){var d=new Date(t);d.setHours(0,0,0,0);return d.getTime()}
+function at(dateStr,h){var p=dateStr.split('-');return new Date(+p[0],+p[1]-1,+p[2],h,0,0,0).getTime()}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+
+/* 근무: 주간 08:00~20:00, 야간 20:00~다음 날 08:00 */
+function shiftOf(t){var h=new Date(t).getHours();return (h>=8&&h<20)?'주간':'야간'}
+function shiftKey(t){
+  var d=new Date(t),h=d.getHours();
+  if(h>=8&&h<20) return {key:ymd(t)+'D',label:mdw(t)+' 주간',start:at(ymd(t),8)};
+  var base=h<8?t-D:t;
+  return {key:ymd(base)+'N',label:mdw(base)+' 야간',start:at(ymd(base),20)};
+}
+function lastBoundary(now){
+  var d=new Date(now),h=d.getHours(),today=ymd(now);
+  if(h>=20) return at(today,20);
+  if(h>=8) return at(today,8);
+  return at(ymd(now-D),20);
+}
+function windowOf(hv){
+  if(hv.dir==='n2d'){var e=at(hv.date,8);return {start:e-12*H,end:e,from:'야간',to:'주간'}}
+  var s=at(hv.date,8);return {start:s,end:s+12*H,from:'주간',to:'야간'};
+}
+function latestHv(){
+  var e=lastBoundary(Date.now()),h=new Date(e).getHours();
+  return {date:ymd(e),dir:h===8?'n2d':'d2n'};
+}
+
+/* 예시 데이터 — 모두 가상 */
+function seed(){
+  var E=lastBoundary(Date.now()), E0=dayStart(E);
+  function adm(days){return ymd(E0-days*D)}
+  var P=[
+    {id:'p1',cage:'A-01',name:'보리',species:'개',breed:'말티즈 · 12세 수컷(중성화)',vet:'김도윤',admit:adm(3),status:'주의 관찰',problem:'만성 신장병 급성 악화, 수액 처치 중'},
+    {id:'p2',cage:'A-02',name:'코코',species:'개',breed:'토이 푸들 · 6세 암컷',vet:'이서연',admit:adm(2),status:'주의 관찰',problem:'급성 췌장염 의심, 금식 후 유동식 시작 단계'},
+    {id:'p3',cage:'A-03',name:'두부',species:'고양이',breed:'코리안 숏헤어 · 4세 수컷(중성화)',vet:'박준혁',admit:adm(1),status:'주의 관찰',problem:'요도 폐색 해소 후 요도 카테터 유지 중'},
+    {id:'p4',cage:'A-04',name:'망고',species:'개',breed:'웰시 코기 · 5세 수컷',vet:'최하은',admit:adm(2),status:'안정',problem:'좌측 후지 TPLO 수술 후 1일차'},
+    {id:'p5',cage:'B-01',name:'나비',species:'고양이',breed:'페르시안 · 9세 암컷(중성화)',vet:'김도윤',admit:adm(4),status:'안정',problem:'식욕부진, 식도 급식관 장착 후 튜브 급식 중'},
+    {id:'p6',cage:'B-02',name:'초코',species:'개',breed:'비글 · 3세 수컷',vet:'이서연',admit:adm(1),status:'주의 관찰',problem:'이물 섭취로 장절개술 후 1일차'},
+    {id:'p7',cage:'B-03',name:'해피',species:'개',breed:'시츄 · 10세 암컷(중성화)',vet:'박준혁',admit:adm(5),status:'퇴원 예정',problem:'자궁축농증으로 난소자궁적출술 후 회복 중'},
+    {id:'p8',cage:'C-01',name:'율무',species:'고양이',breed:'러시안 블루 · 2세 암컷',vet:'최하은',admit:adm(3),status:'퇴원 예정',problem:'상부 호흡기 증상, 격리실(C-01) 입원'}
+  ];
+  function n(pid,x,author,o){var r={id:uid(),pid:pid,t:E+Math.round(x*H/600e3)*600e3,author:author};for(var k in o)r[k]=o[k];return r}
+  var N=[
+    n('p1',-22,'한유진',{appetite:'소량 섭취',stool:'정상변',urine:'정상',vomit:'없음',activity:'저하',tx:'예정 처치 완료',memo:'수액 유지, 체중 측정 완료'}),
+    n('p1',-9.5,'오세훈',{vomit:'1회',memo:'위액성 구토 1회, 담당 수의사에게 전화 보고함'}),
+    n('p1',-2.5,'오세훈',{appetite:'소량 섭취',urine:'정상',vomit:'없음',activity:'보통',tx:'일부 미완료',txNote:'아침 채혈은 주간 근무로 넘김',memo:'구토 이후 추가 구토 없음'}),
+    n('p2',-20,'정민지',{appetite:'금식 중',vomit:'없음',activity:'보통',tx:'예정 처치 완료',memo:'복부 만지면 불편해하는 반응 있음'}),
+    n('p2',-7,'윤가람',{appetite:'소량 섭취',stool:'없음',vomit:'없음',memo:'담당 수의사 지시로 저지방 유동식 소량 급여 시작'}),
+    n('p2',-1.5,'윤가람',{urine:'정상',activity:'양호',tx:'예정 처치 완료'}),
+    n('p3',-21,'정민지',{appetite:'절반 섭취',urine:'카테터 배뇨',activity:'보통',memo:'소변 색 옅은 적색, 카테터 고정 상태 양호'}),
+    n('p3',-8,'오세훈',{urine:'카테터 배뇨',tx:'예정 처치 완료',memo:'소변 주머니 교체, 소변량은 입원 기록지에 적음'}),
+    n('p3',-3,'오세훈',{appetite:'절반 섭취',activity:'보통',memo:'넥카라 유지, 카테터 부위를 핥으려는 행동 있음'}),
+    n('p4',-19,'한유진',{appetite:'거부',activity:'저하',tx:'예정 처치 완료',memo:'회복실에서 입원실로 이동, 붕대 상태 양호'}),
+    n('p4',-6,'윤가람',{appetite:'절반 섭취',urine:'정상',memo:'슬링 보조 보행 시 배뇨함, 수술 부위 삼출 없음'}),
+    n('p4',-1,'윤가람',{activity:'보통',tx:'예정 처치 완료',memo:'담당 수의사 지시대로 냉찜질 시행'}),
+    n('p5',-18,'정민지',{appetite:'튜브 급식',stool:'정상변',activity:'보통',tx:'예정 처치 완료',memo:'급식관 삽입부 소독, 발적 없음'}),
+    n('p5',-4,'오세훈',{appetite:'튜브 급식',tx:'예정 처치 완료',memo:'자율 섭취 권했으나 냄새만 맡고 먹지 않음'}),
+    n('p6',-20,'한유진',{appetite:'금식 중',activity:'보통',memo:'수술 부위 이상 없음'}),
+    n('p6',-10,'윤가람',{stool:'없음',urine:'정상',vomit:'없음',memo:'담당 수의사 지시로 물 소량 급여 시작, 이후 구토 없음'}),
+    n('p6',-2,'윤가람',{appetite:'소량 섭취',activity:'보통',tx:'일부 미완료',txNote:'복부 초음파 재검은 담당 수의사 출근 후 진행 예정'}),
+    n('p7',-21,'정민지',{appetite:'전량 섭취',stool:'정상변',urine:'정상',activity:'양호',tx:'예정 처치 완료'}),
+    n('p7',-5,'오세훈',{appetite:'전량 섭취',memo:'산책 시 배변·배뇨 정상'}),
+    n('p7',-1,'오세훈',{memo:'퇴원 예정, 퇴원 설명은 담당 수의사가 진행'}),
+    n('p8',-19,'한유진',{appetite:'절반 섭취',activity:'보통',memo:'콧물 줄어듦. 격리실 출입 시 가운·장갑 착용'}),
+    n('p8',-6,'윤가람',{appetite:'전량 섭취',stool:'정상변',urine:'정상',tx:'예정 처치 완료'})
+  ];
+  return {patients:P,notes:N,signoffs:[]};
+}
+var S;
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}if(!S||!S.patients){S=seed();save()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function pById(id){for(var i=0;i<S.patients.length;i++)if(S.patients[i].id===id)return S.patients[i];return null}
+function active(){return S.patients.filter(function(p){return !p.discharged}).sort(function(a,b){return a.cage.localeCompare(b.cage,'ko',{numeric:true})})}
+function notesOf(pid){return S.notes.filter(function(n){return n.pid===pid}).sort(function(a,b){return a.t-b.t})}
+function dayN(p){return Math.floor((dayStart(Date.now())-at(p.admit,0))/D)+1}
+function stCls(s){return s==='주의 관찰'?'st s-watch':s==='퇴원 예정'?'st s-out':'st'}
+function stTag(s){return '<span class="'+stCls(s)+'">'+esc(s)+'</span>'}
+function speciesLine(p){return p.species+' · '+p.breed}
+
+/* 알림 */
+var tt;
+function toast(msg){var el=$('toast');el.textContent=msg;el.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){el.classList.remove('on')},2400)}
+
+/* 화면 전환 + 뒤로가기 */
+var cur={v:'board'};
+function show(st){
+  cur=st;
+  ['board','patient','note','add','handover'].forEach(function(v){$('v-'+v).classList.toggle('on',v===st.v)});
+  if(st.v==='board')renderBoard();
+  if(st.v==='patient')renderPatient(st.pid);
+  if(st.v==='note')openNote(st.pid);
+  if(st.v==='add')openAdd();
+  if(st.v==='handover')renderHandover();
+  window.scrollTo(0,0);
+}
+function go(st){history.pushState({app:1,view:st.v,pid:st.pid||null},'');show(st)}
+window.addEventListener('popstate',function(e){
+  var s=e.state;
+  if(!s||!s.app||s.base){
+    history.pushState({app:1,view:'board'},'');
+    if(cur.v!=='board'){show({v:'board'})}else{toast('앱을 닫으려면 홈 화면으로 나가 주십시오')}
+    return;
+  }
+  show({v:s.view||'board',pid:s.pid});
+});
+document.addEventListener('click',function(e){if(e.target.closest('[data-back]')){e.preventDefault();history.back()}});
+
+/* 필터 */
+function fillSelect(el,first,opts,val){el.innerHTML='<option value="">'+first+'</option>'+opts.map(function(o){return '<option'+(o===val?' selected':'')+'>'+esc(o)+'</option>'}).join('')}
+var F={vet:'',status:''};
+function syncFilters(){fillSelect($('fVet'),'전체',VETS,F.vet);fillSelect($('fStatus'),'전체',STATUS,F.status);fillSelect($('hVet'),'전체',VETS,F.vet);fillSelect($('hStatus'),'전체',STATUS,F.status)}
+function filtered(){return active().filter(function(p){return (!F.vet||p.vet===F.vet)&&(!F.status||p.status===F.status)})}
+['fVet','hVet'].forEach(function(id){$(id).addEventListener('change',function(){F.vet=this.value;syncFilters();cur.v==='board'?renderBoard():renderHandover()})});
+['fStatus','hStatus'].forEach(function(id){$(id).addEventListener('change',function(){F.status=this.value;syncFilters();cur.v==='board'?renderBoard():renderHandover()})});
+
+/* 기록 한 줄 요약 */
+function noteBits(n){var b=[];FIELDS.forEach(function(f){if(n[f.k])b.push([f.label,n[f.k]])});return b}
+
+/* 병동 보드 */
+function renderBoard(){
+  var all=active(),list=filtered();
+  var watch=all.filter(function(p){return p.status==='주의 관찰'}).length;
+  var out=all.filter(function(p){return p.status==='퇴원 예정'}).length;
+  $('boardSub').textContent='입원 중 '+all.length+'마리 · 주의 관찰 '+watch+' · 퇴원 예정 '+out;
+  $('fCount').textContent=(F.vet||F.status)?list.length+'마리 표시 중':'';
+  if(!list.length){$('board').innerHTML='<p class="empty">조건에 맞는 입원 환자가 없습니다.</p>';return}
+  $('board').innerHTML=list.map(function(p){
+    var ns=notesOf(p.id),last=ns[ns.length-1];
+    var lastHtml=last?'<div class="last"><span class="when">마지막 기록 '+mdw(last.t)+' '+hm(last.t)+' '+esc(last.author)+'</span><br>'+
+      esc(noteBits(last).map(function(b){return b[0]+' '+b[1]}).concat(last.memo?[last.memo]:[]).join(' · ')||'내용 없음')+'</div>'
+      :'<div class="last"><span class="when">아직 기록이 없습니다.</span></div>';
+    return '<button type="button" class="tile" data-pid="'+p.id+'">'+
+      '<div class="r1"><span class="cage">'+esc(p.cage)+'</span><span class="pname">'+esc(p.name)+'</span>'+stTag(p.status)+'</div>'+
+      '<div class="meta">'+esc(speciesLine(p))+'<br>담당 '+esc(p.vet)+' · '+md(at(p.admit,0))+' 입원, '+dayN(p)+'일째</div>'+
+      '<div class="prob">'+esc(p.problem)+'</div>'+lastHtml+'</button>';
+  }).join('');
+}
+$('board').addEventListener('click',function(e){var t=e.target.closest('.tile');if(t)go({v:'patient',pid:t.getAttribute('data-pid')})});
+$('toHandoverBtn').addEventListener('click',function(){go({v:'handover'})});
+$('addPatientBtn').addEventListener('click',function(){go({v:'add'})});
+$('resetBtn').addEventListener('click',function(){
+  if(!confirm('지금까지 적은 기록을 지우고 예시 데이터로 되돌릴까요?'))return;
+  S=seed();save();F={vet:'',status:''};hv=latestHv();syncFilters();renderBoard();toast('예시 데이터로 되돌렸습니다');
+});
+
+/* 환자 상세 */
+function renderPatient(pid){
+  var p=pById(pid);if(!p){show({v:'board'});return}
+  $('pCage').textContent=p.cage;$('pName').textContent=p.name;$('pSt').innerHTML=stTag(p.status);
+  $('pMeta').textContent=speciesLine(p)+' · 담당 '+p.vet+' · '+md(at(p.admit,0))+' 입원, '+dayN(p)+'일째';
+  $('pStatus').innerHTML=STATUS.map(function(s){return '<option'+(s===p.status?' selected':'')+'>'+s+'</option>'}).join('');
+  $('pProblem').value=p.problem;
+  var ns=notesOf(pid).slice().reverse(),html='',lastKey='';
+  if(!ns.length)html='<p class="empty">아직 기록이 없습니다. 「기록 추가」를 눌러 주십시오.</p>';
+  ns.forEach(function(n){
+    var sk=shiftKey(n.t);
+    if(sk.key!==lastKey){html+='<div class="shiftlabel">'+sk.label+'</div>';lastKey=sk.key}
+    var bits=noteBits(n).map(function(b){return '<span><span class="k">'+b[0]+'</span> '+(b[1]==='일부 미완료'||b[1]==='미시행'?'<span class="miss">'+esc(b[1])+'</span>':esc(b[1]))+'</span>'}).join(' ');
+    html+='<div class="note"><div><div class="tm">'+hm(n.t)+'</div><div class="by">'+esc(n.author)+'</div></div><div>'+
+      (bits?'<div class="kv">'+bits+'</div>':'')+
+      (n.txNote?'<div class="txt miss">못 한 처치: '+esc(n.txNote)+'</div>':'')+
+      (n.memo?'<div class="txt">'+esc(n.memo)+'</div>':'')+
+      '<button type="button" class="del" data-del="'+n.id+'">이 기록 지우기</button></div></div>';
+  });
+  $('timeline').innerHTML=html;
+}
+$('pStatus').addEventListener('change',function(){var p=pById(cur.pid);p.status=this.value;save();$('pSt').innerHTML=stTag(p.status);toast('상태를 「'+p.status+'」(으)로 바꿨습니다')});
+$('pProblem').addEventListener('change',function(){var p=pById(cur.pid);var v=this.value.trim();if(!v){this.value=p.problem;return}p.problem=v;save();toast('주요 문제를 저장했습니다')});
+$('timeline').addEventListener('click',function(e){var b=e.target.closest('[data-del]');if(!b)return;if(!confirm('이 기록을 지울까요?'))return;
+  S.notes=S.notes.filter(function(n){return n.id!==b.getAttribute('data-del')});save();renderPatient(cur.pid);toast('기록을 지웠습니다')});
+$('addNoteBtn').addEventListener('click',function(){go({v:'note',pid:cur.pid})});
+$('dischargeBtn').addEventListener('click',function(){var p=pById(cur.pid);if(!confirm(p.name+'(을)를 퇴원 처리할까요? 기록은 지워지지 않습니다.'))return;
+  p.discharged=Date.now();save();history.back();toast(p.name+' 퇴원 처리했습니다')});
+
+/* 기록 입력 */
+var draft={};
+function localDT(t){var d=new Date(t);return ymd(t)+'T'+pad(d.getHours())+':'+pad(d.getMinutes())}
+function openNote(pid){
+  var p=pById(pid);if(!p){show({v:'board'});return}
+  $('nCage').textContent=p.cage;$('nName').textContent=p.name+' 기록 추가';
+  draft={};
+  $('nAuthor').value=localStorage.getItem(AUTHOR_KEY)||'';
+  $('nTime').value=localDT(Date.now());
+  $('nTxNote').value='';$('nMemo').value='';$('txNoteRow').hidden=true;
+  $('chipGroups').innerHTML=FIELDS.map(function(f){
+    return '<div class="grp" role="group" aria-label="'+f.label+'"><div class="gl">'+f.label+'</div><div class="chips">'+
+      f.opts.map(function(o){return '<button type="button" class="chip" aria-pressed="false" data-k="'+f.k+'" data-v="'+esc(o)+'">'+esc(o)+'</button>'}).join('')+'</div></div>';
+  }).join('');
+}
+$('chipGroups').addEventListener('click',function(e){
+  var c=e.target.closest('.chip');if(!c)return;
+  var k=c.getAttribute('data-k'),v=c.getAttribute('data-v'),on=draft[k]===v;
+  draft[k]=on?undefined:v;
+  [].forEach.call(this.querySelectorAll('.chip[data-k="'+k+'"]'),function(b){b.setAttribute('aria-pressed',String(!on&&b===c))});
+  if(k==='tx')$('txNoteRow').hidden=!(draft.tx==='일부 미완료'||draft.tx==='미시행');
+});
+$('saveNoteBtn').addEventListener('click',function(){
+  var author=$('nAuthor').value.trim();
+  if(!author){toast('작성자 이름을 적어 주십시오');$('nAuthor').focus();return}
+  var t=new Date($('nTime').value).getTime();if(isNaN(t))t=Date.now();
+  var n={id:uid(),pid:cur.pid,t:t,author:author};
+  FIELDS.forEach(function(f){if(draft[f.k])n[f.k]=draft[f.k]});
+  var tx=$('nTxNote').value.trim(),memo=$('nMemo').value.trim();
+  if(tx&&!$('txNoteRow').hidden)n.txNote=tx;if(memo)n.memo=memo;
+  if(noteBits(n).length===0&&!n.memo&&!n.txNote){toast('항목을 하나 이상 고르시거나 특이사항을 적어 주십시오');return}
+  S.notes.push(n);save();localStorage.setItem(AUTHOR_KEY,author);
+  history.back();toast(shiftOf(t)+' '+hm(t)+' 기록을 저장했습니다');
+});
+
+/* 환자 추가 */
+function openAdd(){
+  ['aCage','aName','aBreed','aProblem'].forEach(function(id){$(id).value=''});
+  $('aVet').innerHTML=VETS.map(function(v){return '<option>'+v+'</option>'}).join('');
+  $('aDate').value=ymd(Date.now());
+}
+$('saveAddBtn').addEventListener('click',function(){
+  var cage=$('aCage').value.trim(),name=$('aName').value.trim();
+  if(!cage||!name){toast('케이지 번호와 환자 이름을 적어 주십시오');return}
+  S.patients.push({id:uid(),cage:cage,name:name,species:$('aSpecies').value,breed:$('aBreed').value.trim()||'품종 미기재',vet:$('aVet').value,admit:$('aDate').value||ymd(Date.now()),status:'주의 관찰',problem:$('aProblem').value.trim()||'담당 수의사가 적어 주십시오'});
+  save();history.back();toast(name+'(을)를 병동 보드에 올렸습니다');
+});
+
+/* 인수인계 정리 */
+var hv=latestHv();
+function hvKey(){return hv.date+'|'+hv.dir}
+function summarize(p,w){
+  var ns=notesOf(p.id).filter(function(n){return n.t>=w.start&&n.t<w.end});
+  var latest={},src={};
+  ns.forEach(function(n){FIELDS.forEach(function(f){if(n[f.k]){latest[f.k]=n[f.k];src[f.k]=n}})});
+  var special=[];
+  ns.forEach(function(n){
+    if(n.txNote)special.push({t:n.t,a:n.author,text:'못 한 처치: '+n.txNote,miss:true});
+    if(n.memo)special.push({t:n.t,a:n.author,text:n.memo});
+  });
+  var vomits=ns.filter(function(n){return n.vomit&&n.vomit!=='없음'});
+  return {notes:ns,latest:latest,src:src,special:special,vomits:vomits};
+}
+function windowLabel(w){return mdw(w.start)+' '+hm(w.start)+' ~ '+mdw(w.end)+' '+hm(w.end)}
+function renderHandover(){
+  var w=windowOf(hv);
+  [].forEach.call(document.querySelectorAll('.seg button'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-dir')===hv.dir))});
+  $('hDate').value=hv.date;syncFilters();
+  var list=filtered();
+  var html='<div class="sh-top"><div><div class="org">숲동물의료센터 입원 병동</div><h2>'+w.from+' → '+w.to+' 인수인계</h2></div>'+
+    '<div class="range">기록 범위 '+windowLabel(w)+'<br>입원 '+list.length+'마리'+(F.vet?' · 담당 '+esc(F.vet):'')+(F.status?' · '+esc(F.status):'')+'</div></div>';
+  if(!list.length)html+='<p class="empty">조건에 맞는 입원 환자가 없습니다.</p>';
+  list.forEach(function(p){
+    var s=summarize(p,w);
+    html+='<section class="hp"><div class="r1"><span class="cage">'+esc(p.cage)+'</span><span class="pname">'+esc(p.name)+'</span>'+
+      stTag(p.status)+'</div>'+'<p class="who">'+esc(speciesLine(p))+' · 담당 '+esc(p.vet)+' · '+dayN(p)+'일째</p>'+
+      '<div class="prob"><b>주요 문제</b>'+esc(p.problem)+'</div>';
+    if(!s.notes.length){html+='<p class="none">이 근무 시간에 적힌 기록이 없습니다.</p></section>';return}
+    html+='<dl>';
+    FIELDS.forEach(function(f){
+      if(f.k==='vomit')return;
+      var v=s.latest[f.k];if(!v)return;var n=s.src[f.k];
+      var miss=(f.k==='tx'&&v!=='예정 처치 완료');
+      html+='<dt>'+f.label+'</dt><dd>'+(miss?'<span class="miss">'+esc(v)+'</span>':esc(v))+' <span class="src">'+hm(n.t)+' '+esc(n.author)+'</span></dd>';
+    });
+    if(s.vomits.length){html+='<dt>구토</dt><dd>'+s.vomits.map(function(n){return esc(n.vomit)+' <span class="src">'+hm(n.t)+' '+esc(n.author)+'</span>'}).join(', ')+'</dd>'}
+    else if(s.latest.vomit){html+='<dt>구토</dt><dd>없음 <span class="src">'+hm(s.src.vomit.t)+' '+esc(s.src.vomit.author)+'</span></dd>'}
+    s.special.forEach(function(x,i){
+      html+='<dt>'+(i===0?'특이사항':'')+'</dt><dd'+(x.miss?' class="miss"':'')+'>'+hm(x.t)+' '+esc(x.text)+' <span class="src">'+esc(x.a)+'</span></dd>';
+    });
+    html+='</dl></section>';
+  });
+  var signs=S.signoffs.filter(function(x){return x.key===hvKey()});
+  html+='<div class="signoff"><h3>인계 확인</h3>'+
+    (signs.length?'<ul>'+signs.map(function(x){return '<li>'+esc(x.name)+' 확인했습니다<span class="t">'+mdw(x.t)+' '+hm(x.t)+'</span></li>'}).join('')+'</ul>'
+      :'<ul><li style="color:var(--ink-3)">아직 확인한 사람이 없습니다.</li></ul>')+
+    '<div class="signrow"><input type="text" id="signName" list="staffList" placeholder="인계받는 분 이름" autocomplete="off"><button class="btn pri" type="button" id="signBtn">확인했습니다</button></div>'+
+    '<div class="sign-blank">인계받은 사람 ____________________ &nbsp; 시각 ________</div></div>';
+  $('sheet').innerHTML=html;
+  $('copyPreview').textContent=buildText();
+}
+function buildText(){
+  var w=windowOf(hv),list=filtered(),L=[];
+  L.push('[숲 입원 인수인계] '+w.from+' → '+w.to);
+  L.push('기록 범위 '+windowLabel(w)+' / 입원 '+list.length+'마리'+(F.vet?' / 담당 '+F.vet:'')+(F.status?' / '+F.status:''));
+  list.forEach(function(p){
+    var s=summarize(p,w);
+    L.push('');
+    L.push('['+p.cage+'] '+p.name+' ('+p.species+', '+p.breed.split(' · ')[0]+') 담당 '+p.vet+' · '+dayN(p)+'일째 · '+p.status);
+    L.push('- 주요 문제: '+p.problem);
+    if(!s.notes.length){L.push('- 이 근무 시간 기록 없음');return}
+    var line=[];
+    ['appetite','stool','urine','activity'].forEach(function(k){if(s.latest[k]){var f=FIELDS.filter(function(x){return x.k===k})[0];line.push(f.label+' '+s.latest[k])}});
+    if(s.vomits.length)line.push('구토 '+s.vomits.map(function(n){return hm(n.t)+' '+n.vomit}).join(', '));
+    else if(s.latest.vomit)line.push('구토 없음');
+    if(line.length)L.push('- '+line.join(' / '));
+    if(s.latest.tx)L.push('- 처치: '+s.latest.tx);
+    s.special.forEach(function(x){L.push('- '+hm(x.t)+' '+x.text+' ('+x.a+')')});
+  });
+  var signs=S.signoffs.filter(function(x){return x.key===hvKey()});
+  if(signs.length){L.push('');L.push('인계 확인: '+signs.map(function(x){return x.name+' '+hm(x.t)}).join(', '))}
+  return L.join('\n');
+}
+document.querySelector('.seg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;hv.dir=b.getAttribute('data-dir');renderHandover()});
+$('hDate').addEventListener('change',function(){if(this.value){hv.date=this.value;renderHandover()}});
+$('hLatest').addEventListener('click',function(){hv=latestHv();renderHandover();toast('방금 끝난 근무로 맞췄습니다')});
+$('sheet').addEventListener('click',function(e){
+  if(!e.target.closest('#signBtn'))return;
+  var nm=$('signName').value.trim();if(!nm){toast('인계받는 분 이름을 적어 주십시오');$('signName').focus();return}
+  S.signoffs.push({key:hvKey(),name:nm,t:Date.now()});save();renderHandover();toast(nm+' 님 확인을 남겼습니다');
+});
+function copyText(txt){
+  if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(txt)}
+  return new Promise(function(res,rej){var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy')?res():rej()}catch(err){rej(err)}document.body.removeChild(ta)});
+}
+$('copyBtn').addEventListener('click',function(){copyText(buildText()).then(function(){toast('복사했습니다. 단톡방에 붙여 넣어 주십시오')},function(){toast('복사하지 못했습니다. 아래 미리 보기에서 직접 복사해 주십시오');document.querySelector('.copyprev').open=true})});
+$('printBtn').addEventListener('click',function(){window.print()});
+
+/* 시작 */
+function tick(){var d=new Date();$('clock').innerHTML=mdw(d.getTime())+' '+hm(d.getTime())+'<br>지금 '+shiftOf(d.getTime())+' 근무'}
+load();
+$('staffList').innerHTML=TECHS.concat(VETS).map(function(n){return '<option value="'+n+'">'}).join('');
+syncFilters();tick();setInterval(tick,30e3);
+history.replaceState({app:1,base:1},'');
+history.pushState({app:1,view:'board'},'');
+show({v:'board'});
+if(location.hash==='#handover')go({v:'handover'});
+else if(/^#p=/.test(location.hash))go({v:'patient',pid:location.hash.slice(3)});
+})();
+</script>
+</body>
+</html>

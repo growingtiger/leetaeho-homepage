@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' ;">
+<meta name="color-scheme" content="light dark">
+<title>리퍼 회신서 · 백운범 원장님을 위한 시제품</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f1f0ea; --sheet:#fcfbf7; --sunk:#e6e5dc; --ink:#1a1f1b; --ink-2:#3c443e; --ink-3:#636b65;
+  --rule:#d3d3c8; --acc:#2f5d46; --acc-ink:#f4f8f5; --acc-wash:#dde8df; --warn:#8f2c1d; --warn-wash:#f3ddd7;
+  --font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#111513; --sheet:#181d1a; --sunk:#0c0f0d; --ink:#e7ebe7; --ink-2:#bcc5bf; --ink-3:#8d9790;
+    --rule:#2c3430; --acc:#8fc4a6; --acc-ink:#0f1a14; --acc-wash:#1e2f26; --warn:#e79a88; --warn-wash:#3a1f19;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6;-webkit-text-size-adjust:100%}
+.num,time,td.n{font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--acc)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--rule);padding:12px 16px 10px}
+.top-in{max-width:1180px;margin:0 auto;display:flex;align-items:flex-end;gap:12px}
+.top .org{font-size:13px;color:var(--ink-3);letter-spacing:.02em}
+.top h1{font-size:20px;font-weight:700;margin:0;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .grow{flex:1;min-width:0}
+.top .back{display:none}
+body:not([data-view="list"]) .top .back{display:inline-flex}
+
+.wrap{max-width:1180px;margin:0 auto;padding:14px 16px 80px}
+.notice{font-size:13px;color:var(--ink-3);border:1px solid var(--rule);border-radius:6px;padding:8px 12px;margin:0 0 14px;background:var(--sheet)}
+.notice b{font-weight:500;color:var(--ink-2)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:7px 14px;border-radius:6px;border:1px solid var(--rule);background:transparent;cursor:pointer;font-size:14px;color:var(--ink);white-space:nowrap}
+.btn:hover{border-color:var(--ink-3)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:500}
+.btn.pri:hover{filter:brightness(1.07)}
+.btn.sm{min-height:32px;padding:4px 10px;font-size:13px}
+.btn.quiet{border-color:transparent;color:var(--ink-3)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;filter:none}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+
+/* views */
+.view{display:none}
+body[data-view="list"] #v-list{display:block}
+body[data-view="case"] #v-case,body[data-view="preview"] #v-case{display:block}
+body[data-view="book"] #v-book{display:block}
+
+/* dashboard strip */
+.strip{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);border-radius:6px;background:var(--sheet);margin-bottom:16px}
+.strip div{padding:10px 12px;border-left:1px solid var(--rule)}
+.strip div:first-child{border-left:0}
+.strip .k{font-size:12px;color:var(--ink-3);display:block;line-height:1.4}
+.strip .v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.3}
+.strip .u{font-size:13px;font-weight:400;color:var(--ink-3);margin-left:2px}
+
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.bar .grow{flex:1}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:6px 11px;font-size:13px;cursor:pointer;color:var(--ink-2);border-left:1px solid var(--rule)}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.search{flex:1;min-width:160px;height:38px;padding:0 10px;border:1px solid var(--rule);border-radius:6px;background:var(--sheet)}
+
+.cases{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.cases li{border-bottom:1px solid var(--rule)}
+.cases button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;padding:12px 4px;cursor:pointer}
+.cases button:hover{background:var(--sunk)}
+.cases button:focus-visible{outline:2px solid var(--acc)}
+.cases .pt{font-weight:500}
+.cases .pt small{font-weight:400;color:var(--ink-3);font-size:13px;margin-left:6px}
+.cases .from{grid-column:1;font-size:13px;color:var(--ink-2)}
+.cases .why{grid-column:1/-1;font-size:13px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cases .meta{grid-row:1/3;grid-column:2;text-align:right;font-size:12px;color:var(--ink-3)}
+.empty-list{padding:28px 4px;color:var(--ink-3);font-size:14px}
+
+.st{display:inline-block;font-size:12px;line-height:1;padding:5px 7px;border-radius:4px;border:1px solid var(--rule);color:var(--ink-2);margin-bottom:4px;white-space:nowrap}
+.st.s0{border-color:var(--warn);color:var(--warn)}
+.st.s1{border-style:dashed;border-color:var(--ink-3)}
+.st.s2{background:var(--acc-wash);border-color:var(--acc-wash);color:var(--ink)}
+
+.foot{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--ink-3)}
+
+/* case view */
+.case-grid{display:block}
+.col-letter{display:none}
+body[data-view="preview"] .col-form{display:none}
+body[data-view="preview"] .col-letter{display:block}
+@media (min-width:1000px){
+  .case-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:start}
+  .col-letter{display:block;position:sticky;top:78px;max-height:calc(100vh - 92px);overflow:auto}
+  body[data-view="preview"] .col-form{display:block}
+  .only-narrow{display:none!important}
+}
+.rule-note{font-size:13px;color:var(--ink-2);border-left:3px solid var(--acc);padding:4px 0 4px 10px;margin:0 0 16px}
+.sec{border-top:1px solid var(--rule);padding:14px 0 6px}
+.sec h2{font-size:14px;font-weight:700;margin:0 0 10px;color:var(--ink-2)}
+.f{display:block;margin-bottom:12px}
+.f>span{display:block;font-size:13px;color:var(--ink-2);margin-bottom:4px}
+.f>span em{font-style:normal;color:var(--ink-3);font-size:12px;margin-left:4px}
+.f input,.f select,.f textarea{width:100%;border:1px solid var(--rule);border-radius:6px;background:var(--sheet);padding:8px 10px;min-height:40px}
+.f textarea{resize:vertical;min-height:76px;line-height:1.55}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 10px}
+@media (max-width:420px){.row3{grid-template-columns:1fr 1fr}}
+.tests{border:1px solid var(--rule);border-radius:6px;background:var(--sheet)}
+.trow{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr) auto;gap:6px;padding:8px;border-top:1px solid var(--rule);align-items:start}
+.trow:first-child{border-top:0}
+.trow input,.trow textarea{width:100%;border:1px solid var(--rule);border-radius:6px;background:var(--bg);padding:6px 8px;min-height:36px;font-size:14px}
+.trow textarea{resize:vertical;min-height:36px}
+.thead{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr) auto;gap:6px;padding:6px 8px 0;font-size:12px;color:var(--ink-3)}
+.thead span:last-child{width:52px}
+@media (max-width:520px){
+  .trow{grid-template-columns:1fr auto}
+  .trow textarea{grid-column:1/-1;grid-row:2}
+  .thead{display:none}
+}
+.status-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.status-row .now{font-size:13px;color:var(--ink-3);margin-right:4px}
+
+/* letter */
+.paper-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.paper-tools .grow{flex:1}
+.paper{background:#fffefa;color:#1b1d1b;border:1px solid var(--rule);border-radius:2px;padding:28px 26px 32px;font-size:13.5px;line-height:1.7}
+@media (prefers-color-scheme: dark){.paper{border-color:#000}}
+.lh{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #2f5d46;padding-bottom:8px}
+.lh .nm{font-size:19px;font-weight:700;letter-spacing:.04em;color:#1b1d1b}
+.lh .ad{font-size:11px;color:#555b56;text-align:right;line-height:1.5}
+.paper h3{font-size:18px;text-align:center;margin:20px 0 14px;letter-spacing:.3em;font-weight:700}
+.meta-t{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:12.5px}
+.meta-t th,.meta-t td{border:1px solid #b9bab0;padding:5px 8px;text-align:left;vertical-align:top}
+.meta-t th{width:82px;background:#eeede5;font-weight:500;white-space:nowrap}
+.to{font-size:15px;font-weight:700;margin:0 0 10px}
+.paper p{margin:0 0 10px}
+.paper .item{margin:14px 0 0}
+.paper .item h4{font-size:13.5px;margin:0 0 4px;font-weight:700}
+.paper .item .body{white-space:pre-wrap;padding-left:14px}
+.paper .tt{width:calc(100% - 14px);margin-left:14px;border-collapse:collapse;font-size:12.5px}
+.paper .tt th,.paper .tt td{border-top:1px solid #c9cac0;border-bottom:1px solid #c9cac0;padding:4px 6px;text-align:left;vertical-align:top}
+.paper .tt th{font-weight:500;color:#444a45;background:#f2f1ea}
+.paper .tt td:first-child{width:34%}
+.paper .ph{color:#9a6b5f;font-style:normal;font-size:12.5px}
+.paper .close{margin-top:20px}
+.sign{margin-top:22px;text-align:right;line-height:1.8}
+.sign .h{font-size:15px;font-weight:700}
+.paper .fine{margin-top:22px;border-top:1px solid #c9cac0;padding-top:6px;font-size:10.5px;color:#6a6f6a}
+
+.check{border:1px solid var(--rule);border-radius:6px;background:var(--sheet);padding:10px 12px;margin:12px 0}
+.check h2{font-size:14px;margin:0 0 6px}
+.check label{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;padding:3px 0;cursor:pointer}
+.check input{margin-top:4px;width:16px;height:16px;accent-color:var(--acc)}
+.check .alert{margin:8px 0 0;font-size:13px;color:var(--warn);background:var(--warn-wash);padding:6px 8px;border-radius:4px}
+.check .hint{font-size:12.5px;color:var(--ink-3);margin:6px 0 0}
+
+.sms{border:1px solid var(--rule);border-radius:6px;background:var(--sheet);padding:10px 12px;margin:12px 0}
+.sms h2{font-size:14px;margin:0 0 6px}
+.sms pre{white-space:pre-wrap;font-family:var(--font);font-size:13.5px;margin:0 0 8px;background:var(--bg);border-radius:4px;padding:8px 10px;color:var(--ink-2)}
+.sms .cnt{font-size:12px;color:var(--ink-3)}
+
+/* address book */
+.book{list-style:none;padding:0;margin:0;border-top:1px solid var(--rule)}
+.book li{border-bottom:1px solid var(--rule);padding:12px 2px}
+.book .hn{font-weight:500}
+.book .hn small{font-weight:400;font-size:13px;color:var(--ink-3);margin-left:6px}
+.book dl{display:grid;grid-template-columns:auto 1fr;gap:0 12px;margin:6px 0 0;font-size:13.5px}
+.book dt{color:var(--ink-3)}
+.book dd{margin:0;font-variant-numeric:tabular-nums;word-break:break-all}
+.book .acts{margin-top:8px;display:flex;gap:6px}
+.book form{margin-top:8px}
+@media (min-width:760px){.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:50}
+.toast.on{opacity:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@page{size:A4;margin:16mm 16mm 18mm}
+@media print{
+  html,body{background:#fff!important}
+  .top,.notice,#v-list,#v-book,.col-form,.paper-tools,.check,.sms,.toast{display:none!important}
+  .wrap{max-width:none;margin:0;padding:0}
+  #v-case{display:block!important}
+  .case-grid{display:block!important}
+  .col-letter{display:block!important;position:static!important;max-height:none!important;overflow:visible!important}
+  #letter{border:0;padding:0;background:#fff;color:#000;font-size:10.5pt}
+  .paper .ph,.paper .noprint{display:none!important}
+  .paper .item{break-inside:avoid}
+}
+</style>
+</head>
+<body data-view="list">
+
+<header class="top">
+  <div class="top-in">
+    <button class="btn sm back" type="button" id="backBtn" aria-label="이전 화면으로 돌아가기">이전</button>
+    <div class="grow">
+      <div class="org">숲동물의료센터</div>
+      <h1 id="pageTitle">1차 병원 리퍼 회신서</h1>
+    </div>
+    <button class="btn sm" type="button" id="bookBtn">주소록</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="notice"><b>교육용 예시 화면입니다. 진료 판단에 쓰는 프로그램이 아니며, 판매하지 않습니다.</b> 병원·수의사·환자·보호자 이름과 연락처는 모두 가상입니다. 적으신 내용은 이 기기의 브라우저에만 저장됩니다.</p>
+
+  <!-- 목록 -->
+  <section class="view" id="v-list" aria-label="의뢰 목록">
+    <div class="strip" aria-label="의뢰 현황">
+      <div><span class="k">이번 달 의뢰</span><span class="v" id="dMonth">0</span><span class="u">건</span></div>
+      <div><span class="k">회신 대기</span><span class="v" id="dWait">0</span><span class="u">건</span></div>
+      <div><span class="k">회신까지 평균</span><span class="v" id="dAvg">-</span><span class="u">일</span></div>
+    </div>
+    <div class="bar">
+      <div class="seg" role="group" aria-label="상태로 거르기" id="filt">
+        <button type="button" data-f="all" aria-pressed="true">전체</button>
+        <button type="button" data-f="0" aria-pressed="false">접수</button>
+        <button type="button" data-f="1" aria-pressed="false">작성 중</button>
+        <button type="button" data-f="2" aria-pressed="false">회신 완료</button>
+      </div>
+      <span class="grow"></span>
+      <button class="btn pri" type="button" id="newBtn">새 의뢰 접수</button>
+    </div>
+    <div class="bar"><label class="sr" for="q">환자·병원 찾기</label><input class="search" id="q" type="search" placeholder="환자 이름, 병원, 의뢰 수의사로 찾기"></div>
+    <ul class="cases" id="caseList"></ul>
+    <div class="foot">
+      <span>평균 일수는 회신 완료 건의 의뢰일부터 회신일까지 세었습니다.</span>
+      <span class="grow" style="flex:1"></span>
+      <button class="btn sm quiet" type="button" id="resetBtn">예시로 되돌리기</button>
+    </div>
+  </section>
+
+  <!-- 케이스 -->
+  <section class="view" id="v-case" aria-label="회신서 작성">
+    <div class="case-grid">
+      <div class="col-form" id="form"></div>
+      <div class="col-letter">
+        <div class="paper-tools">
+          <span class="grow" style="font-size:13px;color:var(--ink-3)">회신서 미리보기 · A4</span>
+          <button class="btn sm only-narrow" type="button" onclick="history.back()">입력 화면으로</button>
+          <button class="btn pri sm" type="button" id="printBtn">인쇄하기</button>
+        </div>
+        <div class="check" id="check"></div>
+        <article class="paper" id="letter" aria-label="회신서"></article>
+        <div class="sms" id="sms"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 주소록 -->
+  <section class="view" id="v-book" aria-label="의뢰 병원 주소록">
+    <div class="bar"><span class="grow" style="font-size:13px;color:var(--ink-3)">회신서를 보낼 곳을 모아 둡니다. 팩스 번호와 이메일은 모두 가상입니다.</span><button class="btn pri sm" type="button" id="addHosp">병원 추가</button></div>
+    <div id="bookBody"></div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var KEY='sup-referral-v1';
+var STATUS=['접수','회신 작성 중','회신 완료'];
+var CHECKS=[
+  '보호자 연락처·주소가 회신서에 들어가지 않았습니다.',
+  '보호자 이름은 성만 적었습니다.',
+  '받는 병원과 원장님 성함이 의뢰서와 같습니다.',
+  '다른 환자의 내용이 섞이지 않았습니다.'
+];
+
+function pad(n){return (n<10?'0':'')+n}
+function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function today(){return iso(new Date())}
+function addDays(n){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return iso(d)}
+function parse(s){if(!s)return null;var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2],12)}
+function kdate(s){var d=parse(s);return d?d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일':''}
+function sdate(s){var d=parse(s);return d?(d.getMonth()+1)+'. '+d.getDate()+'.':''}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function uid(){return Math.random().toString(36).slice(2,9)}
+
+function seed(){
+  var H=[
+    {id:'h1',name:'가상 햇살동물병원',vet:'김하늘',area:'대전 유성구',tel:'042-000-0101',fax:'042-000-0102',email:'haetsal@example.com'},
+    {id:'h2',name:'가상 들꽃동물병원',vet:'이도윤',area:'대전 서구',tel:'042-000-0201',fax:'042-000-0202',email:'deulkkot@example.com'},
+    {id:'h3',name:'가상 한밭동물병원',vet:'박서준',area:'대전 중구',tel:'042-000-0301',fax:'042-000-0302',email:'hanbat@example.com'},
+    {id:'h4',name:'가상 갑천동물병원',vet:'최유나',area:'대전 유성구',tel:'042-000-0401',fax:'',email:'gapcheon@example.com'},
+    {id:'h5',name:'가상 노은동물병원',vet:'정민재',area:'대전 유성구',tel:'042-000-0501',fax:'042-000-0502',email:''}
+  ];
+  var C=[
+    {id:'c1',hosp:'h1',refVet:'김하늘',pet:'콩이',species:'개',breed:'말티즈',age:'3세',sex:'암컷(중성화)',owner:'김○○',
+     refDate:addDays(-12),visitDate:addDays(-11),replyDate:addDays(-8),status:2,
+     reason:'좌측 뒷다리 간헐적 파행으로 슬개골 탈구 수술 상담을 의뢰하셨습니다.',
+     findings:'보행 시 좌측 뒷다리를 간헐적으로 들고 걷습니다. 촉진에서 좌측 슬개골이 내측으로 탈구되어 있으며, 손으로 정복되지만 놓으면 다시 탈구됩니다. 우측은 손으로 밀면 탈구되었다가 스스로 제자리로 돌아옵니다. 전방 견인 검사에서 불안정성은 확인되지 않았습니다.',
+     tests:[
+       {n:'뒷다리 방사선(정면·측면)',r:'좌측 슬개골의 내측 변위가 보입니다. 골관절염 변화는 경미합니다.'},
+       {n:'혈액 검사(CBC·생화학)',r:'마취 전 검사에서 특이 소견은 없었습니다.'},
+       {n:'흉부 방사선',r:'마취 전 검사에서 특이 소견은 없었습니다.'}
+     ],
+     diagnosis:'좌측 내측 슬개골 탈구(Grade 3)\n우측 내측 슬개골 탈구(Grade 1)',
+     treatment:'내원 다음 날 좌측 슬개골 탈구 교정 수술을 하였습니다. 활차구 성형술(wedge recession), 경골조면 전위술(핀 고정), 외측 관절낭 봉합을 함께 하였습니다. 수술 후 방사선에서 슬개골이 활차구 안에 있고 핀 위치가 적절함을 확인하였습니다.',
+     progress:'수술 다음 날부터 발끝을 디디기 시작하였고, 퇴원 때는 체중을 일부 실어 걷습니다. 수술 부위 부종은 경미합니다. 수술 후 2일째 퇴원하였습니다.',
+     requests:'수술 후 10~14일에 실밥 제거를 부탁드립니다.\n방사선 재검에서 뼈가 붙은 것을 확인할 때까지(6~8주) 줄을 묶고 짧게만 산책하고, 계단·소파 오르내리기를 막도록 보호자께 안내하였습니다.\n소염진통제와 위장 보호제를 7일분 처방하였습니다. 이후 통증 관리는 원장님께서 판단해 주십시오.\n수술 후 6~8주에 방사선 재검을 위해 저희 센터로 한 번 보내 주시면 감사하겠습니다.',
+     myVet:'한지우',myDept:'외과',myContact:'외과 042-000-0000(내선 2)',checks:[true,true,true,true]},
+    {id:'c2',hosp:'h2',refVet:'이도윤',pet:'보리',species:'고양이',breed:'코리안 숏헤어',age:'5세',sex:'수컷(중성화)',owner:'박○○',
+     refDate:addDays(-3),visitDate:addDays(-3),replyDate:'',status:1,
+     reason:'하루 전부터 소변을 보지 못하고 화장실을 자주 드나든다는 주소로, 요도폐색 의심 하에 야간에 응급 의뢰하셨습니다.',
+     findings:'방광이 크고 단단하게 촉진되며 누르면 통증 반응을 보입니다. 경도 탈수 상태이며 기력이 떨어져 있습니다. 음경 끝에 육안으로 보이는 마개는 없었습니다.',
+     tests:[
+       {n:'혈액 생화학·전해질',r:'BUN, 크레아티닌, 칼륨이 상승해 있었습니다. 카테터 유치와 수액 처치 후 24시간 재검에서 세 항목 모두 낮아졌습니다.'},
+       {n:'심전도',r:'내원 시 서맥이나 부정맥은 관찰되지 않았습니다.'},
+       {n:'복부 방사선',r:'방광이 팽창되어 있으며, 방광과 요도에 방사선 비투과성 결석은 보이지 않았습니다.'},
+       {n:'요검사(방광천자)',r:'혈뇨가 있고 침사에서 스트루바이트 결정이 관찰되었습니다. 요 배양 결과는 기다리고 있습니다.'}
+     ],
+     diagnosis:'',
+     treatment:'진정 후 요도 카테터를 유치하고 방광을 세척하였습니다. 수액 처치와 진통제 투여를 하고 있습니다. 카테터는 3일간 유지할 예정입니다.',
+     progress:'',requests:'',
+     myVet:'오태민',myDept:'응급의학과',myContact:'응급센터 042-000-0000(24시간)',checks:[false,false,false,false]},
+    {id:'c3',hosp:'h3',refVet:'박서준',pet:'두부',species:'개',breed:'웰시 코기',age:'1세',sex:'수컷',owner:'이○○',
+     refDate:addDays(-20),visitDate:addDays(-20),replyDate:addDays(-19),status:2,
+     reason:'양말을 삼키는 것을 보호자가 보셨고 이후 구토가 2회 있어, 내시경 제거를 의뢰하셨습니다.',
+     findings:'기력과 식욕은 유지되고 있습니다. 복부 촉진에서 뚜렷한 통증은 없습니다. 삼킨 지 약 4시간 뒤 내원하였습니다. 보호자께서는 1짝으로 기억하시나 확실하지 않다고 하셨습니다.',
+     tests:[
+       {n:'복부 방사선',r:'위 안에 연부조직 음영의 이물이 의심됩니다. 장 폐색을 시사하는 장관 확장은 보이지 않았습니다.'},
+       {n:'혈액 검사',r:'마취 전 검사에서 특이 소견은 없었습니다.'}
+     ],
+     diagnosis:'위 내 이물(양말)',
+     treatment:'전신마취 후 위 내시경으로 양말 1짝을 꺼냈습니다. 위 안에 남은 이물이 없음을 내시경으로 확인하였습니다. 위 점막에 경미한 발적이 있었으나 천공이나 깊은 손상은 없었습니다.',
+     progress:'마취 회복이 순조로웠고, 처치 6시간 뒤 물을 마셔도 구토가 없어 당일 저녁 퇴원하였습니다.',
+     requests:'다음 날부터 소량씩 부드러운 음식으로 시작하도록 안내하였습니다.\n삼킨 개수가 확실하지 않으므로, 3~5일 안에 구토·식욕 저하·복통이 보이면 장 이물 여부를 다시 확인해 주시면 감사하겠습니다.\n위장 보호제를 5일분 처방하였습니다.',
+     myVet:'서다인',myDept:'내과',myContact:'내과 042-000-0000(내선 3)',checks:[true,true,true,true]},
+    {id:'c4',hosp:'h4',refVet:'최유나',pet:'탄이',species:'개',breed:'래브라도 리트리버',age:'7세',sex:'수컷(중성화)',owner:'최○○',
+     refDate:addDays(-30),visitDate:addDays(-28),replyDate:addDays(-24),status:2,
+     reason:'우측 뒷다리 급성 파행으로 전십자인대 파열 의심 하에 수술을 의뢰하셨습니다.',
+     findings:'우측 뒷다리에 체중을 거의 싣지 않습니다. 전방 견인 검사와 경골 압박 검사가 모두 양성이며 관절 삼출이 촉진됩니다.',
+     tests:[
+       {n:'슬관절 방사선',r:'관절 삼출 소견과 초기 골극이 보입니다. 수술 계획을 위해 경골 고평부 각도를 측정하였습니다.'},
+       {n:'혈액 검사·흉부 방사선',r:'마취 전 검사에서 특이 소견은 없었습니다.'}
+     ],
+     diagnosis:'우측 전십자인대 완전 파열\n우측 내측 반월판 손상',
+     treatment:'경골 고평부 수평 절골술(TPLO)을 하였습니다. 관절을 열어 확인한 내측 반월판 후각 손상 부위는 부분 절제하였습니다.',
+     progress:'수술 다음 날부터 발을 디디며, 수술 후 2일째 퇴원하였습니다. 퇴원 때 수술 부위 상태는 양호합니다.',
+     requests:'수술 후 2주에 실밥 제거를 부탁드립니다.\n8주간은 줄을 묶은 짧은 산책만 하고 뛰기·점프를 막도록 안내하였습니다.\n수술 후 8주에 뼈가 붙었는지 보는 방사선 재검은 저희 센터에서 하겠습니다. 예약은 보호자께 안내하였습니다.\n체중 관리가 반대쪽 무릎에도 도움이 되므로 귀원에서도 함께 살펴 주시면 감사하겠습니다.',
+     myVet:'한지우',myDept:'외과',myContact:'외과 042-000-0000(내선 2)',checks:[true,true,true,true]},
+    {id:'c5',hosp:'h5',refVet:'정민재',pet:'솜이',species:'개',breed:'비숑 프리제',age:'9세',sex:'암컷(중성화)',owner:'정○○',
+     refDate:addDays(-1),visitDate:'',replyDate:'',status:0,
+     reason:'건강검진 복부 초음파에서 담낭 안 슬러지 양상이 보여 정밀 검사를 의뢰하셨습니다. 임상 증상은 없다고 하셨습니다.',
+     findings:'',tests:[{n:'',r:''}],diagnosis:'',treatment:'',progress:'',requests:'',
+     myVet:'서다인',myDept:'내과',myContact:'내과 042-000-0000(내선 3)',checks:[false,false,false,false]},
+    {id:'c6',hosp:'h1',refVet:'김하늘',pet:'까미',species:'고양이',breed:'코리안 숏헤어',age:'14세',sex:'암컷(중성화)',owner:'한○○',
+     refDate:addDays(0),visitDate:'',replyDate:'',status:0,
+     reason:'2개월 사이 체중이 줄고 가끔 구토한다는 주소로 정밀 검사를 의뢰하셨습니다.',
+     findings:'',tests:[{n:'',r:''}],diagnosis:'',treatment:'',progress:'',requests:'',
+     myVet:'',myDept:'',myContact:'',checks:[false,false,false,false]}
+  ];
+  return {hosp:H,cases:C};
+}
+
+var S;
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}if(!S||!S.cases||!S.hosp){S=seed();save()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function hosp(id){for(var i=0;i<S.hosp.length;i++)if(S.hosp[i].id===id)return S.hosp[i];return null}
+function getCase(id){for(var i=0;i<S.cases.length;i++)if(S.cases[i].id===id)return S.cases[i];return null}
+
+var $=function(id){return document.getElementById(id)};
+var toastT;
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},2200)}
+
+/* ---------- 목록 ---------- */
+var filter='all';
+function dash(){
+  var now=new Date(),m=now.getMonth(),y=now.getFullYear(),month=0,wait=0,sum=0,n=0;
+  S.cases.forEach(function(c){
+    var d=parse(c.refDate);
+    if(d&&d.getMonth()===m&&d.getFullYear()===y)month++;
+    if(c.status!==2)wait++;
+    if(c.status===2&&c.replyDate&&c.refDate){sum+=Math.round((parse(c.replyDate)-parse(c.refDate))/864e5);n++}
+  });
+  $('dMonth').textContent=month;$('dWait').textContent=wait;
+  $('dAvg').textContent=n?(Math.round(sum/n*10)/10).toFixed(1):'-';
+}
+function renderList(){
+  dash();
+  var q=$('q').value.trim().toLowerCase();
+  var list=S.cases.slice().sort(function(a,b){return a.status===b.status?(b.refDate>a.refDate?1:-1):(a.status-b.status)});
+  var html='';
+  list.forEach(function(c){
+    if(filter!=='all'&&String(c.status)!==filter)return;
+    var h=hosp(c.hosp)||{name:'(병원 미지정)'};
+    var hay=(c.pet+' '+h.name+' '+c.refVet+' '+c.breed).toLowerCase();
+    if(q&&hay.indexOf(q)<0)return;
+    html+='<li><button type="button" data-id="'+c.id+'">'+
+      '<span class="pt">'+esc(c.pet||'(이름 없음)')+'<small>'+esc([c.species,c.breed,c.age].filter(Boolean).join(' · '))+'</small></span>'+
+      '<span class="meta"><span class="st s'+c.status+'">'+STATUS[c.status]+'</span><br><time>의뢰 '+sdate(c.refDate)+'</time></span>'+
+      '<span class="from">'+esc(h.name)+' · '+esc(c.refVet)+' 원장님</span>'+
+      '<span class="why">'+esc(c.reason||'의뢰 사유를 아직 적지 않으셨습니다.')+'</span>'+
+      '</button></li>';
+  });
+  $('caseList').innerHTML=html||'<li class="empty-list">조건에 맞는 의뢰가 없습니다.</li>';
+}
+
+/* ---------- 케이스 폼 ---------- */
+var cur=null;
+function opt(sel,v){return sel===v?' selected':''}
+function field(key,label,hint,rows){
+  return '<label class="f"><span>'+label+(hint?'<em>'+hint+'</em>':'')+'</span><textarea data-k="'+key+'" rows="'+(rows||3)+'">'+esc(cur[key])+'</textarea></label>';
+}
+function input(key,label,type,ph){
+  return '<label class="f"><span>'+label+'</span><input data-k="'+key+'" type="'+(type||'text')+'" value="'+esc(cur[key])+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+'></label>';
+}
+function renderForm(){
+  var c=cur;
+  var hs=S.hosp.map(function(h){return '<option value="'+h.id+'"'+opt(c.hosp,h.id)+'>'+esc(h.name)+'</option>'}).join('');
+  var tests=(c.tests.length?c.tests:[{n:'',r:''}]).map(function(t,i){
+    return '<div class="trow"><input data-t="n" data-i="'+i+'" value="'+esc(t.n)+'" placeholder="검사 이름" aria-label="검사 이름 '+(i+1)+'">'+
+      '<textarea data-t="r" data-i="'+i+'" rows="2" placeholder="결과·소견" aria-label="검사 결과 '+(i+1)+'">'+esc(t.r)+'</textarea>'+
+      '<button class="btn sm quiet" type="button" data-del="'+i+'" aria-label="'+(i+1)+'번째 검사 줄 지우기">지우기</button></div>';
+  }).join('');
+  var st='';
+  if(c.status!==1)st+='<button class="btn sm" type="button" data-st="1">작성 중으로 표시</button>';
+  if(c.status!==2)st+='<button class="btn pri sm" type="button" data-st="2">회신 완료로 표시</button>';
+  if(c.status!==0)st+='<button class="btn sm quiet" type="button" data-st="0">접수로 되돌리기</button>';
+  $('form').innerHTML=
+    '<p class="rule-note">진단과 소견은 담당 수의사가 직접 적습니다. 프로그램은 적은 내용을 회신 양식으로 정리합니다.</p>'+
+    '<div class="status-row"><span class="now">현재 상태</span><span class="st s'+c.status+'">'+STATUS[c.status]+'</span>'+st+'</div>'+
+    '<div class="sec"><h2>의뢰 정보</h2>'+
+      '<div class="row2"><label class="f"><span>의뢰 병원</span><select data-k="hosp">'+hs+'</select></label>'+input('refVet','의뢰 수의사')+'</div>'+
+      '<div class="row3">'+input('refDate','의뢰일','date')+input('visitDate','내원일','date')+input('replyDate','회신일','date')+'</div>'+
+    '</div>'+
+    '<div class="sec"><h2>환자</h2>'+
+      '<div class="row3">'+input('pet','이름')+input('species','종','text','개, 고양이')+input('breed','품종')+'</div>'+
+      '<div class="row3">'+input('age','나이')+input('sex','성별')+input('owner','보호자(성만)','text','예: 김○○')+'</div>'+
+    '</div>'+
+    '<div class="sec"><h2>진료 내용</h2>'+
+      field('reason','의뢰 사유','',2)+
+      field('findings','내원 시 주요 소견','',3)+
+      '<div class="f"><span>시행 검사와 결과<em>한 줄에 검사 하나씩 적어 주십시오.</em></span>'+
+        '<div class="tests"><div class="thead"><span>검사</span><span>결과·소견</span><span></span></div>'+tests+'</div>'+
+        '<div style="margin-top:6px"><button class="btn sm" type="button" id="addTest">검사 줄 추가</button></div></div>'+
+      field('diagnosis','진단명','담당 수의사가 직접 적어 주십시오.',2)+
+      field('treatment','처치·수술 내용','',3)+
+      field('progress','현재 상태와 경과','',3)+
+      field('requests','1차 병원에 부탁드릴 사항','재진·약·재검 일정. 한 줄에 하나씩 적으면 번호가 붙습니다.',4)+
+    '</div>'+
+    '<div class="sec"><h2>담당 수의사</h2>'+
+      '<div class="row2">'+input('myVet','이름')+input('myDept','진료과')+'</div>'+
+      input('myContact','연락처','text','센터 대표번호나 진료과 직통')+
+    '</div>'+
+    '<div class="only-narrow" style="display:flex;gap:8px;margin-top:8px"><button class="btn pri" type="button" id="toPreview" style="flex:1">회신서 보기 · 인쇄</button></div>';
+  setTimeout(growAll,0);
+}
+
+/* ---------- 회신서 ---------- */
+function ph(t){return '<span class="ph">'+t+'</span>'}
+function block(n,title,body){
+  return '<div class="item"><h4>'+n+'. '+title+'</h4><div class="body">'+body+'</div></div>';
+}
+function txt(v){return v&&v.trim()?esc(v.trim()):ph('아직 적지 않으셨습니다.')}
+function reqList(v){
+  var lines=(v||'').split('\n').map(function(s){return s.trim()}).filter(Boolean);
+  if(!lines.length)return ph('아직 적지 않으셨습니다.');
+  if(lines.length===1)return esc(lines[0]);
+  return lines.map(function(s,i){return '('+(i+1)+') '+esc(s)}).join('\n');
+}
+function renderLetter(){
+  var c=cur,h=hosp(c.hosp)||{name:'○○동물병원'};
+  var pt=[c.species,c.breed].filter(Boolean).join(' · ');
+  var tests=c.tests.filter(function(t){return (t.n||'').trim()||(t.r||'').trim()});
+  var tHtml=tests.length?'<table class="tt"><thead><tr><th>검사</th><th>결과·소견</th></tr></thead><tbody>'+
+    tests.map(function(t){return '<tr><td>'+esc(t.n)+'</td><td style="white-space:pre-wrap">'+esc(t.r)+'</td></tr>'}).join('')+'</tbody></table>':ph('아직 적지 않으셨습니다.');
+  var nm=c.pet||'환자';
+  var sent=c.replyDate||today();
+  $('letter').innerHTML=
+    '<div class="lh"><div class="nm">숲동물의료센터</div><div class="ad">대전광역시 유성구 · 24시간 진료<br>대표 042-000-0000 (가상)</div></div>'+
+    '<h3>진료 의뢰 회신서</h3>'+
+    '<table class="meta-t"><tbody>'+
+      '<tr><th>받는 곳</th><td>'+esc(h.name)+(h.fax?' · 팩스 '+esc(h.fax):'')+(h.email?' · '+esc(h.email):'')+'</td></tr>'+
+      '<tr><th>환자</th><td>'+esc(nm)+(pt?' ('+esc(pt)+')':'')+(c.age?' · '+esc(c.age):'')+(c.sex?' · '+esc(c.sex):'')+(c.owner?' · 보호자 '+esc(c.owner)+' 님':'')+'</td></tr>'+
+      '<tr><th>의뢰일</th><td><time>'+kdate(c.refDate)+'</time>'+(c.visitDate?' &nbsp;/&nbsp; 내원일 <time>'+kdate(c.visitDate)+'</time>':'')+'</td></tr>'+
+    '</tbody></table>'+
+    '<p class="to">'+esc(h.name)+' '+esc(c.refVet||'○○○')+' 원장님께</p>'+
+    '<p>원장님, 안녕하십니까. 숲동물의료센터'+(c.myDept?' '+esc(c.myDept):'')+' '+esc(c.myVet||'○○○')+'입니다. 귀원에서 의뢰해 주신 '+esc(nm)+'의 진료 결과를 아래와 같이 말씀드립니다. 의뢰해 주셔서 감사합니다.</p>'+
+    block(1,'의뢰 사유',txt(c.reason))+
+    block(2,'내원 시 주요 소견',txt(c.findings))+
+    '<div class="item"><h4>3. 시행 검사와 결과</h4>'+tHtml+'</div>'+
+    block(4,'진단명',txt(c.diagnosis))+
+    block(5,'처치·수술 내용',txt(c.treatment))+
+    block(6,'현재 상태와 경과',txt(c.progress))+
+    block(7,'원장님께 부탁드릴 사항',reqList(c.requests))+
+    '<p class="close">믿고 의뢰해 주셔서 다시 한번 감사드립니다. 진료하시면서 궁금하신 점이 있으시면 언제든 아래 연락처로 말씀해 주십시오. '+esc(nm)+'가 귀원에서 잘 지낼 수 있도록 저희도 함께 살피겠습니다.</p>'+
+    '<div class="sign"><time>'+kdate(sent)+'</time><br><span class="h">숲동물의료센터</span><br>담당 수의사 '+esc(c.myVet||'○○○')+(c.myDept?' ('+esc(c.myDept)+')':'')+' &nbsp;(서명)<br>'+(c.myContact?'연락처 '+esc(c.myContact):ph('연락처를 아직 적지 않으셨습니다.'))+'</div>'+
+    '<div class="fine">이 회신서는 의뢰 병원 진료 참고용으로 드리는 문서입니다. 보호자 연락처는 싣지 않았습니다.</div>';
+  renderSms();renderCheck();
+}
+function firstLine(v){var s=(v||'').split('\n').map(function(x){return x.trim()}).filter(Boolean);return s.join(', ')}
+function firstSent(v){v=(v||'').trim();var i=v.indexOf('다.');return i>0?v.slice(0,i+2):v.split('\n')[0]}
+function smsText(){
+  var c=cur,h=hosp(c.hosp)||{name:''};
+  var lines=['[숲동물의료센터] '+h.name+' '+(c.refVet||'')+' 원장님, 의뢰해 주신 '+(c.pet||'환자')+(c.breed?'('+c.breed+')':'')+' 회신드립니다.'];
+  if(c.diagnosis.trim())lines.push('진단: '+firstLine(c.diagnosis));
+  if(c.treatment.trim())lines.push('처치: '+firstSent(c.treatment));
+  if(c.progress.trim())lines.push('경과: '+firstSent(c.progress));
+  var r=(c.requests||'').split('\n').map(function(x){return x.trim()}).filter(Boolean);
+  if(r.length)lines.push('부탁드릴 사항: '+r[0]+(r.length>1?' 외 '+(r.length-1)+'건':''));
+  var h2=hosp(c.hosp);
+  lines.push('자세한 내용은 회신서'+(h2&&h2.fax?'(팩스)':'')+'로 보내 드렸습니다. 담당 '+(c.myVet||'')+(c.myContact?' '+c.myContact:'')+'. 감사합니다.');
+  return lines.join('\n');
+}
+function renderSms(){
+  var t=smsText();
+  $('sms').innerHTML='<h2>문자·카톡용 요약</h2><pre id="smsText">'+esc(t)+'</pre>'+
+    '<div style="display:flex;align-items:center;gap:8px"><button class="btn sm" type="button" id="copySms">문자·카톡용 요약 복사</button><span class="cnt num">'+t.length+'자</span></div>';
+}
+var PHONE=/01[016789][-\s.]?\d{3,4}[-\s.]?\d{4}/;
+function phoneLeak(){
+  var c=cur,fields=[c.reason,c.findings,c.diagnosis,c.treatment,c.progress,c.requests,c.owner];
+  c.tests.forEach(function(t){fields.push(t.n,t.r)});
+  return fields.some(function(v){return PHONE.test(v||'')});
+}
+function renderCheck(){
+  var c=cur;if(!c.checks)c.checks=[false,false,false,false];
+  var all=c.checks.every(Boolean);
+  var leak=phoneLeak();
+  $('check').innerHTML='<h2>인쇄 전 개인정보 점검</h2>'+
+    CHECKS.map(function(t,i){return '<label><input type="checkbox" data-ck="'+i+'"'+(c.checks[i]?' checked':'')+'> <span>'+t+'</span></label>'}).join('')+
+    (leak?'<p class="alert">본문에 휴대전화 번호 형태의 글자가 있습니다. 보호자 번호가 아닌지 확인해 주십시오.</p>':'')+
+    (all?'':'<p class="hint">네 항목을 모두 확인하시면 인쇄 단추가 켜집니다.</p>');
+  $('printBtn').disabled=!all;
+}
+
+/* ---------- 주소록 ---------- */
+var editing=null;
+function renderBook(){
+  var html='<ul class="book book-grid">';
+  S.hosp.forEach(function(h){
+    var n=S.cases.filter(function(c){return c.hosp===h.id}).length;
+    if(editing===h.id){
+      html+='<li><form data-hf="'+h.id+'">'+
+        '<div class="row2"><label class="f"><span>병원 이름</span><input name="name" value="'+esc(h.name)+'" required></label><label class="f"><span>원장님 성함</span><input name="vet" value="'+esc(h.vet)+'"></label></div>'+
+        '<div class="row2"><label class="f"><span>지역</span><input name="area" value="'+esc(h.area)+'"></label><label class="f"><span>전화</span><input name="tel" value="'+esc(h.tel)+'" inputmode="tel"></label></div>'+
+        '<div class="row2"><label class="f"><span>팩스</span><input name="fax" value="'+esc(h.fax)+'" inputmode="tel"></label><label class="f"><span>이메일</span><input name="email" value="'+esc(h.email)+'" type="email"></label></div>'+
+        '<div class="acts"><button class="btn pri sm" type="submit">저장</button><button class="btn sm" type="button" data-cancel="1">취소</button></div></form></li>';
+    }else{
+      html+='<li><div class="hn">'+esc(h.name)+'<small>'+esc(h.area||'')+'</small></div>'+
+        '<dl><dt>원장님</dt><dd>'+esc(h.vet||'-')+'</dd><dt>전화</dt><dd>'+esc(h.tel||'-')+'</dd><dt>팩스</dt><dd>'+esc(h.fax||'없음')+'</dd><dt>이메일</dt><dd>'+esc(h.email||'없음')+'</dd><dt>의뢰</dt><dd>'+n+'건</dd></dl>'+
+        '<div class="acts"><button class="btn sm" type="button" data-edit="'+h.id+'">고치기</button></div></li>';
+    }
+  });
+  $('bookBody').innerHTML=html+'</ul>';
+}
+
+/* ---------- 화면 전환 + 뒤로가기 ---------- */
+var TITLES={list:'1차 병원 리퍼 회신서',case:'회신서 작성',preview:'회신서 보기',book:'의뢰 병원 주소록'};
+function grow(t){t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}
+function growAll(){[].forEach.call(document.querySelectorAll('#form textarea'),grow)}
+function show(view,id){
+  if(view==='case'||view==='preview'){
+    var c=getCase(id);if(!c){view='list'}else{cur=c;if(!cur.tests)cur.tests=[];renderForm();renderLetter()}
+  }
+  if(view==='list')renderList();
+  if(view==='book'){editing=null;renderBook()}
+  document.body.setAttribute('data-view',view);
+  var t=TITLES[view];
+  if((view==='case'||view==='preview')&&cur)t=(cur.pet||'환자')+' · '+t;
+  $('pageTitle').textContent=t;
+  window.scrollTo(0,0);
+}
+function go(view,id){history.pushState({app:1,view:view,id:id||null},'');show(view,id)}
+window.addEventListener('popstate',function(e){
+  var s=e.state;
+  if(!s||s.base){history.pushState({app:1,view:'list'},'');show('list');toast('앱을 닫으려면 홈 화면으로 나가 주십시오');return}
+  show(s.view||'list',s.id);
+});
+
+/* ---------- 이벤트 ---------- */
+$('backBtn').onclick=function(){history.back()};
+$('bookBtn').onclick=function(){if(document.body.getAttribute('data-view')!=='book')go('book')};
+$('caseList').addEventListener('click',function(e){var b=e.target.closest('button[data-id]');if(b)go('case',b.getAttribute('data-id'))});
+$('filt').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;filter=b.getAttribute('data-f');
+  [].forEach.call(this.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});renderList()});
+$('q').addEventListener('input',renderList);
+$('newBtn').onclick=function(){
+  var h=S.hosp[0];
+  var c={id:'c'+uid(),hosp:h.id,refVet:h.vet,pet:'',species:'',breed:'',age:'',sex:'',owner:'',refDate:today(),visitDate:'',replyDate:'',status:0,
+    reason:'',findings:'',tests:[{n:'',r:''}],diagnosis:'',treatment:'',progress:'',requests:'',myVet:'',myDept:'',myContact:'',checks:[false,false,false,false]};
+  S.cases.push(c);save();go('case',c.id);
+};
+$('resetBtn').onclick=function(){
+  if(!window.confirm('적으신 내용을 지우고 처음 예시로 되돌릴까요?'))return;
+  S=seed();save();renderList();toast('예시로 되돌렸습니다.');
+};
+
+var saveT;
+$('form').addEventListener('input',function(e){
+  if(e.target.tagName==='TEXTAREA')grow(e.target);
+  var el=e.target,k=el.getAttribute('data-k'),t=el.getAttribute('data-t');
+  if(k){
+    if(k==='hosp'){cur.hosp=el.value;var h=hosp(el.value);if(h&&!cur.refVet)cur.refVet=h.vet}
+    else cur[k]=el.value;
+    if(k==='pet')$('pageTitle').textContent=(cur.pet||'환자')+' · '+TITLES[document.body.getAttribute('data-view')];
+  }else if(t){var i=+el.getAttribute('data-i');if(!cur.tests[i])cur.tests[i]={n:'',r:''};cur.tests[i][t]=el.value}
+  else return;
+  var wasNew=cur.status===0&&!/^(hosp|refVet|refDate|visitDate|replyDate)$/.test(k||'');
+  if(wasNew){cur.status=1;var fx=document.activeElement&&document.activeElement.getAttribute('data-k');renderForm();if(fx){var n=$('form').querySelector('[data-k="'+fx+'"]');if(n){n.focus();var v=n.value;try{n.setSelectionRange(v.length,v.length)}catch(_){}}}}
+  clearTimeout(saveT);saveT=setTimeout(save,300);renderLetter();
+});
+$('form').addEventListener('change',function(e){if(e.target.getAttribute('data-k')==='hosp'){var h=hosp(cur.hosp);if(h){cur.refVet=h.vet;var r=$('form').querySelector('[data-k="refVet"]');if(r)r.value=h.vet}save();renderLetter()}});
+$('form').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.id==='addTest'){cur.tests.push({n:'',r:''});save();renderForm();var ins=$('form').querySelectorAll('[data-t="n"]');ins[ins.length-1].focus();return}
+  if(b.hasAttribute('data-del')){cur.tests.splice(+b.getAttribute('data-del'),1);if(!cur.tests.length)cur.tests.push({n:'',r:''});save();renderForm();renderLetter();return}
+  if(b.hasAttribute('data-st')){
+    var s=+b.getAttribute('data-st');cur.status=s;
+    if(s===2&&!cur.replyDate)cur.replyDate=today();
+    if(s!==2)cur.replyDate='';
+    save();renderForm();renderLetter();toast(STATUS[s]+'(으)로 바꾸었습니다.');return;
+  }
+  if(b.id==='toPreview'){go('preview',cur.id)}
+});
+$('check').addEventListener('change',function(e){var i=e.target.getAttribute('data-ck');if(i==null)return;cur.checks[+i]=e.target.checked;save();renderCheck()});
+$('printBtn').onclick=function(){window.print()};
+$('sms').addEventListener('click',function(e){
+  if(!e.target.closest('#copySms'))return;
+  var t=smsText();
+  function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    var ok=false;try{ok=document.execCommand('copy')}catch(_){}document.body.removeChild(ta);toast(ok?'요약을 복사했습니다.':'복사하지 못했습니다. 글을 길게 눌러 복사해 주십시오.')}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){toast('요약을 복사했습니다.')},fallback)}else fallback();
+});
+$('addHosp').onclick=function(){
+  var h={id:'h'+uid(),name:'새 병원',vet:'',area:'',tel:'',fax:'',email:''};S.hosp.push(h);save();editing=h.id;renderBook();
+  var f=$('bookBody').querySelector('[data-hf="'+h.id+'"] input[name="name"]');if(f){f.focus();f.select()}
+};
+$('bookBody').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-edit')){editing=b.getAttribute('data-edit');renderBook()}
+  if(b.hasAttribute('data-cancel')){editing=null;renderBook()}
+});
+$('bookBody').addEventListener('submit',function(e){
+  e.preventDefault();var f=e.target,h=hosp(f.getAttribute('data-hf'));if(!h)return;
+  ['name','vet','area','tel','fax','email'].forEach(function(k){h[k]=f.elements[k].value.trim()});
+  if(!h.name)h.name='이름 없는 병원';
+  save();editing=null;renderBook();toast('주소록을 저장했습니다.');
+});
+
+/* ---------- 시작 ---------- */
+load();
+history.replaceState({app:1,base:1},'');
+history.pushState({app:1,view:'list'},'');
+show('list');
+})();
+</script>
+</body>
+</html>
