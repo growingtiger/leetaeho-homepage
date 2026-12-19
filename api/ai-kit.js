@@ -7,6 +7,11 @@
  * POST ?put=1 + x-ops-key     { code, name, cohort, kitId, from, to, data(base64 zip) } → 등록·교체
  * POST ?window=1 + x-ops-key  { code, from, to } → 기간만 바꾸기
  * GET  ?list=1 + x-ops-key    → 등록된 코드와 내려받은 횟수
+ * GET  ?ver=1                → { ok, version } 지금 키트 판 번호(공개)
+ * GET  ?update=<코드>&kit=<키트 번호> → 그 수강생의 최신 zip. 수업 기간과 상관없이 받는다(vetapp update용).
+ *                              코드와 키트 번호가 둘 다 맞아야 하고, 막아 둔 코드(revoked)는 받지 못한다
+ * POST ?setver=1 + x-ops-key  { version } → 판 번호 바꾸기
+ * POST ?revoke=1 + x-ops-key  { code, revoked:true|false } → 키트 갱신 막기·풀기
  */
 "use strict";
 const crypto = require("crypto");
@@ -42,6 +47,12 @@ module.exports = async function handler(req, res) {
     if (req.method === "POST") {
       if (!opsOk(req)) { res.status(401).json({ ok: false, error: "auth" }); return; }
       const b = await body(req);
+      if (q.setver) {
+        idx.version = String(b.version || "").slice(0, 20);
+        await store.writeJson(INDEX, idx);
+        res.status(200).json({ ok: true, version: idx.version });
+        return;
+      }
       const code = norm(b.code);
       if (code.length < 8) { res.status(400).json({ ok: false, error: "code" }); return; }
       if (q.put) {
@@ -50,7 +61,10 @@ module.exports = async function handler(req, res) {
         await store.writeBytes(`${NS}/zips/${code}.zip`, buf, "application/zip");
         const prev = idx.codes[code] || {};
         idx.codes[code] = { name: String(b.name || "").slice(0, 40), title: String(b.title || "원장님").slice(0, 10), cohort: String(b.cohort || "").slice(0, 10), kitId: String(b.kitId || "").slice(0, 20),
-          from: String(b.from || ""), to: String(b.to || ""), size: buf.length, downloads: prev.downloads || [] };
+          from: String(b.from || ""), to: String(b.to || ""), size: buf.length, downloads: prev.downloads || [], updates: prev.updates || [], ...(prev.revoked ? { revoked: true } : {}) };
+      } else if (q.revoke) {
+        if (!idx.codes[code]) { res.status(404).json({ ok: false, error: "code" }); return; }
+        idx.codes[code].revoked = !!b.revoked;
       } else if (q.window) {
         if (!idx.codes[code]) { res.status(404).json({ ok: false, error: "code" }); return; }
         idx.codes[code].from = String(b.from || ""); idx.codes[code].to = String(b.to || "");
@@ -63,6 +77,23 @@ module.exports = async function handler(req, res) {
     if (q.list) {
       if (!opsOk(req)) { res.status(401).json({ ok: false, error: "auth" }); return; }
       res.status(200).json({ ok: true, today: today(), codes: idx.codes });
+      return;
+    }
+
+    if (q.ver) { res.status(200).json({ ok: true, version: idx.version || "" }); return; }
+
+    if (q.update) {
+      const uc = norm(q.update);
+      const ue = uc && idx.codes[uc];
+      if (!ue || !q.kit || String(q.kit) !== ue.kitId) { res.status(404).json({ ok: false, error: "code" }); return; }
+      if (ue.revoked) { res.status(403).json({ ok: false, error: "revoked" }); return; }
+      const ub = await store.readBytes(`${NS}/zips/${uc}.zip`);
+      if (!ub) { res.status(404).json({ ok: false, error: "file" }); return; }
+      ue.updates = (ue.updates || []).concat(new Date().toISOString()).slice(-50);
+      await store.writeJson(INDEX, idx);
+      res.setHeader("Content-Type", "application/zip");
+      res.setHeader("Content-Disposition", "attachment; filename=\"vet-app-kit.zip\"");
+      res.status(200).send(Buffer.from(ub));
       return;
     }
 
