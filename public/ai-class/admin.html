@@ -185,6 +185,7 @@ td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:now
 td.long{min-width:200px;max-width:280px;white-space:pre-wrap}
 .pill{display:inline-block;font-family:var(--mono);font-size:.72rem;padding:2px 8px;border:1px solid var(--gold);color:var(--gold)}
 .kt{font:inherit;font-size:.72rem;margin-top:6px;background:transparent;border:1px solid var(--gold);color:var(--gold);padding:3px 8px;cursor:pointer;white-space:nowrap}
+.dt{font-family:var(--mono);font-size:.78rem;font-weight:400;color:var(--ink-2,#555);margin-left:6px}
 .pill.full{background:var(--gold);color:var(--paper)}
 </style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
@@ -203,7 +204,12 @@ td.long{min-width:200px;max-width:280px;white-space:pre-wrap}
   var out=document.getElementById("out"),err=document.getElementById("err");
 
   // 기수별 예상 시기 — 5기부터 한 달에 두 기수(5·6기 2027년 1월, 7·8기 2월 …), 2026-10-19 원장 지시. ~/ai-assistant/ai_class_alert.py와 같게.
-  function expected(c){var n=+c,f={1:"2026년 11월 26일(목)",2:"2026년 12월 10일(목)",3:"2026년 10월 21일(수)",4:"2026년 12월 16일(수)",5:"2027년 1월 6일(수)"};if(f[n])return f[n];if(!(n>=5))return"";var k=Math.floor((n-5)/2);return (2027+Math.floor(k/12))+"년 "+(1+k%12)+"월 중"}
+  // 교육일은 강의 준비실(/api/ai-studio, 같은 관리 비밀번호)의 기수·방문 날짜를 그대로 쓴다. 못 읽으면 아래 고정값.
+  var DATES={1:"2026-11-26",2:"2026-12-10",3:"2026-10-21",4:"2026-12-16",5:"2027-01-06",6:"2027-01-15",7:"2027-02-17",8:"2027-02-25"},VDATES={};
+  function kday(d){var y=+d.slice(0,4),m=+d.slice(5,7),dd=+d.slice(8,10);return y+"년 "+m+"월 "+dd+"일("+"일월화수목금토"[new Date(Date.UTC(y,m-1,dd)).getUTCDay()]+")"}
+  function dday(d){var today=new Date(Date.now()+9*3600e3).toISOString().slice(0,10),n=Math.round((Date.parse(d)-Date.parse(today))/864e5);return n===0?"오늘":n>0?"D-"+n:"지난 교육"}
+  function dtag(d){return d?" <span class=dt>"+esc(kday(d))+" · "+dday(d)+"</span>":" <span class=dt>날짜 미정</span>"}
+  function expected(c){var n=+c;if(DATES[n])return kday(DATES[n]);if(!(n>=5))return"";var k=Math.floor((n-5)/2);return (2027+Math.floor(k/12))+"년 "+(1+k%12)+"월 중"}
   function msg(a){
     var hi=(a.name||"")+" 원장님, 안녕하세요. 시그니처 동물의료센터 이태호입니다.\n\n";
     var t;
@@ -226,8 +232,8 @@ td.long{min-width:200px;max-width:280px;white-space:pre-wrap}
 
   function payMsg(a){
     var hi=(a.name||"")+" 원장님, 안녕하세요. 이태호입니다.\n\n";
-    if(a.course==="1") return hi+"'원장을 위한 AI 실전 교육' "+a.cohort+"기 날짜가 [날짜]로 확정되었습니다.\n\n교육비 1,100,000원(부가세 포함)을 [입금 기한]까지 아래 계좌로 보내 주시면 자리가 확정됩니다.\nIBK기업은행 480-074928-01-015 예금주 주식회사 더벳로드\n\n세금계산서를 받으실 사업자등록번호와 이메일을 함께 알려 주십시오. 노트북 준비 안내문은 따로 보내 드리겠습니다.\n\n감사합니다.";
-    return hi+"병원 방문 교육 날짜가 [날짜]로, 교육 내용이 확정되었습니다.\n\n대금 5,500,000원(부가세 포함) 가운데 50%인 2,750,000원을 [입금 기한]까지 아래 계좌로 보내 주십시오. 나머지 50%는 방문을 마친 날 받습니다.\nIBK기업은행 480-074928-01-015 예금주 주식회사 더벳로드\n\n세금계산서를 받으실 사업자등록번호와 이메일을 함께 알려 주십시오.\n\n감사합니다.";
+    if(a.course==="1") return hi+"'원장을 위한 AI 실전 교육' "+a.cohort+"기 날짜가 "+(DATES[a.cohort]?kday(DATES[a.cohort]):"[날짜]")+"로 확정되었습니다.\n\n교육비 1,100,000원(부가세 포함)을 [입금 기한]까지 아래 계좌로 보내 주시면 자리가 확정됩니다.\nIBK기업은행 480-074928-01-015 예금주 주식회사 더벳로드\n\n세금계산서를 받으실 사업자등록번호와 이메일을 함께 알려 주십시오. 노트북 준비 안내문은 따로 보내 드리겠습니다.\n\n감사합니다.";
+    return hi+"병원 방문 교육 날짜가 "+(VDATES[a.no]?kday(VDATES[a.no]):"[날짜]")+"로, 교육 내용이 확정되었습니다.\n\n대금 5,500,000원(부가세 포함) 가운데 50%인 2,750,000원을 [입금 기한]까지 아래 계좌로 보내 주십시오. 나머지 50%는 방문을 마친 날 받습니다.\nIBK기업은행 480-074928-01-015 예금주 주식회사 더벳로드\n\n세금계산서를 받으실 사업자등록번호와 이메일을 함께 알려 주십시오.\n\n감사합니다.";
   }
   var PAY={};
   out.addEventListener("click",function(e){var b=e.target.closest(".kp");if(!b)return;var t=PAY[b.dataset.no];
@@ -242,10 +248,12 @@ td.long{min-width:200px;max-width:280px;white-space:pre-wrap}
         if(x.s===200&&x.j.ok){load(k);}else{alert(x.s===401?"비밀번호를 다시 넣고 불러오기를 누른 뒤 시도해 주십시오.":"고치지 못했습니다. 잠시 뒤 다시 시도해 주십시오.");}
       }).catch(function(){alert("고치지 못했습니다.");});});
   function esc(t){var d=document.createElement("div");d.textContent=t==null?"":String(t);return d.innerHTML;}
-  function row(a,c1){MSG[a.no]=msg(a);PAY[a.no]=payMsg(a);return "<tr><td class=num>"+(c1?a.seat+"/5":a.order)+"<br><button type=button class=kt data-no='"+a.no+"'>카톡 문안 복사</button><br><button type=button class='kt kp' data-no='"+a.no+"'>입금 안내 복사</button></td><td class=num>"+esc(a.at.slice(5,16).replace("T"," "))+"</td><td>"+esc(a.name)+(a.note?"<br><small style='color:var(--gold)'>"+esc(a.note)+"</small>":"")+"<br><button type=button class='kt ke' data-no='"+a.no+"' data-name='"+esc(a.name)+"'>이름 고치기</button></td><td>"+esc(a.hospital)+"<br><small>"+esc(a.region)+" "+esc(a.type)+"</small></td><td class=num>"+esc(a.phone)+"</td><td>"+esc(a.laptop||"")+"<br><small>"+esc(a.ai)+"</small></td><td class=long>"+esc(a.want)+"</td><td class=long>"+esc(a.pain)+"</td><td class=long>"+esc(a.ask)+"</td></tr>";}
+  function row(a,c1){MSG[a.no]=msg(a);PAY[a.no]=payMsg(a);return "<tr><td class=num>"+(c1?a.seat+"/5":a.order)+"<br><button type=button class=kt data-no='"+a.no+"'>카톡 문안 복사</button><br><button type=button class='kt kp' data-no='"+a.no+"'>입금 안내 복사</button></td><td class=num>"+esc(a.at.slice(5,16).replace("T"," "))+"</td><td>"+esc(a.name)+(a.note?"<br><small style='color:var(--gold)'>"+esc(a.note)+"</small>":"")+"<br><button type=button class='kt ke' data-no='"+a.no+"' data-name='"+esc(a.name)+"'>이름 고치기</button></td><td>"+esc(a.hospital)+(a.course==="2"?"<br><span class=dt style=margin:0>"+(VDATES[a.no]?"방문 "+esc(kday(VDATES[a.no]))+" · "+dday(VDATES[a.no]):"방문일 미정")+"</span>":"")+"<br><small>"+esc(a.region)+" "+esc(a.type)+"</small></td><td class=num>"+esc(a.phone)+"</td><td>"+esc(a.laptop||"")+"<br><small>"+esc(a.ai)+"</small></td><td class=long>"+esc(a.want)+"</td><td class=long>"+esc(a.pain)+"</td><td class=long>"+esc(a.ask)+"</td></tr>";}
   var TH="<tr><th>순번</th><th>접수</th><th>성함</th><th>병원</th><th>연락처</th><th>노트북·AI</th><th>만들고 싶은 것</th><th>시간 뺏는 일</th><th>요청사항</th></tr>";
   function load(k){
-    fetch("/api/ai-apply?list=1",{headers:{"x-admin-key":k}}).then(function(r){return r.json().then(function(j){return{s:r.status,j:j}})}).then(function(x){
+    fetch("/api/ai-studio?state=1",{headers:{"x-admin-key":k}}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(st){
+      var S=st&&st.state;if(S){Object.keys(S.cohorts||{}).forEach(function(c){if(S.cohorts[c].date)DATES[c]=S.cohorts[c].date});Object.keys(S.visits||{}).forEach(function(n){if(S.visits[n].date)VDATES[n]=S.visits[n].date});}
+    return fetch("/api/ai-apply?list=1",{headers:{"x-admin-key":k}}).then(function(r){return r.json().then(function(j){return{s:r.status,j:j}})}).then(function(x){
       if(x.s===401){err.textContent="비밀번호가 맞지 않습니다.";err.hidden=false;return;}
       if(x.s===503){err.textContent="저장소가 아직 연결되지 않았습니다. 지금은 카톡으로 받은 신청만 있습니다.";err.hidden=false;return;}
       if(!x.j.ok){err.textContent="불러오지 못했습니다. 잠시 뒤 다시 눌러 주십시오.";err.hidden=false;return;}
@@ -254,14 +262,14 @@ td.long{min-width:200px;max-width:280px;white-space:pre-wrap}
       var items=x.j.items,h="",groups={};
       items.filter(function(a){return a.course==="1"}).forEach(function(a){(groups[a.cohort]=groups[a.cohort]||[]).push(a)});
       Object.keys(groups).filter(function(c){return c!=="0"&&c!=="취소"}).sort(function(a,b){return a-b}).forEach(function(c){var g=groups[c],full=g.length>=5;
-        h+="<section class=coh><h2>과정 1 · "+c+"기 <span class='pill"+(full?" full":"")+"'>"+(full?"마감 5/5":"모집 중 "+g.length+"/5")+"</span></h2><div class=tbl><table>"+TH+g.map(function(a){return row(a,true)}).join("")+"</table></div></section>";});
+        h+="<section class=coh><h2>과정 1 · "+c+"기"+dtag(DATES[c])+" <span class='pill"+(full?" full":"")+"'>"+(full?"마감 5/5":"모집 중 "+g.length+"/5")+"</span></h2><div class=tbl><table>"+TH+g.map(function(a){return row(a,true)}).join("")+"</table></div></section>";});
       if(groups["0"]){var w=groups["0"];h+="<section class=coh><h2>과정 1 · 대기자 <span class=pill>"+w.length+"명</span></h2><div class=tbl><table>"+TH+w.map(function(a){return row(a,false)}).join("")+"</table></div></section>";}
       if(groups["취소"]){var x2=groups["취소"];h+="<section class=coh><h2>과정 1 · 취소 <span class=pill>"+x2.length+"명</span></h2><div class=tbl><table>"+TH+x2.map(function(a){return row(a,false)}).join("")+"</table></div></section>";}
       var c2=items.filter(function(a){return a.course==="2"});
       h+="<section class=coh><h2>과정 2 · 방문 교육 <small>"+c2.length+"건</small></h2>"+(c2.length?"<div class=tbl><table>"+TH+c2.map(function(a){return row(a,false)}).join("")+"</table></div>":"<p class=lead>아직 신청이 없습니다.</p>")+"</section>";
       if(!items.length)h="<section class=coh><p class=lead>아직 신청이 없습니다.</p></section>";
       out.innerHTML=h;
-    }).catch(function(){err.textContent="불러오지 못했습니다.";err.hidden=false;});
+    })}).catch(function(){err.textContent="불러오지 못했습니다.";err.hidden=false;});
   }
   document.getElementById("lf").addEventListener("submit",function(e){e.preventDefault();load(document.getElementById("key").value.trim());});
   var CUR="";
